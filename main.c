@@ -22,37 +22,41 @@ void	mongshell_image_print(void)
     printf("\x1b[0;34m%21cminjeon2 minkyole\n\x1b[0m", ' ');
 }
 
-int brand_type(char *inp, int *is_double_quote_opened, int *is_single_quote_opened)
-{
-    if (!*is_double_quote_opened && !*is_single_quote_opened)
-    {
-        if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) || !ft_strncmp(inp, "pwd", 4) \
-        || !ft_strncmp(inp, "export", 7) || !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
-        || !ft_strncmp(inp, "exit", 5))
-            return (1);
-        if(inp[0] == '-')
-            return (2);
-        if (ft_strncmp(inp, "/", 1) == 0 || \
-        ft_strncmp(inp, "./", 2) == 0 || \
-        ft_strncmp(inp, "../", 3) == 0)
-            return (3);
-        if (inp[0] == '|')
-            return (6);
-    }
-    if (*is_double_quote_opened || *is_single_quote_opened)
-        return (7);
-    if(inp[0] == '\"')
-    {
-        *is_double_quote_opened = !*is_double_quote_opened;
-        return (4);
-    }
-    if(inp[0] == '\'')
-    {
-        *is_single_quote_opened = !*is_single_quote_opened;
-        return (5);
-    }
-    return (8);
-}
+// int brand_type(char *inp, int *is_double_quote_opened, int *is_single_quote_opened)
+// {
+//     if (!*is_double_quote_opened && !*is_single_quote_opened)
+//     {
+//         if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) || !ft_strncmp(inp, "pwd", 4) \
+//         || !ft_strncmp(inp, "export", 7) || !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
+//         || !ft_strncmp(inp, "exit", 5))
+//             return (1);
+//         if(inp[0] == '-')
+//             return (2);
+//         if (ft_strncmp(inp, "/", 1) == 0 || \
+//         ft_strncmp(inp, "./", 2) == 0 || \
+//         ft_strncmp(inp, "../", 3) == 0)
+//             return (3);
+//         if (inp[0] == '|')
+//             return (6);
+//     }
+//     if (*is_double_quote_opened || *is_single_quote_opened)
+//         return (7);
+//     if(inp[0] == '\"')
+//     {
+//         *is_double_quote_opened = !*is_double_quote_opened;
+//         return (4);
+//     }
+//     if (!inp[0] == '\"'  && *is_double_quote_opened)
+//     {
+
+//     }
+//     if(inp[0] == '\'')
+//     {
+//         *is_single_quote_opened = !*is_single_quote_opened;
+//         return (5);
+//     }
+//     return (8);
+// }
 
 t_linked_list    *parse_cmd(char **inp)
 {
@@ -71,28 +75,201 @@ t_linked_list    *parse_cmd(char **inp)
     while (inp[i])
     {
         node = make_new_node(inp[i]);
-        node -> type = brand_type(inp[i], &is_double_quote_opened, &is_single_quote_opened);
+        // node -> type = brand_type(inp[i], &is_double_quote_opened, &is_single_quote_opened);
         add_last(cmd_list, node);
         i++;
     }
     return (cmd_list);
 }
 
-int main() {
 
+char *cut_character_single_quote(int *i, char *inp)
+{
+    int     j;
+    char    *tmp;
+    int     k;
+
+    j = *i;
+    k = 0;
+    while (inp[j] && inp[j] != '\'')
+        j++;
+    tmp = (char *) malloc (sizeof (char) * j - *i + 1);
+	if (!tmp)
+		exit (1);
+    j = *i;
+    while (inp[j] && inp[j] != '\'')
+    {
+        tmp[k] = inp[j];
+        k++;
+        j++;
+    }
+	tmp[k] = '\0';
+	*i = j;
+	return (tmp);
+}
+
+
+char *cut_charactor_double_quote(int *i, char *inp)
+{
+    int     j;
+    char    *tmp;
+    int     k = 0;
+
+    j = *i;
+    while (inp[j] && inp[j] != '\"')
+        j++;
+    tmp = (char *) malloc (sizeof (char) * j - *i + 1);
+	if (!tmp)
+		exit (1);
+    j = *i;
+    while (inp[j] && inp[j] != '\"')
+    {
+        tmp[k] = inp[j];
+        k++;
+        j++;
+    }
+	tmp[k] = '\0';
+	*i = j;
+	return (tmp);
+}
+
+char *cut_charactor_space(char *inp, int start, int end)
+{
+	char *temp;
+	int i;
+
+	i = -1;
+	temp = malloc(end - start + 1);
+	if (!temp)
+		exit (1);
+	while (start < end)
+	{
+		temp[++i] = inp[start];
+		start++;
+	}
+	temp[i] = '\0';
+	return (temp);
+}
+
+char **cut_character_array(char *inp)
+{
+    int i = 0;
+    int return_idx = 0;
+    int len = ft_strlen(inp);
+    char **return_value;
+	int	flag = 1;
+	int	start;
+
+	start = 0;
+    return_value = (char **) malloc ((count_word(inp) + 1) * sizeof (char *));
+	while (inp[i] == ' ')
+		i++;
+    while (i < len)
+    {
+		if ((flag == 1 && inp[i] == ' ') || (flag == 1 && inp[i] == '\'') || \
+		(flag == 1  && inp[i] == '\"'))
+		{
+			return_value[return_idx++] = cut_charactor_space(inp, start, i);
+			flag = 0;
+		}
+        if (inp[i] == '\'')
+            return_value[return_idx++] = cut_character_single_quote(&i, inp);
+		else if (inp[i] == '\"')
+        			return_value[return_idx++] = cut_charactor_double_quote(&i, inp);
+		else
+		{
+			if (flag == 0)
+			{
+				flag = 1;
+				start = i;
+			}
+        	i++;
+		}
+    }
+	return_value[return_idx] = 0;
+	return (return_value);
+}
+
+int	count_word(char *str)
+{
+	int	i;
+    int count;
+    int flag;
+
+	i = 0;
+    count = 0;
+    flag = 1;
+	while (str[i] != '\0')
+	{
+		if (flag != 3 && str[i] == '\'')
+		{
+			if (flag == 2)
+			{
+				count++;
+				flag = 1;
+                i++;
+                continue ;
+			}
+			flag = 2;
+		}
+		if (flag != 2 && str[i] == '\"')
+		{
+			if (flag == 3)
+			{
+				count++;
+				flag = 1;
+                i++;
+                continue ;
+			}
+			flag = 3;
+		}
+		if(flag == 2 || flag == 3)
+		{
+			i++;
+			continue ;
+		}
+		if (str[i] == ' ')
+			flag = 1;
+		else
+		{
+			if (flag == 1)
+				count++;
+			flag = 0;
+		}
+		i++;
+	}
+	if (flag == 2 || flag == 3) // 따움표 안닫힘
+		return (-1);
+	return (count);
+}
+
+int main(void) 
+{
 	mongshell_image_print();
-    t_linked_list   *cmd_list;
+    // t_linked_list   *cmd_list;
     while (1)
     {
         char *cmd;
-        char **parsed_cmd;
+        // char **parsed_quote;
+        // char *is_quote;
+        // char **parsed_cmd;
 
         cmd = readline("mongshell-1.0$ ");
         add_history(cmd);
-        parsed_cmd = ft_split(cmd, ' ');
-        cmd_list = parse_cmd(parsed_cmd);
-        print_all(cmd_list);
+
+        int i = 0;
+		char **ret = cut_character_array(cmd);
+		while (ret[i])
+		{
+			printf("%s\n", ret[i]);
+			i++;
+		}
+    //     parsed_quote = ft_split (parsed_quote, '\'');
+    //     parsed_cmd = ft_split(cmd, ' ');
+    //     cmd_list = parse_cmd(parsed_cmd);
+    //     print_all(cmd_list);
     }
+
 
     return (0);
 }
