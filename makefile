@@ -6,7 +6,7 @@
 #    By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/05/31 17:14:44 by minkyole          #+#    #+#              #
-#    Updated: 2023/08/24 17:31:49 by minjeon2         ###   ########.fr        #
+#    Updated: 2023/08/24 19:14:46 by minjeon2         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,7 @@ READLINE_minkyole = readline_minkyole
 READLINE_minjeon = readline_minjeon
 READLINE_LIB = /lib
 READLINE_HEADER = /include
-SRCS = main.c
+SRCS = main.c circular_doubly_linked_list_1.c circular_doubly_linked_list_2.c
 OBJS = $(SRCS:.c=.o)
 
 $(NAME): $(OBJS) $(LIBFT)
