@@ -30,6 +30,7 @@ int main() {
         char *cmd;
     
         cmd = readline("mongshell-1.0$ ");
+        add_history(cmd);
     }
 
     return (0);
