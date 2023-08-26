@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/24 19:15:58 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/24 23:40:26 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ typedef struct s_node
 	struct s_node	*next;
 	struct s_node	*prev;
 	char			*item;
-	int				type; //1 == command, 2 == option, 3 == address, 
+	int				type;  //1 == command, 2 == option, 3 == address, 
 	//4 == double quote, 5 == single quote , 6 = pipe, 7 == else
 }	t_node;
 
@@ -41,4 +41,5 @@ int	delete_last(t_linked_list *list);
 int	delete_first(t_linked_list *list);
 char	*get_first(t_linked_list *list);
 char	*get_last(t_linked_list *list);
+int	count_word(char *str);
 #endif
