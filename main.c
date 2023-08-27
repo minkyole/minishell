@@ -142,7 +142,7 @@ char *cut_charactor_space(char *inp, int start, int end)
 	temp = malloc(end - start + 1);
 	if (!temp)
 		exit (1);
-	while (start < end)
+	while (start <=end)
 	{
 		temp[++i] = inp[start];
 		start++;
@@ -171,11 +171,22 @@ char **cut_character_array(char *inp)
 		{
 			return_value[return_idx++] = cut_charactor_space(inp, start, i);
 			flag = 0;
+			i++;
 		}
         if (inp[i] == '\'')
+		{
             return_value[return_idx++] = cut_character_single_quote(&i, inp);
+			i++;
+			flag = 1;
+			start = i;
+		}
 		else if (inp[i] == '\"')
-        			return_value[return_idx++] = cut_charactor_double_quote(&i, inp);
+		{
+        	return_value[return_idx++] = cut_charactor_double_quote(&i, inp);
+			i++;
+			flag = 1;
+			start = i;
+		}
 		else
 		{
 			if (flag == 0)
@@ -186,6 +197,8 @@ char **cut_character_array(char *inp)
         	i++;
 		}
     }
+	if (flag == 1)
+		return_value[return_idx++] = cut_charactor_space(inp, start, i);
 	return_value[return_idx] = 0;
 	return (return_value);
 }
@@ -243,9 +256,18 @@ int	count_word(char *str)
 	return (count);
 }
 
+void handle_sigint(int signum) {
+	signum = 2;
+	rl_on_new_line();
+	rl_replace_line("\n", 0);
+    rl_redisplay(); // 변경된 입력 라인 표시
+	return ;
+}
+
 int main(void) 
 {
 	mongshell_image_print();
+	signal(SIGINT, handle_sigint);
     // t_linked_list   *cmd_list;
     while (1)
     {
@@ -253,7 +275,6 @@ int main(void)
         // char **parsed_quote;
         // char *is_quote;
         // char **parsed_cmd;
-
         cmd = readline("mongshell-1.0$ ");
         add_history(cmd);
 
