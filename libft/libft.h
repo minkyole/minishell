@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/16 15:33:38 by minkyole          #+#    #+#             */
-/*   Updated: 2023/03/23 18:18:20 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/08/27 21:50:12 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ char			*ft_strnstr(const char *haystack,
 size_t			ft_strlen(const char *s);
 size_t			ft_strlcpy(char *dest, char *src, size_t size);
 size_t			ft_strlcat(char *dest, char *src, size_t size);
-char			*ft_strchr(const char *s, int c);
+int				ft_strchr(const char *s, int c);
 void			*ft_memset(void *b, int c, unsigned long len);
 void			*ft_memmove(void *dst, const void *src, unsigned long len);
 void			*ft_memcpy(void *dst, const void *src, unsigned long n);
