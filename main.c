@@ -22,61 +22,48 @@ void	mongshell_image_print(void)
     printf("\x1b[0;34m%21cminjeon2 minkyole\n\x1b[0m", ' ');
 }
 
-// int brand_type(char *inp, int *is_double_quote_opened, int *is_single_quote_opened)
-// {
-//     if (!*is_double_quote_opened && !*is_single_quote_opened)
-//     {
-//         if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) || !ft_strncmp(inp, "pwd", 4) \
-//         || !ft_strncmp(inp, "export", 7) || !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
-//         || !ft_strncmp(inp, "exit", 5))
-//             return (1);
-//         if(inp[0] == '-')
-//             return (2);
-//         if (ft_strncmp(inp, "/", 1) == 0 || \
-//         ft_strncmp(inp, "./", 2) == 0 || \
-//         ft_strncmp(inp, "../", 3) == 0)
-//             return (3);
-//         if (inp[0] == '|')
-//             return (6);
-//     }
-//     if (*is_double_quote_opened || *is_single_quote_opened)
-//         return (7);
-//     if(inp[0] == '\"')
-//     {
-//         *is_double_quote_opened = !*is_double_quote_opened;
-//         return (4);
-//     }
-//     if (!inp[0] == '\"'  && *is_double_quote_opened)
-//     {
-
-//     }
-//     if(inp[0] == '\'')
-//     {
-//         *is_single_quote_opened = !*is_single_quote_opened;
-//         return (5);
-//     }
-//     return (8);
-// }
+int brand_type(char *inp, int is_args)
+{ 					/*quote $()기능 구현하기*/
+	if (inp[0] == '\'')
+		inp = ft_strtrim(inp, "\'");
+	if (inp[0] == '\"')
+		inp = ft_strtrim(inp, "\"");
+	if (inp[0] == '|')
+		return (PIPE);
+	if(is_args)
+		return (ARGS);
+	if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) || !ft_strncmp(inp, "pwd", 4) \
+	|| !ft_strncmp(inp, "export", 7) || !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
+	|| !ft_strncmp(inp, "exit", 5))
+		return (BUILTIN);
+	if (ft_strncmp(inp, "/", 1) == 0 || \
+	ft_strncmp(inp, "./", 2) == 0 || \
+	ft_strncmp(inp, "../", 3) == 0)
+		return (ADDRESS);
+	return (COMMAND);
+}
 
 t_linked_list    *parse_cmd(char **inp)
 {
     int i;
     int j;
-    int is_double_quote_opened;
-    int is_single_quote_opened;
+	int is_args;
     t_linked_list   *cmd_list;
     t_node          *node;
 
     i = 0;
     j = 0;
-    is_double_quote_opened = 0;
-    is_single_quote_opened = 0;
+    is_args = 0;
     cmd_list = make_new_list();
-    while (inp[i])
+	while (inp[i])
     {
         node = make_new_node(inp[i]);
-        // node -> type = brand_type(inp[i], &is_double_quote_opened, &is_single_quote_opened);
+        node -> type = brand_type(inp[i], is_args);
         add_last(cmd_list, node);
+		if (node -> type == COMMAND || node -> type == BUILTIN)
+			is_args = 1;
+		if (node -> type == PIPE)
+			is_args = 0;
         i++;
     }
     return (cmd_list);
@@ -176,7 +163,7 @@ char *cut_charactor_space(char *inp, int start, int end)
 	return (temp);
 }
 
-void	two_demention_free(char **str, int n)
+void	free_two_dimension_array(char **str, int n)
 {
 	int	i;
 
@@ -218,7 +205,7 @@ char **cut_character_array(char *inp)
             return_value[return_idx++] = cut_character_single_quote(&i, inp);
 			if (return_value[return_idx - 1] == NULL)
 			{
-				two_demention_free(return_value, cnt_word + 1);
+				free_two_dimension_array(return_value, cnt_word + 1);
 				return (NULL);
 			}
 			while (inp[i] == ' ')
@@ -231,7 +218,7 @@ char **cut_character_array(char *inp)
         	return_value[return_idx++] = cut_charactor_double_quote(&i, inp);
 			if (return_value[return_idx - 1] == NULL)
 			{
-				two_demention_free(return_value, cnt_word + 1);
+				free_two_dimension_array(return_value, cnt_word + 1);
 				return (NULL);
 			}
 			flag = 1;
@@ -334,37 +321,25 @@ void hide_ctrl_char() {
 
 int main(void) 
 {
+	t_linked_list	*cmd_list;
 	char **token;
-
 	mongshell_image_print();
+	hide_ctrl_char();
 	signal(SIGINT, handle_sigint);
 	signal(SIGQUIT, handle_sigquit);
-    // t_linked_list   *cmd_list;
     while (1)
     {
-		hide_ctrl_char();
     	char *cmd;
-        // char **parsed_quote;
-        // char *is_quote;
-        // char **parsed_cmd;
         cmd = readline("mongshell-1.0$ ");
 		if (!cmd)
 			exit(0);
         add_history(cmd);
 
-        int i = 0;
 		token = cut_character_array(cmd);
 		if (token == NULL)
 			continue ;
-		while (token[i])
-		{
-			printf("%s\n", token[i]);
-			i++;
-		}
-    //     parsed_quote = ft_split (parsed_quote, '\'');
-    //     parsed_cmd = ft_split(cmd, ' ');
-    //     cmd_list = parse_cmd(parsed_cmd);
-    //     print_all(cmd_list);
+		cmd_list = parse_cmd(token);
+        print_all(cmd_list);
     }
 
 

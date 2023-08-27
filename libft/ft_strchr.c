@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strchr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/15 18:43:57 by minkyole          #+#    #+#             */
-/*   Updated: 2023/03/16 20:37:37 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/08/27 21:48:15 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-char	*ft_strchr(const char *s, int c)
+int	ft_strchr(const char *s, int c)
 {
 	int		i;
 	char	*parr;
@@ -20,10 +20,10 @@ char	*ft_strchr(const char *s, int c)
 	while (parr[i])
 	{
 		if (parr[i] == (char)c)
-			return (parr + i);
+			return (1);
 		i++;
 	}
 	if (parr[i] == (char)c)
-		return (parr + i);
-	return ((void *)0);
+		return (1);
+	return (0);
 }
