@@ -89,17 +89,29 @@ char *cut_character_single_quote(int *i, char *inp)
     char    *tmp;
     int     k;
 
-    j = *i;
-    k = 0;
+    j = *i + 1;
+    k = 1;
     while (inp[j] && inp[j] != '\'')
         j++;
     tmp = (char *) malloc (sizeof (char) * j - *i + 1);
 	if (!tmp)
 		exit (1);
-    j = *i;
-    while (inp[j] && inp[j] != '\'')
+	tmp[0] = inp[*i];
+    j = *i + 1;
+    while (1)
     {
         tmp[k] = inp[j];
+		if (inp[j] && inp[j] == '\'')
+		{
+			k++;
+			j++;
+			break;
+		}
+		if (inp[j] == '\0')
+		{
+			ft_putstr_fd("not close quote\n", 2);
+			return (NULL);
+		}
         k++;
         j++;
     }
@@ -113,20 +125,33 @@ char *cut_charactor_double_quote(int *i, char *inp)
 {
     int     j;
     char    *tmp;
-    int     k = 0;
+    int     k;
 
-    j = *i;
+    j = *i + 1;
+	k = 1;
     while (inp[j] && inp[j] != '\"')
         j++;
     tmp = (char *) malloc (sizeof (char) * j - *i + 1);
 	if (!tmp)
 		exit (1);
-    j = *i;
-    while (inp[j] && inp[j] != '\"')
+	tmp[0] = inp[*i];
+    j = *i + 1;
+    while (1)
     {
         tmp[k] = inp[j];
+		if (inp[j] && inp[j] == '\"')
+		{
+			k++;
+			j++;
+			break;
+		}
+		if (inp[j] == '\0')
+		{
+			ft_putstr_fd("not close quote\n", 2);
+			return (NULL);
+		}
         k++;
-        j++;
+		j++;
     }
 	tmp[k] = '\0';
 	*i = j;
@@ -151,6 +176,16 @@ char *cut_charactor_space(char *inp, int start, int end)
 	return (temp);
 }
 
+void	two_demention_free(char **str, int n)
+{
+	int	i;
+
+	i = -1;
+	while (++i < n)
+		free(str[i]);
+	free(str);
+}
+
 char **cut_character_array(char *inp)
 {
     int i = 0;
@@ -159,45 +194,64 @@ char **cut_character_array(char *inp)
     char **return_value;
 	int	flag = 1;
 	int	start;
+	int	cnt_word;
 
 	start = 0;
-    return_value = (char **) malloc ((count_word(inp) + 1) * sizeof (char *));
+	cnt_word = count_word(inp);
+	if (cnt_word == 0)
+		return (NULL);
+    return_value = malloc((cnt_word + 1) * sizeof (char *));
 	while (inp[i] == ' ')
 		i++;
     while (i < len)
     {
-		if ((flag == 1 && inp[i] == ' ') || (flag == 1 && inp[i] == '\'') || \
-		(flag == 1  && inp[i] == '\"'))
+		if ((flag == 2 && inp[i] == ' ') || (flag == 2 && inp[i] == '\'') || \
+		(flag == 2  && inp[i] == '\"') || (flag == 1 && inp[i] == ' '))
 		{
 			return_value[return_idx++] = cut_charactor_space(inp, start, i);
 			flag = 0;
-			i++;
+			while (inp[i] == ' ')
+				i++;
 		}
         if (inp[i] == '\'')
 		{
             return_value[return_idx++] = cut_character_single_quote(&i, inp);
-			i++;
+			if (return_value[return_idx - 1] == NULL)
+			{
+				two_demention_free(return_value, cnt_word + 1);
+				return (NULL);
+			}
+			while (inp[i] == ' ')
+				i++;
 			flag = 1;
-			start = i;
+			start = i--;
 		}
 		else if (inp[i] == '\"')
 		{
         	return_value[return_idx++] = cut_charactor_double_quote(&i, inp);
-			i++;
+			if (return_value[return_idx - 1] == NULL)
+			{
+				two_demention_free(return_value, cnt_word + 1);
+				return (NULL);
+			}
 			flag = 1;
-			start = i;
+			while (inp[i] == ' ')
+				i++;
+			start = i--;
 		}
 		else
 		{
+			if (flag == 1)
+				flag = 2;
 			if (flag == 0)
 			{
-				flag = 1;
+				flag = 2;
 				start = i;
 			}
-        	i++;
 		}
+		i++;
     }
-	if (flag == 1)
+	if (flag == 2 && start != i)
 		return_value[return_idx++] = cut_charactor_space(inp, start, i);
 	return_value[return_idx] = 0;
 	return (return_value);
@@ -266,6 +320,8 @@ void handle_sigint(int signum) {
 
 int main(void) 
 {
+	char **token;
+
 	mongshell_image_print();
 	signal(SIGINT, handle_sigint);
     // t_linked_list   *cmd_list;
@@ -279,10 +335,12 @@ int main(void)
         add_history(cmd);
 
         int i = 0;
-		char **ret = cut_character_array(cmd);
-		while (ret[i])
+		token = cut_character_array(cmd);
+		if (token == NULL)
+			continue ;
+		while (token[i])
 		{
-			printf("%s\n", ret[i]);
+			printf("%s\n", token[i]);
 			i++;
 		}
     //     parsed_quote = ft_split (parsed_quote, '\'');
