@@ -197,8 +197,8 @@ char **cut_character_array(char *inp)
         	i++;
 		}
     }
-	if (flag == 1)
-		return_value[return_idx++] = cut_charactor_space(inp, start, i);
+	// if (flag == 1)
+	// 	return_value[return_idx++] = cut_charactor_space(inp, start, i);
 	return_value[return_idx] = 0;
 	return (return_value);
 }
@@ -264,18 +264,36 @@ void handle_sigint(int signum) {
 	return ;
 }
 
+void handle_sigquit(int signum) {
+    if (signum == SIGQUIT) {
+
+		return ;
+    }
+}
+
+void hide_ctrl_char() {
+    struct termios term;
+    tcgetattr(0, &term);
+    term.c_lflag &= ~ECHOCTL;
+    tcsetattr(0, TCSANOW, &term);
+}
+
 int main(void) 
 {
 	mongshell_image_print();
 	signal(SIGINT, handle_sigint);
+	signal(SIGQUIT, handle_sigquit);
     // t_linked_list   *cmd_list;
     while (1)
     {
-        char *cmd;
+		hide_ctrl_char();
+    	char *cmd;
         // char **parsed_quote;
         // char *is_quote;
         // char **parsed_cmd;
         cmd = readline("mongshell-1.0$ ");
+		if (!cmd)
+			exit(0);
         add_history(cmd);
 
         int i = 0;
