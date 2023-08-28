@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/27 22:19:21 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/28 14:04:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 # define PIPE 6
 # define COMMAND 7
 #include <termios.h>
+#include <stdlib.h>
 
 typedef struct s_node
 {
@@ -50,4 +51,12 @@ int	delete_first(t_linked_list *list);
 char	*get_first(t_linked_list *list);
 char	*get_last(t_linked_list *list);
 int	count_word(char *str);
+t_linked_list    *parse_cmd(char **inp);
+char *cut_character_single_quote(int *i, char *inp);
+char *cut_charactor_double_quote(int *i, char *inp);
+char *cut_charactor_space(char *inp, int start, int end);
+void	free_two_dimension_array(char **str, int n);
+char **cut_character_array(char *inp);
+int brand_type(char *inp, int is_args);
+void	mongshell_image_print(void);
 #endif
