@@ -30,7 +30,10 @@ t_linked_list    *parse_cmd(char **inp)
         node -> type = brand_type(inp[i], is_args);
         add_last(cmd_list, node);
 		if (node -> type == COMMAND || node -> type == BUILTIN)
+		{
 			is_args = 1;
+			cmd_list -> command_num += 1;
+		}
 		if (node -> type == PIPE)
 			is_args = 0;
         i++;

@@ -15,7 +15,10 @@
 # include <stdio.h>
 # include <readline/readline.h>
 # include <readline/history.h>
+# include <sys/wait.h>
 # include "libft.h"
+# include <fcntl.h>
+# include <stdio.h>
 # define BUILTIN 1
 # define ARGS 2
 # define ADDRESS 3
@@ -23,23 +26,46 @@
 # define SINGLE_QUOTE_STR 5
 # define PIPE 6
 # define COMMAND 7
-#include <termios.h>
-#include <stdlib.h>
+# define READ 0
+# define WRITE 1
+# define STDIN 0
+# define STDOUT 1
+# define STDERR 2
+# include <termios.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_node
 {
 	struct s_node	*next;
 	struct s_node	*prev;
 	char			*item;
-	int				type;  //1 == command, 2 == option, 3 == address, 
-	//4 == double quote str, 5 == single quote str, 6 = pipe, 7 == else
+	int				type;
 }	t_node;
 
 typedef struct s_linked_list
 {
 	t_node	*head;
 	int		size;
+	int		command_num;
 }	t_linked_list;
+
+typedef struct s_pipex
+{
+	char	**cmd;
+	char	infile;
+	char	outfile;
+	int		**fildes;
+	char	**env;
+	char	**argv;
+	int		pipe_num;
+	char	*path;
+	pid_t	pid1;
+	pid_t	pid2;
+	int		num;
+	int		stat_loc;
+	int		here_doc;
+}	t_pipex;
 
 t_linked_list	*make_new_list(void);
 t_node	*make_new_node(char *item);
@@ -59,4 +85,17 @@ void	free_two_dimension_array(char **str, int n);
 char **cut_character_array(char *inp);
 int brand_type(char *inp, int is_args);
 void	mongshell_image_print(void);
+int		execve_start_first(t_pipex *pipex, char **env);
+int		execve_start_last(t_pipex *pipex, char **env);
+int		execve_start_cmd(t_pipex *pipex, char **env);
+void	init_pipex(t_pipex *pipex, int flag);
+void	error(int flag, t_pipex *pipex);
+int		check_path(t_pipex *pipex);
+char	*where_command_in_path(t_pipex *pipex);
+void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list);
+void	free_pipe(t_pipex *pipex);
+void	close_pipe(t_pipex *pipex, int flag);
+void	init_pipe(t_pipex *pipex);
+void	fork_start(t_pipex *pipex, char **env);
+int		cmd_start(char **argv, char **env, t_linked_list *cmd_list);
 #endif

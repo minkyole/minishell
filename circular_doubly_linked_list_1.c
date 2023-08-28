@@ -25,6 +25,7 @@ t_linked_list	*make_new_list(void)
 	head -> prev = head;
 	list -> head = head;
 	list -> size = 0;
+	list -> command_num = 0;
 	return (list);
 }
 

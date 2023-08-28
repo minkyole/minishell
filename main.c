@@ -78,10 +78,12 @@ void hide_ctrl_char() {
     tcsetattr(0, TCSANOW, &term);
 }
 
-int main(void) 
+int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
 	char **token;
+
+	(void) argc;
 	mongshell_image_print();
 	hide_ctrl_char();
 	signal(SIGINT, handle_sigint);
@@ -93,12 +95,12 @@ int main(void)
 		if (!cmd)
 			exit(0);
         add_history(cmd);
-
 		token = cut_character_array(cmd);
 		if (token == NULL)
 			continue ;
 		cmd_list = parse_cmd(token);
-        print_all(cmd_list);
+        // print_all(cmd_list);
+		cmd_start (argv, env, cmd_list);
     }
 
 

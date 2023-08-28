@@ -21,7 +21,7 @@ READLINE_minkyole = readline_minkyole
 READLINE_minjeon = readline_minjeon
 READLINE_LIB = /lib
 READLINE_HEADER = /include
-SRCS = main.c circular_doubly_linked_list_1.c circular_doubly_linked_list_2.c utils.c input_parser.c input_parser_2.c
+SRCS = main.c circular_doubly_linked_list_1.c circular_doubly_linked_list_2.c utils.c input_parser.c input_parser_2.c pipex.c pipex_util_bonus.c pipex_util2_bonus.c fork.c
 OBJS = $(SRCS:.c=.o)
 
 $(NAME): $(OBJS) $(LIBFT)
