@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/28 16:02:11 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/28 20:08:50 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,4 +107,12 @@ int max(int a, int b);
 int	ft_echo(t_linked_list *linked_list);
 int	ft_pwd(t_linked_list *linked_list);
 int ft_exit(t_linked_list *linked_list);
+int ft_export(t_linked_list *linked_list, t_linked_list *env_list);
+void	add_environ(t_linked_list *linked_list, char *key, char *value);
+char	*find_environ(t_linked_list *linked_list, char *key);
+void delete_environ(t_linked_list *linked_list, char *key);
+void print_environ(t_linked_list *linked_list);
+int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list);
+int ft_unset(t_linked_list *cmd_list, t_linked_list *env_list);
+
 #endif
