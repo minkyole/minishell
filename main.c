@@ -78,12 +78,13 @@ void hide_ctrl_char() {
     tcsetattr(0, TCSANOW, &term);
 }
 
-int main(void) 
+int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
 	t_node			*curr_cmd;
 	char **token;
 
+	(void) argc;
 	mongshell_image_print();
 	hide_ctrl_char();
 	signal(SIGINT, handle_sigint);
@@ -92,31 +93,31 @@ int main(void)
     {
     	char *cmd;
         cmd = readline("mongshell-1.0$ ");
-		if (!cmd)
-			exit(0);
-        add_history(cmd);
-
-		token = cut_character_array(cmd);
-		if (token == NULL)
-			continue ;
-		cmd_list = parse_cmd(token);
-		curr_cmd = cmd_list -> head -> next;
-        if (cmd_list -> head != curr_cmd)
-		{
-			if (!ft_strncmp(curr_cmd -> item, "echo", 5) && curr_cmd -> type == BUILTIN)
-			{
-				ft_echo(cmd_list);
-			}
-			else if (!ft_strncmp(curr_cmd -> item, "pwd", 4) && curr_cmd -> type == BUILTIN)
-			{
-				ft_pwd(cmd_list);
-			}
-			else if (!ft_strncmp(curr_cmd -> item, "exit", 5) && curr_cmd -> type == BUILTIN)
-			{
-				ft_exit(cmd_list);
-			}
-			curr_cmd = cmd_list -> head -> next;
-		}
+      if (!cmd)
+        exit(0);
+          add_history(cmd);
+      token = cut_character_array(cmd);
+      if (token == NULL)
+        continue ;
+      cmd_list = parse_cmd(token);
+      cmd_start (argv, env, cmd_list);
+      curr_cmd = cmd_list -> head -> next;
+      if (cmd_list -> head != curr_cmd)
+      {
+        if (!ft_strncmp(curr_cmd -> item, "echo", 5) && curr_cmd -> type == BUILTIN)
+        {
+          ft_echo(cmd_list);
+        }
+        else if (!ft_strncmp(curr_cmd -> item, "pwd", 4) && curr_cmd -> type == BUILTIN)
+        {
+          ft_pwd(cmd_list);
+        }
+        else if (!ft_strncmp(curr_cmd -> item, "exit", 5) && curr_cmd -> type == BUILTIN)
+        {
+          ft_exit(cmd_list);
+        }
+        curr_cmd = cmd_list -> head -> next;
+      }
     }
 
 
