@@ -110,36 +110,22 @@ int main(int argc, char **argv, char **env)
       if (token == NULL)
         continue ;
       cmd_list = parse_cmd(token);
-      //cmd_start (argv, env, cmd_list);
-      (void) argv;
-      (void) env;
+      cmd_start (argv, env, cmd_list);
       curr_cmd = cmd_list -> head -> next;
       if (cmd_list -> head != curr_cmd)
       {
         if (!ft_strncmp(curr_cmd -> item, "echo", 5) && curr_cmd -> type == BUILTIN)
-        {
           ft_echo(cmd_list);
-        }
         else if (!ft_strncmp(curr_cmd -> item, "pwd", 4) && curr_cmd -> type == BUILTIN)
-        {
           ft_pwd(cmd_list);
-        }
         else if (!ft_strncmp(curr_cmd -> item, "exit", 5) && curr_cmd -> type == BUILTIN)
-        {
           ft_exit(cmd_list);
-        }
         else if (!ft_strncmp(curr_cmd -> item, "export", 7) && curr_cmd -> type == BUILTIN)
-        {
           ft_export(cmd_list, env_list);
-        }
         else if (!ft_strncmp(curr_cmd -> item, "env", 4) && curr_cmd -> type == BUILTIN)
-        {
           ft_env(cmd_list, env_list);
-        }
         else if (!ft_strncmp(curr_cmd -> item, "unset", 5) && curr_cmd -> type == BUILTIN)
-        {
           ft_unset(cmd_list, env_list);
-        }
         curr_cmd = cmd_list -> head -> next;
       }
     }

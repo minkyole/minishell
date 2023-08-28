@@ -34,10 +34,12 @@ int	ft_echo(t_linked_list *linked_list)
 	node = linked_list -> head -> next;
 	while (node != linked_list -> head && node -> type != PIPE)
 	{
-		printf("%s ", node -> item);
-		/*마지막에 공백 없앨 방법 생각*/
-		node = node -> next;
+		if (node -> next == linked_list -> head)
+			printf("%s", node -> item);
+		else
+			printf("%s ", node -> item);
 		delete_first(linked_list);
+		node = linked_list -> head -> next;
 	}
 	if (!is_option_activated)
 		printf("\n");
@@ -77,6 +79,7 @@ int ft_exit(t_linked_list *linked_list)
 		node = node -> next;
 		delete_first(linked_list);
 	}
+	node = linked_list -> head -> next;
 	if (node -> type == ARGS)
 	{
 		while (node -> item[i])
@@ -120,9 +123,7 @@ int ft_export(t_linked_list *linked_list, t_linked_list *env_list)
 	exit_status = 0;
 	node = linked_list -> head -> next;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "export", 7))
-	{
 		delete_first(linked_list);
-	}
 	node = linked_list -> head -> next;
 	if (node == linked_list -> head)
 		return (1);
@@ -160,9 +161,7 @@ int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
 
 	node = cmd_list -> head -> next;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "env", 4))
-	{
 		delete_first(cmd_list);
-	}
 	node = cmd_list -> head -> next;
 	while (!(node == cmd_list -> head || node -> type == PIPE))
 	{
@@ -185,11 +184,9 @@ int ft_unset(t_linked_list *cmd_list, t_linked_list *env_list)
 	exit_status = 0;
 	node = cmd_list -> head -> next;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "unset", 6))
-	{
 		delete_first(cmd_list);
-	}
 	node = cmd_list -> head -> next;
-	if (node == cmd_list -> head)
+	if (node == cmd_list -> head || node -> type == PIPE)
 		return 1;
 	target = find_environ(env_list, node -> item);
 	if (!target)

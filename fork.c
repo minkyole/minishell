@@ -109,7 +109,7 @@ char **cmd_list_change_array(t_linked_list *cmd_list, t_pipex *pipex)
 	temp = cmd_list->head;
 	while (1)
 	{
-		if (temp->type == 1 || temp->type == 7)
+		if (temp->type == COMMAND || temp->type == BUILTIN)
 		{
 			++i;
 			if (pipex->num + 1 <= i)
@@ -121,7 +121,8 @@ char **cmd_list_change_array(t_linked_list *cmd_list, t_pipex *pipex)
 	}
 	temp2 = temp;
 	i = 1; 
-	while (temp2->next != cmd_list -> head && (temp2->next->type != 1 && temp2->next->type != 7 && temp2->next->type != 6))
+	while (temp2->next != cmd_list -> head && \
+	(temp2->next->type != 1 && temp2->next->type != 7 && temp2->next->type != 6))
 	{
 		temp2 = temp2->next;
 		i++;

@@ -46,8 +46,8 @@ int	count_word(char *str)
 		}
 		if (str[i] == ' ') 
 			flag = 1;
-		else if (str[i + 1] != '\0' && ((str[i] == '>' && str[i + 1] == '>') || \
-		(str[i] == '<' && str[i + 1] == '<')))
+		else if (str[i + 1] != '\0' && (!ft_memcmp(&str[i], ">>", 2) || \
+		!ft_memcmp(&str[i], "<<", 2)))
 		{
 			flag = 1;
 			count++;

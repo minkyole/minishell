@@ -82,7 +82,6 @@ int	check_cmd_is_path(t_pipex *pipex)
 	if ((access(pipex->cmd[0], F_OK) != 0) || \
 	(access(pipex->cmd[0], X_OK) != 0))
 	{
-		ft_putstr_fd("pipex: ", STDERR);
 		ft_putstr_fd(pipex->cmd[0], STDERR);
 		ft_putstr_fd(": ", STDERR);
 		perror(NULL);
