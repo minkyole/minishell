@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/28 14:04:10 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/28 16:02:11 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ typedef struct s_node
 	char			*item;
 	int				type;  //1 == command, 2 == option, 3 == address, 
 	//4 == double quote str, 5 == single quote str, 6 = pipe, 7 == else
+	char			*key;
 }	t_node;
 
 typedef struct s_linked_list
@@ -59,4 +60,8 @@ void	free_two_dimension_array(char **str, int n);
 char **cut_character_array(char *inp);
 int brand_type(char *inp, int is_args);
 void	mongshell_image_print(void);
+int max(int a, int b);
+int	ft_echo(t_linked_list *linked_list);
+int	ft_pwd(t_linked_list *linked_list);
+int ft_exit(t_linked_list *linked_list);
 #endif
