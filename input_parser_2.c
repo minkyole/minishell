@@ -11,6 +11,12 @@ int	count_word(char *str)
     flag = 1;
 	while (str[i] != '\0')
 	{
+		if (str[i + 1] != '\0' && str[i + 2] != '\0' && \
+		(!(ft_memcmp(&str[i], ">>>", 3)) || !ft_memcmp(&str[i], "<<<", 3)))
+		{
+			ft_putstr_fd("redirection input error\n", 2);
+			return (0);
+		}
 		if (flag != 3 && str[i] == '\'')
 		{
 			if (flag == 2)
@@ -38,8 +44,20 @@ int	count_word(char *str)
 			i++;
 			continue ;
 		}
-		if (str[i] == ' ')
+		if (str[i] == ' ') 
 			flag = 1;
+		else if (str[i + 1] != '\0' && ((str[i] == '>' && str[i + 1] == '>') || \
+		(str[i] == '<' && str[i + 1] == '<')))
+		{
+			flag = 1;
+			count++;
+			i++;
+		}
+		else if (str[i] == '|' || str[i] == '>' || str[i] == '$' || str[i] == '<')
+		{
+			flag = 1;
+			count++;
+		}
 		else
 		{
 			if (flag == 1)

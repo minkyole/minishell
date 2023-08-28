@@ -26,6 +26,10 @@
 # define SINGLE_QUOTE_STR 5
 # define PIPE 6
 # define COMMAND 7
+# define REDIRECTING_INPUT 8
+# define REDIRECTING_OUTPUT 9
+# define REDIRECTING_APPEND_OUTPUT 10
+# define HERE_DOC 11
 # define READ 0
 # define WRITE 1
 # define STDIN 0
@@ -83,7 +87,7 @@ char *cut_charactor_double_quote(int *i, char *inp);
 char *cut_charactor_space(char *inp, int start, int end);
 void	free_two_dimension_array(char **str, int n);
 char **cut_character_array(char *inp);
-int brand_type(char *inp, int is_args);
+int brand_type(char **inp, int is_args);
 void	mongshell_image_print(void);
 int		execve_start_first(t_pipex *pipex, char **env);
 int		execve_start_last(t_pipex *pipex, char **env);
