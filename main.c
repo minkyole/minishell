@@ -34,23 +34,31 @@ void	mongshell_image_print(void)
     printf("\x1b[0;34m%21cminjeon2 minkyole\n\x1b[0m", ' ');
 }
 
-int brand_type(char *inp, int is_args)
+int brand_type(char **inp, int is_args)
 { 					/*quote $()기능 구현하기*/
-	if (inp[0] == '\'')
-		inp = ft_strtrim(inp, "\'");
-	if (inp[0] == '\"')
-		inp = ft_strtrim(inp, "\"");
-	if (inp[0] == '|')
+	if (*inp[0] == '\'')
+		*inp = ft_strtrim(*inp, "\'");
+	else if (*inp[0] == '\"')
+		*inp = ft_strtrim(*inp, "\"");
+	else if (!ft_strncmp(*inp, "|", 1))
 		return (PIPE);
+	else if (!ft_strncmp(*inp, "<<", 2))
+		return (HERE_DOC);
+	else if (!ft_strncmp(*inp, ">>", 1))
+		return (REDIRECTING_APPEND_OUTPUT);
+	else if (!ft_strncmp(*inp, "<", 1))
+		return (REDIRECTING_INPUT);
+	else if (!ft_strncmp(*inp, ">", 1))
+		return (REDIRECTING_OUTPUT);
 	if(is_args)
 		return (ARGS);
-	if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) || !ft_strncmp(inp, "pwd", 4) \
-	|| !ft_strncmp(inp, "export", 7) || !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
-	|| !ft_strncmp(inp, "exit", 5))
+	if (!ft_strncmp(*inp, "echo", 5) || !ft_strncmp(*inp, "cd", 3) || !ft_strncmp(*inp, "pwd", 4) \
+	|| !ft_strncmp(*inp, "export", 7) || !ft_strncmp(*inp, "unset", 6) || !ft_strncmp(*inp, "env", 4) \
+	|| !ft_strncmp(*inp, "exit", 5))
 		return (BUILTIN);
-	if (ft_strncmp(inp, "/", 1) == 0 || \
-	ft_strncmp(inp, "./", 2) == 0 || \
-	ft_strncmp(inp, "../", 3) == 0)
+	if (ft_strncmp(*inp, "/", 1) == 0 || \
+	ft_strncmp(*inp, "./", 2) == 0 || \
+	ft_strncmp(*inp, "../", 3) == 0)
 		return (ADDRESS);
 	return (COMMAND);
 }

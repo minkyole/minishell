@@ -27,7 +27,8 @@ t_linked_list    *parse_cmd(char **inp)
 	while (inp[i])
     {
         node = make_new_node(inp[i]);
-        node -> type = brand_type(inp[i], is_args);
+        node -> type = brand_type(&inp[i], is_args);
+		node -> item = inp[i];
         add_last(cmd_list, node);
 		if (node -> type == COMMAND || node -> type == BUILTIN)
 		{
@@ -154,15 +155,67 @@ char **cut_character_array(char *inp)
 		i++;
     while (i < len)
     {
-		if ((flag == 2 && inp[i] == ' ') || (flag == 2 && inp[i] == '\'') || \
-		(flag == 2  && inp[i] == '\"') || (flag == 1 && inp[i] == ' '))
+		if ((i + 1 != '\0' && flag == 2 && (!ft_memcmp(&inp[i], "<<", 2) || \
+		!ft_memcmp(&inp[i], ">>", 2))))
+		{
+			return_value[return_idx++] = cut_charactor_space(inp, start, i);
+			flag = 0;
+			if (!ft_memcmp(&inp[i], "<<", 2))
+				return_value[return_idx++] = ft_strdup("<<");
+			if (!ft_memcmp(&inp[i], ">>", 2))
+				return_value[return_idx++] = ft_strdup(">>");
+			i += 2;
+			while (inp[i] == ' ')
+				i++;
+			flag = 1;
+			start = i;
+			continue ;
+		}
+		else if ((flag == 1 && inp[i] == ' ') || (flag == 2 && (inp[i] == ' ' || inp[i] == '\'' || \
+		inp[i] == '\"' || inp[i] == '<' || inp[i] == '>' || inp[i] == '$' || inp[i] == '|')))
 		{
 			return_value[return_idx++] = cut_charactor_space(inp, start, i);
 			flag = 0;
 			while (inp[i] == ' ')
 				i++;
 		}
-        if (inp[i] == '\'')
+		if (inp[i] == '>')
+		{
+			return_value[return_idx++] = ft_strdup(">");
+			i++;
+			while (inp[i] == ' ')
+				i++;
+			start = i;
+			continue ;
+		}
+		else if (inp[i] == '<')
+		{
+			return_value[return_idx++] = ft_strdup("<");
+			i++;
+			while (inp[i] == ' ')
+				i++;
+			start = i;
+			continue ;
+		}
+		else if (inp[i] == '$')
+		{
+			return_value[return_idx++] = ft_strdup("$");
+			i++;
+			while (inp[i] == ' ')
+				i++;
+			start = i;
+			continue ;
+		}
+		else if (inp[i] == '|')
+		{
+			return_value[return_idx++] = ft_strdup("|");
+			i++;
+			while (inp[i] == ' ')
+				i++;
+			start = i;
+			continue ;
+		}
+        else if (inp[i] == '\'')
 		{
             return_value[return_idx++] = cut_character_single_quote(&i, inp);
 			if (return_value[return_idx - 1] == NULL)
