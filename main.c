@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minjeon2 <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/28 13:58:26 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/28 16:41:49 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,9 @@ void hide_ctrl_char() {
 int main(void) 
 {
 	t_linked_list	*cmd_list;
+	t_node			*curr_cmd;
 	char **token;
+
 	mongshell_image_print();
 	hide_ctrl_char();
 	signal(SIGINT, handle_sigint);
@@ -98,7 +100,23 @@ int main(void)
 		if (token == NULL)
 			continue ;
 		cmd_list = parse_cmd(token);
-        print_all(cmd_list);
+		curr_cmd = cmd_list -> head -> next;
+        if (cmd_list -> head != curr_cmd)
+		{
+			if (!ft_strncmp(curr_cmd -> item, "echo", 5) && curr_cmd -> type == BUILTIN)
+			{
+				ft_echo(cmd_list);
+			}
+			else if (!ft_strncmp(curr_cmd -> item, "pwd", 4) && curr_cmd -> type == BUILTIN)
+			{
+				ft_pwd(cmd_list);
+			}
+			else if (!ft_strncmp(curr_cmd -> item, "exit", 5) && curr_cmd -> type == BUILTIN)
+			{
+				ft_exit(cmd_list);
+			}
+			curr_cmd = cmd_list -> head -> next;
+		}
     }
 
 
