@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/28 14:04:10 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/28 16:02:11 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ typedef struct s_node
 	struct s_node	*prev;
 	char			*item;
 	int				type;
+	char			*key;
 }	t_node;
 
 typedef struct s_linked_list
@@ -98,4 +99,8 @@ void	close_pipe(t_pipex *pipex, int flag);
 void	init_pipe(t_pipex *pipex);
 void	fork_start(t_pipex *pipex, char **env);
 int		cmd_start(char **argv, char **env, t_linked_list *cmd_list);
+int max(int a, int b);
+int	ft_echo(t_linked_list *linked_list);
+int	ft_pwd(t_linked_list *linked_list);
+int ft_exit(t_linked_list *linked_list);
 #endif
