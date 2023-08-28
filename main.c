@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/28 16:41:49 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/28 20:25:30 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,8 +81,10 @@ void hide_ctrl_char() {
 int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
+  t_linked_list *env_list;
 	t_node			*curr_cmd;
 	char **token;
+  env_list = make_new_list();
 
 	(void) argc;
 	mongshell_image_print();
@@ -100,7 +102,9 @@ int main(int argc, char **argv, char **env)
       if (token == NULL)
         continue ;
       cmd_list = parse_cmd(token);
-      cmd_start (argv, env, cmd_list);
+      //cmd_start (argv, env, cmd_list);
+      (void) argv;
+      (void) env;
       curr_cmd = cmd_list -> head -> next;
       if (cmd_list -> head != curr_cmd)
       {
@@ -115,6 +119,18 @@ int main(int argc, char **argv, char **env)
         else if (!ft_strncmp(curr_cmd -> item, "exit", 5) && curr_cmd -> type == BUILTIN)
         {
           ft_exit(cmd_list);
+        }
+        else if (!ft_strncmp(curr_cmd -> item, "export", 7) && curr_cmd -> type == BUILTIN)
+        {
+          ft_export(cmd_list, env_list);
+        }
+        else if (!ft_strncmp(curr_cmd -> item, "env", 4) && curr_cmd -> type == BUILTIN)
+        {
+          ft_env(cmd_list, env_list);
+        }
+        else if (!ft_strncmp(curr_cmd -> item, "unset", 5) && curr_cmd -> type == BUILTIN)
+        {
+          ft_unset(cmd_list, env_list);
         }
         curr_cmd = cmd_list -> head -> next;
       }

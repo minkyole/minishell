@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/28 16:43:42 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/28 20:41:58 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,10 @@ int	ft_pwd(t_linked_list *linked_list)
 		delete_first(linked_list);
 	}
 	while (!(node == linked_list -> head || node -> type == PIPE))
-		node = node -> next;
+	{
+		delete_first(linked_list);
+		node = linked_list -> head -> next;
+	}
 	printf("%s\n", getcwd(cwd, sizeof (cwd)));
 	return (exit_status);
 }
@@ -88,4 +91,109 @@ int ft_exit(t_linked_list *linked_list)
 		exit((int) node -> item[i]);
 	}
 	exit (0);
+}
+
+int	count_start_to_equals(char *env)
+{
+	int	i;
+
+	i = 0;
+	while (i < (int) ft_strlen(env))
+	{
+		if (env[i] == '=')
+			return i;
+		i++;
+	}
+	return 0;
+}
+
+int ft_export(t_linked_list *linked_list, t_linked_list *env_list)
+{
+	t_node *node;
+	char	*env;
+	char	*key;
+	char	*value;
+	int		i;
+	int		exit_status;
+
+	i = 0;
+	exit_status = 0;
+	node = linked_list -> head -> next;
+	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "export", 7))
+	{
+		delete_first(linked_list);
+	}
+	node = linked_list -> head -> next;
+	if (node == linked_list -> head)
+		return (1);
+	env = get_first(linked_list);
+	if (!ft_strchr(env, '='))
+		return (0);
+	key = malloc(sizeof(char) * count_start_to_equals(env));
+	value = malloc (sizeof(char) * (int) ft_strlen(env) - count_start_to_equals(env) + 1);
+	while (*env && *env != '=')
+	{
+		key[i] = *env;
+		i++;
+		env++; 
+	}
+	env++;
+	i = 0;
+	while (*env)
+	{
+		value[i] = *env;
+		i++;
+		env++;
+	}
+	if (find_environ(env_list, key))
+		delete_environ(env_list, key);
+	node = make_new_node(value);
+	node -> key = key;
+	add_last(env_list, node);
+	return (exit_status);
+}
+
+int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
+{
+	int exit_status;
+	t_node *node;
+
+	node = cmd_list -> head -> next;
+	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "env", 4))
+	{
+		delete_first(cmd_list);
+	}
+	node = cmd_list -> head -> next;
+	while (!(node == cmd_list -> head || node -> type == PIPE))
+	{
+		printf("env: %s: No such file or directory", node -> item);
+		exit (1);
+		//delete_first(cmd_list);
+		//node = cmd_list -> head -> next;
+	}
+	exit_status = 0;
+	print_environ(env_list);
+	return (exit_status);
+}
+
+int ft_unset(t_linked_list *cmd_list, t_linked_list *env_list)
+{
+	int exit_status;
+	char *target;
+	t_node *node;
+
+	exit_status = 0;
+	node = cmd_list -> head -> next;
+	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "unset", 6))
+	{
+		delete_first(cmd_list);
+	}
+	node = cmd_list -> head -> next;
+	if (node == cmd_list -> head)
+		return 1;
+	target = find_environ(env_list, node -> item);
+	if (!target)
+		return 1;
+	delete_environ(env_list, node -> item);
+	return (exit_status);
 }

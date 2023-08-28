@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 15:37:17 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/28 15:56:31 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/28 20:27:49 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,39 @@ char	*find_environ(t_linked_list *linked_list, char *key)
 	node = linked_list -> head -> next;
 	while (node != linked_list -> head)
 	{
-		if (ft_strncmp(node -> key, key,))
-		{}
+		if (!ft_strncmp(node -> key, key, max(ft_strlen(node -> key), ft_strlen(key))))
+			return (node -> item);
 		node = node -> next;
 	}
+	return ((void *)0);
+}
 
+void delete_environ(t_linked_list *linked_list, char *key)
+{
+	t_node *node;
+
+	node = linked_list -> head -> next;
+	while (node != linked_list -> head)
+	{
+		if (!ft_strncmp(node -> key, key, max(ft_strlen(node -> key), ft_strlen(key))))
+		{
+			node -> prev -> next = node -> next;
+			node -> next -> prev = node -> prev;
+			free(node);
+			return ;
+		}
+		node = node -> next;
+	}
+}
+
+void print_environ(t_linked_list *linked_list)
+{
+	t_node *node;
+
+	node = linked_list -> head -> next;
+	while (node != linked_list -> head)
+	{
+		printf("%s=%s\n",node -> key, node ->item);
+		node = node -> next;
+	}
 }
