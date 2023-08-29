@@ -70,6 +70,7 @@ typedef struct s_pipex
 	int		num;
 	int		stat_loc;
 	int		here_doc;
+	int		if_builtin;
 }	t_pipex;
 
 t_linked_list	*make_new_list(void);
@@ -90,19 +91,19 @@ void	free_two_dimension_array(char **str, int n);
 char **cut_character_array(char *inp);
 int brand_type(char **inp, int is_args);
 void	mongshell_image_print(void);
-int		execve_start_first(t_pipex *pipex, char **env);
-int		execve_start_last(t_pipex *pipex, char **env);
-int		execve_start_cmd(t_pipex *pipex, char **env);
+int		execve_start_first(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
+int		execve_start_last(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
+int		execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
 void	init_pipex(t_pipex *pipex, int flag);
 void	error(int flag, t_pipex *pipex);
 int		check_path(t_pipex *pipex);
 char	*where_command_in_path(t_pipex *pipex);
-void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list);
+void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
 void	free_pipe(t_pipex *pipex);
 void	close_pipe(t_pipex *pipex, int flag);
 void	init_pipe(t_pipex *pipex);
 void	fork_start(t_pipex *pipex, char **env);
-int		cmd_start(char **argv, char **env, t_linked_list *cmd_list);
+int		cmd_start(char **argv, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
 int max(int a, int b);
 int	ft_echo(t_linked_list *linked_list);
 int	ft_pwd(t_linked_list *linked_list);
@@ -114,5 +115,7 @@ void delete_environ(t_linked_list *linked_list, char *key);
 void print_environ(t_linked_list *linked_list);
 int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list);
 int ft_unset(t_linked_list *cmd_list, t_linked_list *env_list);
+void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag);
+void	delete_all(t_linked_list *list);
 
 #endif

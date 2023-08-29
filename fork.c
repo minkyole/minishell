@@ -30,60 +30,82 @@ int	execve_start_only_one(t_pipex *pipex, char **env)
 	return (0);
 }
 
-int	execve_start_first(t_pipex *pipex, char **env)
+int	execve_start_first(t_pipex *pipex, char **env, \
+t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	// init_pipex(pipex, 1);
 	close_pipe(pipex, pipex->num);
-	pipex->path = where_command_in_path(pipex);
-	if (pipex->path == NULL)
+	if (pipex->if_builtin == 0)
 	{
-		ft_putstr_fd("mongshell: ", STDERR);
-		ft_putstr_fd(pipex->cmd[0], STDERR);
-		ft_putstr_fd(": command not found\n", STDERR);
-		exit(1);
+		pipex->path = where_command_in_path(pipex);
+		if (pipex->path == NULL)
+		{
+			ft_putstr_fd("mongshell: ", STDERR);
+			ft_putstr_fd(pipex->cmd[0], STDERR);
+			ft_putstr_fd(": command not found\n", STDERR);
+			exit(1);
+		}
 	}
 	if (dup2(pipex->fildes[pipex->num][WRITE], STDOUT) == -1)
 		error(0, NULL);
 	// if (dup2(pipex->infile, STDIN) == -1)
 	// 	error(0, NULL);
 	close(pipex->fildes[pipex->num][WRITE]);
-	if (execve(pipex->path, pipex->cmd, env) == -1)
+	if (pipex->if_builtin)
+	{
+		start_builtin(cmd_list, env_list, pipex->if_builtin);
+		exit (0);
+	}
+	else if (execve(pipex->path, pipex->cmd, env) == -1)
 		error(0, NULL);
 	return (0);
 }
 
-int	execve_start_last(t_pipex *pipex, char **env)
+int	execve_start_last(t_pipex *pipex, char **env, \
+t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	// init_pipex(pipex, 2);
 	close_pipe(pipex, pipex->num);
-	pipex->path = where_command_in_path(pipex);
-	if (pipex->path == NULL)
+	if (pipex->if_builtin == 0)
 	{
-		ft_putstr_fd("mongshell: ", STDERR);
-		ft_putstr_fd(pipex->cmd[0], STDERR);
-		ft_putstr_fd(": command not found\n", STDERR);
-		exit(1);
+		pipex->path = where_command_in_path(pipex);
+		if (pipex->path == NULL)
+		{
+			ft_putstr_fd("mongshell: ", STDERR);
+			ft_putstr_fd(pipex->cmd[0], STDERR);
+			ft_putstr_fd(": command not found\n", STDERR);
+			exit(1);
+		}
 	}
 	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
 		error(0, NULL);
 	// if (dup2(pipex->outfile, STDOUT) == -1)
 	// 	error(0, NULL);
 	close(pipex->fildes[pipex->num - 1][READ]);
-	if (execve(pipex->path, pipex->cmd, env) == -1)
+	if (pipex->if_builtin)
+	{
+		start_builtin(cmd_list, env_list, pipex->if_builtin);
+		exit (0);
+	}
+	else if (execve(pipex->path, pipex->cmd, env) == -1)
 		error(0, NULL);
 	return (0);
 }
 
-int	execve_start_cmd(t_pipex *pipex, char **env)
+int	execve_start_cmd(t_pipex *pipex, char **env, \
+t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	close_pipe(pipex, pipex->num);
-	pipex->path = where_command_in_path(pipex);
-	if (pipex->path == NULL)
+	if (pipex->if_builtin == 0)
 	{
-		ft_putstr_fd("mongshell: ", STDERR);
-		ft_putstr_fd(pipex->cmd[0], STDERR);
-		ft_putstr_fd(": command not found\n", STDERR);
-		exit(1);
+		pipex->path = where_command_in_path(pipex);
+		if (pipex->path == NULL)
+		{
+			ft_putstr_fd("mongshell: ", STDERR);
+			ft_putstr_fd(pipex->cmd[0], STDERR);
+			ft_putstr_fd(": command not found\n", STDERR);
+			exit(1);
+		}
 	}
 	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
 		error(0, NULL);
@@ -91,22 +113,29 @@ int	execve_start_cmd(t_pipex *pipex, char **env)
 		error(0, NULL);
 	close(pipex->fildes[pipex->num][WRITE]);
 	close(pipex->fildes[pipex->num - 1][READ]);
-	if (execve(pipex->path, pipex->cmd, env) == -1)
+	if (pipex->if_builtin)
+	{
+		start_builtin(cmd_list, env_list, pipex->if_builtin);
+		exit (0);
+	}
+	else if (execve(pipex->path, pipex->cmd, env) == -1)
 		error(0, NULL);
 	return (0);
 }
 
-char **cmd_list_change_array(t_linked_list *cmd_list, t_pipex *pipex)
+char **cmd_list_change_array(t_linked_list **cmd_list, t_pipex *pipex)
 {
 	int i;
 	t_node *temp;
 	t_node *temp2;
+	t_linked_list *bulitin_list;
+	bulitin_list = make_new_list();
 	char **return_arr;
 	int	j;
 
 	i = 0;
 	j = -1;
-	temp = cmd_list->head;
+	temp = (*cmd_list)->head;
 	while (1)
 	{
 		if (temp->type == COMMAND || temp->type == BUILTIN)
@@ -115,16 +144,33 @@ char **cmd_list_change_array(t_linked_list *cmd_list, t_pipex *pipex)
 			if (pipex->num + 1 <= i)
 				break ;
 		}
-		if (temp->next == cmd_list->head)
+		if (temp->next == (*cmd_list)->head)
 			return (NULL);
 		temp = temp->next;
 	}
+	if (temp->type == BUILTIN)
+	{
+		if (!ft_strncmp(temp -> item, "echo", 5))
+			pipex->if_builtin = 1;
+		else if (!ft_strncmp(temp -> item, "pwd", 4))
+			pipex->if_builtin = 2;
+		else if (!ft_strncmp(temp -> item, "exit", 5))
+			pipex->if_builtin = 3;
+		else if (!ft_strncmp(temp -> item, "export", 7))
+			pipex->if_builtin = 4;
+		else if (!ft_strncmp(temp -> item, "env", 4))
+			pipex->if_builtin = 5;
+		else if (!ft_strncmp(temp -> item, "unset", 5))
+			pipex->if_builtin = 6;
+	}
 	temp2 = temp;
-	i = 1; 
-	while (temp2->next != cmd_list -> head && \
-	(temp2->next->type != 1 && temp2->next->type != 7 && temp2->next->type != 6))
+	i = 1;
+	t_node *tmp_node; 
+	while (temp2->next != (*cmd_list) -> head && temp2->next->type != 6)
 	{
 		temp2 = temp2->next;
+		tmp_node = make_new_node(temp2 -> item);
+		add_last(bulitin_list, tmp_node);
 		i++;
 	}
 	return_arr = malloc((i + 1) * sizeof(char *));
@@ -134,14 +180,16 @@ char **cmd_list_change_array(t_linked_list *cmd_list, t_pipex *pipex)
 		temp = temp->next;
 	}
 	return_arr[j] = NULL;
+	delete_all(*cmd_list);
+	*cmd_list = bulitin_list;
 	return (return_arr);
 }
 
-void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list)
+void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	int	path_idx;
 
-	pipex->cmd = cmd_list_change_array(cmd_list, pipex);
+	pipex->cmd = cmd_list_change_array(&cmd_list, pipex);
 	if (pipex->cmd == NULL)
 		error(0, NULL);
 	pipex->env = env;
@@ -154,9 +202,9 @@ void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list)
 	if (pipex->pipe_num == 0)
 		execve_start_only_one(pipex, env);
 	else if (pipex->num == 0)
-		execve_start_first(pipex, env);
+		execve_start_first(pipex, env, cmd_list, env_list);
 	else if (pipex->num == pipex->pipe_num)
-		execve_start_last(pipex, env);
+		execve_start_last(pipex, env, cmd_list, env_list);
 	else
-		execve_start_cmd(pipex, env);
+		execve_start_cmd(pipex, env, cmd_list, env_list);
 }
