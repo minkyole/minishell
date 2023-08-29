@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   fork.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/22 22:46:40 by minkyole          #+#    #+#             */
-/*   Updated: 2023/07/22 22:46:43 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/08/29 18:24:23 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,6 +162,8 @@ char **cmd_list_change_array(t_linked_list **cmd_list, t_pipex *pipex)
 			pipex->if_builtin = 5;
 		else if (!ft_strncmp(temp -> item, "unset", 5))
 			pipex->if_builtin = 6;
+		else if (!ft_strncmp(temp -> item, "cd", 3))
+			pipex->if_builtin = 7;
 	}
 	temp2 = temp;
 	i = 1;

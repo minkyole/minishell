@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/29 18:05:37 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 18:23:46 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,6 +118,6 @@ int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list);
 int ft_unset(t_linked_list *cmd_list, t_linked_list *env_list);
 void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag);
 void	delete_all(t_linked_list *list);
-int	ft_cd(t_linked_list *cmd_list);
+int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list);
 int	count_start_to_equals(char *env);
 #endif
