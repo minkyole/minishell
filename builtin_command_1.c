@@ -6,13 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/29 18:53:38 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 19:19:59 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	ft_echo(t_linked_list *linked_list, t_linked_list *env_list)
+int	ft_echo(t_linked_list *linked_list)
 {
 	int		is_option_activated;
 	int		exit_status;
