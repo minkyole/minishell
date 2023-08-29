@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/29 19:55:34 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 21:07:41 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,9 +110,10 @@ int	count_start_to_equals(char *env)
 	return 0;
 }
 
-int ft_export(t_linked_list *linked_list, t_linked_list *env_list)
+int ft_export(t_linked_list *linked_list, t_linked_list *env_list, t_linked_list *export_list)
 {
-	t_node *node;
+	t_node	*node;
+	t_node	*tmp;
 	char	*env;
 	char	*key;
 	char	*value;
@@ -126,10 +127,22 @@ int ft_export(t_linked_list *linked_list, t_linked_list *env_list)
 		delete_first(linked_list);
 	node = linked_list -> head -> next;
 	if (node == linked_list -> head)
-		return (1);
+	{
+		print_export(export_list);
+		return (exit_status);	
+	}
 	env = get_first(linked_list);
 	if (!ft_strchr(env, '='))
-		return (0);
+	{
+		while (!(node == linked_list -> head || node -> type == PIPE))
+		{
+			tmp = make_new_node(0);
+			tmp -> key = node -> item;
+			add_last(export_list, tmp);
+			node = node -> next;
+		}
+		return (exit_status);
+	}
 	key = malloc(sizeof(char) * count_start_to_equals(env));
 	value = malloc (sizeof(char) * (int) ft_strlen(env) - count_start_to_equals(env) + 1);
 	while (*env && *env != '=')

@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/29 19:54:37 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 21:02:11 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ int check_builtin(t_linked_list *cmd_list)
 	return (0);
 }
 
-void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag)
+void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list, int flag)
 {
 	if (flag == 1)
 		ft_echo(cmd_list);
@@ -125,7 +125,7 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag)
 	else if (flag == 3)
 		ft_exit(cmd_list);
 	else if (flag == 4)
-		ft_export(cmd_list, env_list);
+		ft_export(cmd_list, env_list, export_list);
 	else if (flag == 5)
 		ft_env(cmd_list, env_list);
 	else if (flag == 6)
@@ -190,10 +190,13 @@ int main(int argc, char **argv, char **env)
 {
 	t_linked_list	*cmd_list;
 	t_linked_list *env_list;
-	char **token;
+	t_linked_list *export_list;
+
+	char 			**token;
 	int				builtin;
 
 	env_list = make_new_list();
+	export_list = make_new_list();
 	(void) argc;
 	mongshell_image_print();
 	hide_ctrl_char();
@@ -215,7 +218,7 @@ int main(int argc, char **argv, char **env)
       builtin = check_builtin(cmd_list);
 	  //expand_dollar_to_environ(cmd_list, env_list);
       if (builtin)
-        start_builtin(cmd_list, env_list, builtin);
+        start_builtin(cmd_list, env_list, export_list, builtin);
       else
         cmd_start (argv, env, cmd_list, env_list);
     }
