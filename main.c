@@ -210,7 +210,6 @@ int main(int argc, char **argv, char **env)
         continue ;
       cmd_list = parse_cmd(token);
       builtin = check_builtin(cmd_list);
-	  expand_dollar_to_environ(cmd_list, env_list);
       if (builtin)
         start_builtin(cmd_list, env_list, builtin);
       else

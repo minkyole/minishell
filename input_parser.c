@@ -172,12 +172,18 @@ char **cut_character_array(char *inp)
 			continue ;
 		}
 		else if ((flag == 1 && inp[i] == ' ') || (flag == 2 && (inp[i] == ' ' || inp[i] == '\'' || \
-		inp[i] == '\"' || inp[i] == '<' || inp[i] == '>' || inp[i] == '$' || inp[i] == '|')))
+		inp[i] == '\"' || inp[i] == '<' || inp[i] == '>' || inp[i] == '|')))
 		{
 			return_value[return_idx++] = cut_charactor_space(inp, start, i);
 			flag = 0;
 			while (inp[i] == ' ')
 				i++;
+		}
+		else if (flag == 2 && inp[i] == '$')
+		{
+			return_value[return_idx++] = cut_charactor_space(inp, start, i);
+			start = i;
+			flag = 1;
 		}
 		if (inp[i] == '>')
 		{
@@ -191,15 +197,6 @@ char **cut_character_array(char *inp)
 		else if (inp[i] == '<')
 		{
 			return_value[return_idx++] = ft_strdup("<");
-			i++;
-			while (inp[i] == ' ')
-				i++;
-			start = i;
-			continue ;
-		}
-		else if (inp[i] == '$')
-		{
-			return_value[return_idx++] = ft_strdup("$");
 			i++;
 			while (inp[i] == ' ')
 				i++;
