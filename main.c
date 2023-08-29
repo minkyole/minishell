@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/29 19:14:55 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 19:38:38 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -210,6 +210,7 @@ int main(int argc, char **argv, char **env)
         continue ;
       cmd_list = parse_cmd(token);
       builtin = check_builtin(cmd_list);
+	  expand_dollar_to_environ(cmd_list, env_list);
       if (builtin)
         start_builtin(cmd_list, env_list, builtin);
       else
