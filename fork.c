@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/22 22:46:40 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/29 18:24:23 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 21:06:21 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	execve_start_only_one(t_pipex *pipex, char **env)
 }
 
 int	execve_start_first(t_pipex *pipex, char **env, \
-t_linked_list *cmd_list, t_linked_list *env_list)
+t_linked_list *cmd_list, t_linked_list *export_list, t_linked_list *env_list)
 {
 	// init_pipex(pipex, 1);
 	close_pipe(pipex, pipex->num);
@@ -53,7 +53,7 @@ t_linked_list *cmd_list, t_linked_list *env_list)
 	close(pipex->fildes[pipex->num][WRITE]);
 	if (pipex->if_builtin)
 	{
-		start_builtin(cmd_list, env_list, pipex->if_builtin);
+		start_builtin(cmd_list, env_list, export_list, pipex->if_builtin);
 		exit (0);
 	}
 	else if (execve(pipex->path, pipex->cmd, env) == -1)
@@ -62,7 +62,7 @@ t_linked_list *cmd_list, t_linked_list *env_list)
 }
 
 int	execve_start_last(t_pipex *pipex, char **env, \
-t_linked_list *cmd_list, t_linked_list *env_list)
+t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 {
 	// init_pipex(pipex, 2);
 	close_pipe(pipex, pipex->num);
@@ -84,7 +84,7 @@ t_linked_list *cmd_list, t_linked_list *env_list)
 	close(pipex->fildes[pipex->num - 1][READ]);
 	if (pipex->if_builtin)
 	{
-		start_builtin(cmd_list, env_list, pipex->if_builtin);
+		start_builtin(cmd_list, env_list, export_list, pipex->if_builtin);
 		exit (0);
 	}
 	else if (execve(pipex->path, pipex->cmd, env) == -1)
@@ -93,7 +93,7 @@ t_linked_list *cmd_list, t_linked_list *env_list)
 }
 
 int	execve_start_cmd(t_pipex *pipex, char **env, \
-t_linked_list *cmd_list, t_linked_list *env_list)
+t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 {
 	close_pipe(pipex, pipex->num);
 	if (pipex->if_builtin == 0)
@@ -115,7 +115,7 @@ t_linked_list *cmd_list, t_linked_list *env_list)
 	close(pipex->fildes[pipex->num - 1][READ]);
 	if (pipex->if_builtin)
 	{
-		start_builtin(cmd_list, env_list, pipex->if_builtin);
+		start_builtin(cmd_list, env_list, export_list, pipex->if_builtin);
 		exit (0);
 	}
 	else if (execve(pipex->path, pipex->cmd, env) == -1)
@@ -187,7 +187,7 @@ char **cmd_list_change_array(t_linked_list **cmd_list, t_pipex *pipex)
 	return (return_arr);
 }
 
-void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list)
+void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 {
 	int	path_idx;
 
@@ -204,9 +204,9 @@ void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_
 	if (pipex->pipe_num == 0)
 		execve_start_only_one(pipex, env);
 	else if (pipex->num == 0)
-		execve_start_first(pipex, env, cmd_list, env_list);
+		execve_start_first(pipex, env, cmd_list, env_list, export_list);
 	else if (pipex->num == pipex->pipe_num)
-		execve_start_last(pipex, env, cmd_list, env_list);
+		execve_start_last(pipex, env, cmd_list, env_list, export_list);
 	else
-		execve_start_cmd(pipex, env, cmd_list, env_list);
+		execve_start_cmd(pipex, env, cmd_list, env_list, export_list);
 }

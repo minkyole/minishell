@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/29 18:47:04 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 21:06:12 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,14 +93,14 @@ void	free_two_dimension_array(char **str, int n);
 char **cut_character_array(char *inp);
 int brand_type(char **inp, int is_args);
 void	mongshell_image_print(void);
-int		execve_start_first(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
-int		execve_start_last(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
-int		execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
+int		execve_start_first(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
+int		execve_start_last(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_listm, t_linked_list *export_list);
+int		execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
 void	init_pipex(t_pipex *pipex, int flag);
 void	error(int flag, t_pipex *pipex);
 int		check_path(t_pipex *pipex);
 char	*where_command_in_path(t_pipex *pipex);
-void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
+void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
 void	free_pipe(t_pipex *pipex);
 void	close_pipe(t_pipex *pipex, int flag);
 void	init_pipe(t_pipex *pipex);
@@ -110,15 +110,16 @@ int max(int a, int b);
 int	ft_echo(t_linked_list *linked_list);
 int	ft_pwd(t_linked_list *linked_list);
 int ft_exit(t_linked_list *linked_list);
-int ft_export(t_linked_list *linked_list, t_linked_list *env_list);
+int ft_export(t_linked_list *linked_list, t_linked_list *env_list, t_linked_list *export_list);
 void	add_environ(t_linked_list *linked_list, char *key, char *value);
 char	*find_environ(t_linked_list *linked_list, char *key);
 void delete_environ(t_linked_list *linked_list, char *key);
 void print_environ(t_linked_list *linked_list);
 int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list);
 int ft_unset(t_linked_list *cmd_list, t_linked_list *env_list);
-void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag);
+void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list, int flag);
 void	delete_all(t_linked_list *list);
 int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list);
 int	count_start_to_equals(char *env);
+void print_export(t_linked_list *linked_list);
 #endif
