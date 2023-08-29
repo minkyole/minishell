@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/29 18:07:11 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 18:36:28 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,8 +108,8 @@ int check_builtin(t_linked_list *cmd_list)
 				return (5);
 			else if (!ft_strncmp(curr_cmd -> item, "unset", 6))
 				return (6);
-      else if (!ft_strncmp(curr_cmd -> item, "cd", 3))
-        return (7);
+			else if (!ft_strncmp(curr_cmd -> item, "cd", 3))
+				return (7);
 		}
 		curr_cmd = cmd_list -> head -> next;
 	}
@@ -130,8 +130,8 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag)
 		ft_env(cmd_list, env_list);
 	else if (flag == 6)
 		ft_unset(cmd_list, env_list);
-  else if (flag == 7)
-    ft_cd(cmd_list, env_list);
+	else if (flag == 7)
+		ft_cd(cmd_list, env_list);
 }
 
 void parse_envp(char **env, t_linked_list *env_list)

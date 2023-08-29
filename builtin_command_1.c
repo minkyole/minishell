@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/29 17:33:48 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 18:33:19 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -195,7 +195,7 @@ int ft_unset(t_linked_list *cmd_list, t_linked_list *env_list)
 	return (exit_status);
 }
 
-int	ft_cd(t_linked_list *cmd_list)
+int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	int				exit_status;
 	t_node			*node;
@@ -208,7 +208,7 @@ int	ft_cd(t_linked_list *cmd_list)
 		delete_first(cmd_list);
 	node = cmd_list -> head -> next;
 	if (node == cmd_list -> head)
-		chdir("/");
+		chdir(find_environ(env_list, "HOME"));
 	else
 		is_open_failed = chdir(node -> item);
 	if (is_open_failed == -1)
