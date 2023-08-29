@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/29 18:23:46 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 18:47:04 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@
 # define REDIRECTING_OUTPUT 9
 # define REDIRECTING_APPEND_OUTPUT 10
 # define HERE_DOC 11
+# define DOLLAR 12
 # define READ 0
 # define WRITE 1
 # define STDIN 0
