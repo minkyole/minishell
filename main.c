@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/28 20:25:30 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 18:07:11 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,7 @@ void hide_ctrl_char() {
     tcsetattr(0, TCSANOW, &term);
 }
 
+
 int check_builtin(t_linked_list *cmd_list)
 {
 	t_node	*curr_cmd;
@@ -107,6 +108,8 @@ int check_builtin(t_linked_list *cmd_list)
 				return (5);
 			else if (!ft_strncmp(curr_cmd -> item, "unset", 6))
 				return (6);
+      else if (!ft_strncmp(curr_cmd -> item, "cd", 3))
+        return (7);
 		}
 		curr_cmd = cmd_list -> head -> next;
 	}
@@ -127,6 +130,41 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag)
 		ft_env(cmd_list, env_list);
 	else if (flag == 6)
 		ft_unset(cmd_list, env_list);
+  else if (flag == 7)
+    ft_cd(cmd_list, env_list);
+}
+
+void parse_envp(char **env, t_linked_list *env_list)
+{
+	int   i;
+  	int   j;
+	char *key;
+	char *value;
+	t_node *node;
+
+	i = 0;
+  while (env[i])
+  {
+	j = 0;
+    key = malloc(sizeof(char) * count_start_to_equals(env[i]));
+    value = malloc (sizeof(char) * (int) ft_strlen(env[i]) - count_start_to_equals(env[i]) + 1);
+	while (env[i][j] && env[i][j] != '=')
+	{
+		key[j] = env[i][j];
+		j++; 
+	}
+	j = 0;
+	while (env[i][j])
+	{
+		value[j] = env[i][j];
+		j++;
+	}
+	node = make_new_node(value);
+	node -> key = key;
+	add_last(env_list, node);
+	i++;
+  }
+
 }
 
 int main(int argc, char **argv, char **env) 
@@ -140,26 +178,26 @@ int main(int argc, char **argv, char **env)
 	(void) argc;
 	mongshell_image_print();
 	hide_ctrl_char();
+	parse_envp(env, env_list);
 	signal(SIGINT, handle_sigint);
 	signal(SIGQUIT, handle_sigquit);
+
     while (1)
     {
-		char *cmd;
-		cmd = readline("mongshell-1.0$ ");
-		if (!cmd)
-			exit(0);
-		add_history(cmd);
-		token = cut_character_array(cmd);
-		if (token == NULL)
-			continue ;
-		cmd_list = parse_cmd(token);
-		builtin = check_builtin(cmd_list);
-		if (builtin)
-			start_builtin(cmd_list, env_list, builtin);
-		else
-			cmd_start (argv, env, cmd_list, env_list);
+      char *cmd;
+      cmd = readline("mongshell-1.0$ ");
+      if (!cmd)
+        exit(0);
+      add_history(cmd);
+      token = cut_character_array(cmd);
+      if (token == NULL)
+        continue ;
+      cmd_list = parse_cmd(token);
+      builtin = check_builtin(cmd_list);
+      if (builtin)
+        start_builtin(cmd_list, env_list, builtin);
+      else
+        cmd_start (argv, env, cmd_list, env_list);
     }
-
-
     return (0);
 }
