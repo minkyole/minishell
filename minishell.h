@@ -30,6 +30,7 @@
 # define REDIRECTING_OUTPUT 9
 # define REDIRECTING_APPEND_OUTPUT 10
 # define HERE_DOC 11
+# define DOLLAR 12
 # define READ 0
 # define WRITE 1
 # define STDIN 0

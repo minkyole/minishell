@@ -184,20 +184,20 @@ int main(int argc, char **argv, char **env)
 
     while (1)
     {
-      char *cmd;
-      cmd = readline("mongshell-1.0$ ");
-      if (!cmd)
-        exit(0);
-      add_history(cmd);
-      token = cut_character_array(cmd);
-      if (token == NULL)
-        continue ;
-      cmd_list = parse_cmd(token);
-      builtin = check_builtin(cmd_list);
-      if (builtin)
-        start_builtin(cmd_list, env_list, builtin);
-      else
-        cmd_start (argv, env, cmd_list, env_list);
+		char *cmd;
+		cmd = readline("mongshell-1.0$ ");
+		if (!cmd)
+			exit(0);
+		add_history(cmd);
+		token = cut_character_array(cmd);
+		if (token == NULL)
+			continue ;
+		cmd_list = parse_cmd(token);
+		builtin = check_builtin(cmd_list);
+		if (builtin)
+			start_builtin(cmd_list, env_list, builtin);
+		else
+			cmd_start (argv, env, cmd_list, env_list);
     }
     return (0);
 }
