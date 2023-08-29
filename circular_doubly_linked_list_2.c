@@ -63,3 +63,17 @@ char	*get_last(t_linked_list *list)
 	node = head -> prev;
 	return (node -> item);
 }
+
+void	delete_all(t_linked_list *list)
+{
+	t_node *node;
+
+	node = list -> head -> next;
+	while (node != list -> head)
+	{
+		delete_first(list);
+		node = list -> head -> next;
+	}
+	free(list -> head);
+	free(list);
+}

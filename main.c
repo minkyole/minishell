@@ -86,6 +86,54 @@ void hide_ctrl_char() {
     tcsetattr(0, TCSANOW, &term);
 }
 
+
+int check_builtin(t_linked_list *cmd_list)
+{
+	t_node	*curr_cmd;
+
+	curr_cmd = cmd_list -> head -> next;
+	if (cmd_list -> head != curr_cmd)
+	{
+		if (curr_cmd -> type == BUILTIN)
+		{
+			if (!ft_strncmp(curr_cmd -> item, "echo", 5))
+				return (1);
+			else if (!ft_strncmp(curr_cmd -> item, "pwd", 4))
+				return (2);
+			else if (!ft_strncmp(curr_cmd -> item, "exit", 5))
+				return (3);
+			else if (!ft_strncmp(curr_cmd -> item, "export", 7))
+				return (4);
+			else if (!ft_strncmp(curr_cmd -> item, "env", 4))
+				return (5);
+			else if (!ft_strncmp(curr_cmd -> item, "unset", 6))
+				return (6);
+      else if (!ft_strncmp(curr_cmd -> item, "cd", 3))
+        return (7);
+		}
+		curr_cmd = cmd_list -> head -> next;
+	}
+	return (0);
+}
+
+void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag)
+{
+	if (flag == 1)
+		ft_echo(cmd_list);
+	else if (flag == 2)
+		ft_pwd(cmd_list);
+	else if (flag == 3)
+		ft_exit(cmd_list);
+	else if (flag == 4)
+		ft_export(cmd_list, env_list);
+	else if (flag == 5)
+		ft_env(cmd_list, env_list);
+	else if (flag == 6)
+		ft_unset(cmd_list, env_list);
+  else if (flag == 7)
+    ft_cd(cmd_list, env_list);
+}
+
 void parse_envp(char **env, t_linked_list *env_list)
 {
 	int   i;
@@ -116,58 +164,40 @@ void parse_envp(char **env, t_linked_list *env_list)
 	add_last(env_list, node);
 	i++;
   }
+
 }
 
 int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
-  t_linked_list *env_list;
-	t_node			*curr_cmd;
+	t_linked_list *env_list;
 	char **token;
-  env_list = make_new_list();
+	int				builtin;
 
+	env_list = make_new_list();
 	(void) argc;
 	mongshell_image_print();
 	hide_ctrl_char();
 	parse_envp(env, env_list);
 	signal(SIGINT, handle_sigint);
 	signal(SIGQUIT, handle_sigquit);
+
     while (1)
     {
-    	char *cmd;
-        cmd = readline("mongshell-1.0$ ");
+      char *cmd;
+      cmd = readline("mongshell-1.0$ ");
       if (!cmd)
         exit(0);
-          add_history(cmd);
+      add_history(cmd);
       token = cut_character_array(cmd);
       if (token == NULL)
         continue ;
       cmd_list = parse_cmd(token);
-      //cmd_start (argv, env, cmd_list);
-      (void) argc;
-      (void) argv;
-      (void) env;
-      curr_cmd = cmd_list -> head -> next;
-      if (cmd_list -> head != curr_cmd)
-      {
-        if (!ft_strncmp(curr_cmd -> item, "echo", 5) && curr_cmd -> type == BUILTIN)
-          ft_echo(cmd_list);
-        else if (!ft_strncmp(curr_cmd -> item, "pwd", 4) && curr_cmd -> type == BUILTIN)
-          ft_pwd(cmd_list);
-        else if (!ft_strncmp(curr_cmd -> item, "exit", 5) && curr_cmd -> type == BUILTIN)
-          ft_exit(cmd_list);
-        else if (!ft_strncmp(curr_cmd -> item, "export", 7) && curr_cmd -> type == BUILTIN)
-          ft_export(cmd_list, env_list);
-        else if (!ft_strncmp(curr_cmd -> item, "env", 4) && curr_cmd -> type == BUILTIN)
-          ft_env(cmd_list, env_list);
-        else if (!ft_strncmp(curr_cmd -> item, "unset", 5) && curr_cmd -> type == BUILTIN)
-          ft_unset(cmd_list, env_list);
-        else if (!ft_strncmp(curr_cmd -> item, "cd", 3) && curr_cmd -> type == BUILTIN)
-          ft_cd(cmd_list);
-        curr_cmd = cmd_list -> head -> next;
-      }
+      builtin = check_builtin(cmd_list);
+      if (builtin)
+        start_builtin(cmd_list, env_list, builtin);
+      else
+        cmd_start (argv, env, cmd_list, env_list);
     }
-
-
     return (0);
 }

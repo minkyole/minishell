@@ -43,9 +43,10 @@ void	pipex_init(t_pipex *pipex, char **argv, t_linked_list *cmd_list)
 	pipex->argv = argv;
 	pipex->pipe_num = cmd_list->command_num - 1;
 	pipex->here_doc = 0;
+	pipex->if_builtin = 0;
 }
 
-int	cmd_start(char **argv, char **env, t_linked_list *cmd_list)
+int	cmd_start(char **argv, char **env, t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	t_pipex	pipex;
 
@@ -59,7 +60,7 @@ int	cmd_start(char **argv, char **env, t_linked_list *cmd_list)
 		if (pipex.pid2 == -1)
 			error(0, NULL);
 		if (pipex.pid2 == 0)
-			fork_process(&pipex, env, cmd_list);
+			fork_process(&pipex, env, cmd_list, env_list);
 	}
 	close_pipe(&pipex, -1);
 	while (wait(&pipex.stat_loc) != -1)
