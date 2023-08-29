@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/29 19:38:38 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 19:54:37 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,10 +136,11 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag)
 
 void parse_envp(char **env, t_linked_list *env_list)
 {
-	int   i;
-  	int   j;
-	char *key;
-	char *value;
+	int   	i;
+  	int   	j;
+	int		k;
+	char 	*key;
+	char 	*value;
 	t_node *node;
 
 	i = 0;
@@ -147,17 +148,19 @@ void parse_envp(char **env, t_linked_list *env_list)
   {
 	j = 0;
     key = malloc(sizeof(char) * count_start_to_equals(env[i]));
-    value = malloc (sizeof(char) * (int) ft_strlen(env[i]) - count_start_to_equals(env[i]) + 1);
+    value = malloc (sizeof(char) * (int) ft_strlen(env[i]) - count_start_to_equals(env[i]));
 	while (env[i][j] && env[i][j] != '=')
 	{
 		key[j] = env[i][j];
 		j++; 
 	}
-	j = 0;
+	j++;
+	k = 0;
 	while (env[i][j])
 	{
-		value[j] = env[i][j];
+		value[k] = env[i][j];
 		j++;
+		k++;
 	}
 	node = make_new_node(value);
 	node -> key = key;
@@ -210,7 +213,7 @@ int main(int argc, char **argv, char **env)
         continue ;
       cmd_list = parse_cmd(token);
       builtin = check_builtin(cmd_list);
-	  expand_dollar_to_environ(cmd_list, env_list);
+	  //expand_dollar_to_environ(cmd_list, env_list);
       if (builtin)
         start_builtin(cmd_list, env_list, builtin);
       else

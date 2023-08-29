@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/14 01:10:51 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/24 19:17:10 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 19:54:16 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ int	print_all(t_linked_list *list)
 	node = list -> head -> next;
 	while (i < size)
 	{
-		printf("%s %d\n", node -> item, node -> type);
+		printf("%s\n", node -> item);
 		node = node -> next;
 		i++;
 	}
