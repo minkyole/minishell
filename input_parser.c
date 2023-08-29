@@ -148,6 +148,7 @@ char **cut_character_array(char *inp)
 
 	start = 0;
 	cnt_word = count_word(inp);
+	printf("cnt_word %d\n", cnt_word);
 	if (cnt_word == 0)
 		return (NULL);
     return_value = malloc((cnt_word + 1) * sizeof (char *));
@@ -183,9 +184,11 @@ char **cut_character_array(char *inp)
 		{
 			return_value[return_idx++] = cut_charactor_space(inp, start, i);
 			start = i;
-			flag = 1;
+			flag = 2;
 		}
-		if (inp[i] == '>')
+		if (i >= len)
+			break ;
+		else if (inp[i] == '>')
 		{
 			return_value[return_idx++] = ft_strdup(">");
 			i++;
@@ -238,6 +241,8 @@ char **cut_character_array(char *inp)
 				i++;
 			start = i--;
 		}
+		else if (flag == 0 && inp[i] == ' ')
+			;
 		else
 		{
 			if (flag == 1)
