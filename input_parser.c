@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:05 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/28 14:02:00 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 19:55:25 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,7 +148,6 @@ char **cut_character_array(char *inp)
 
 	start = 0;
 	cnt_word = count_word(inp);
-	printf("cnt_word %d\n", cnt_word);
 	if (cnt_word == 0)
 		return (NULL);
     return_value = malloc((cnt_word + 1) * sizeof (char *));
