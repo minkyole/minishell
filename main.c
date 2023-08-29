@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/28 20:25:30 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 18:07:11 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,38 @@ void hide_ctrl_char() {
     tcsetattr(0, TCSANOW, &term);
 }
 
+void parse_envp(char **env, t_linked_list *env_list)
+{
+	int   i;
+  	int   j;
+	char *key;
+	char *value;
+	t_node *node;
+
+	i = 0;
+  while (env[i])
+  {
+	j = 0;
+    key = malloc(sizeof(char) * count_start_to_equals(env[i]));
+    value = malloc (sizeof(char) * (int) ft_strlen(env[i]) - count_start_to_equals(env[i]) + 1);
+	while (env[i][j] && env[i][j] != '=')
+	{
+		key[j] = env[i][j];
+		j++; 
+	}
+	j = 0;
+	while (env[i][j])
+	{
+		value[j] = env[i][j];
+		j++;
+	}
+	node = make_new_node(value);
+	node -> key = key;
+	add_last(env_list, node);
+	i++;
+  }
+}
+
 int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
@@ -97,6 +129,7 @@ int main(int argc, char **argv, char **env)
 	(void) argc;
 	mongshell_image_print();
 	hide_ctrl_char();
+	parse_envp(env, env_list);
 	signal(SIGINT, handle_sigint);
 	signal(SIGQUIT, handle_sigquit);
     while (1)
@@ -110,7 +143,10 @@ int main(int argc, char **argv, char **env)
       if (token == NULL)
         continue ;
       cmd_list = parse_cmd(token);
-      cmd_start (argv, env, cmd_list);
+      //cmd_start (argv, env, cmd_list);
+      (void) argc;
+      (void) argv;
+      (void) env;
       curr_cmd = cmd_list -> head -> next;
       if (cmd_list -> head != curr_cmd)
       {
@@ -126,6 +162,8 @@ int main(int argc, char **argv, char **env)
           ft_env(cmd_list, env_list);
         else if (!ft_strncmp(curr_cmd -> item, "unset", 5) && curr_cmd -> type == BUILTIN)
           ft_unset(cmd_list, env_list);
+        else if (!ft_strncmp(curr_cmd -> item, "cd", 3) && curr_cmd -> type == BUILTIN)
+          ft_cd(cmd_list);
         curr_cmd = cmd_list -> head -> next;
       }
     }
