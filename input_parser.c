@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-t_linked_list    *parse_cmd(char **inp)
+t_linked_list    *parse_cmd(char **inp, t_linked_list *env_list)
 {
     int i;
     int j;
@@ -27,7 +27,7 @@ t_linked_list    *parse_cmd(char **inp)
 	while (inp[i])
     {
         node = make_new_node(inp[i]);
-        node -> type = brand_type(&inp[i], is_args);
+        node -> type = brand_type(&inp[i], is_args, env_list);
 		node -> item = inp[i];
         add_last(cmd_list, node);
 		if (node -> type == COMMAND || node -> type == BUILTIN)

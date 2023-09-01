@@ -34,12 +34,57 @@ void	mongshell_image_print(void)
     printf("\x1b[0;34m%21cminjeon2 minkyole\n\x1b[0m", ' ');
 }
 
-int brand_type(char **inp, int is_args)
-{ 					/*quote $()기능 구현하기*/
+void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
+{
+	int start;
+	int	i;
+	int	dollar_size;
+	char *prev_str;
+	char *dollar_str;
+	char *temp;
+
+	i = 0;
+	while (1)
+	{
+		if ((*inp)[i] == '$')
+		{
+			start = i;
+			printf("%d\n", i);
+			while ((*inp)[++i] != '\0' && (*inp)[i] != '$' && (*inp)[i] != ' ')
+				;
+			prev_str = malloc (start + 1);
+			ft_memcpy(prev_str, *inp, start);
+			dollar_str = malloc (i - start);
+			ft_memcpy(dollar_str, &(*inp)[start + 1], i - start - 1);
+			temp = ft_strdup(find_environ(env_list, dollar_str));
+			dollar_size = ft_strlen(temp);
+			free(dollar_str);
+			dollar_str = temp;
+			temp = ft_strjoin(prev_str, dollar_str);
+			free (dollar_str);
+			free(prev_str);
+			dollar_str = temp;
+			temp = ft_strjoin(dollar_str, &(*inp)[i]),ft_strlen(&(*inp)[i]);
+			free (dollar_str);
+			free (*inp);
+			*inp = temp;
+			i = i - (i - start - dollar_size) - 1;
+		}
+		if ((*inp)[i] == '\0')
+			break ;
+		i++;
+	}
+}
+
+int brand_type(char **inp, int is_args, t_linked_list *env_list)
+{
 	if (*inp[0] == '\'')
 		*inp = ft_strtrim(*inp, "\'");
 	else if (*inp[0] == '\"')
+	{
 		*inp = ft_strtrim(*inp, "\"");
+		dollar_expend_in_double_quote(inp, env_list);
+	}
 	else if (!ft_strncmp(*inp, "|", 1))
 		return (PIPE);
 	else if (!ft_strncmp(*inp, "<<", 2))
@@ -50,6 +95,8 @@ int brand_type(char **inp, int is_args)
 		return (REDIRECTING_INPUT);
 	else if (!ft_strncmp(*inp, ">", 1))
 		return (REDIRECTING_OUTPUT);
+	else if (!ft_strncmp(*inp, "$", 1))
+		return (DOLLAR);
 	if(is_args)
 		return (ARGS);
 	if (!ft_strncmp(*inp, "echo", 5) || !ft_strncmp(*inp, "cd", 3) || !ft_strncmp(*inp, "pwd", 4) \
@@ -172,14 +219,17 @@ void parse_envp(char **env, t_linked_list *env_list)
 void	expand_dollar_to_environ(t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	t_node	*node;
+	char	*tmp;
 
 	node = cmd_list -> head -> next;
 	while (node != cmd_list -> head)
 	{
 		if (node -> type == DOLLAR)
 		{
+			tmp = node -> item;
 			node -> item++;
 			node -> item = find_environ(env_list, node -> item);
+			free(node -> item);
 			break ;
 		}
 		node = node -> next;
@@ -206,21 +256,22 @@ int main(int argc, char **argv, char **env)
 
     while (1)
     {
-      char *cmd;
-      cmd = readline("mongshell-1.0$ ");
-      if (!cmd)
-        exit(0);
-      add_history(cmd);
-      token = cut_character_array(cmd);
-      if (token == NULL)
-        continue ;
-      cmd_list = parse_cmd(token);
-      builtin = check_builtin(cmd_list);
-	  //expand_dollar_to_environ(cmd_list, env_list);
-      if (builtin)
-        start_builtin(cmd_list, env_list, export_list, builtin);
-      else
-        cmd_start (argv, env, cmd_list, env_list);
+    	char *cmd;
+    	cmd = readline("mongshell-1.0$ ");
+    	if (!cmd)
+    		exit(0);
+    	add_history(cmd);
+    	token = cut_character_array(cmd);
+    	if (token == NULL)
+    		continue ;
+    	cmd_list = parse_cmd(token, env_list);
+    	builtin = check_builtin(cmd_list);
+		expand_dollar_to_environ(cmd_list, env_list);
+		print_all(cmd_list);
+    	if (builtin)
+    		start_builtin(cmd_list, env_list, export_list, builtin);
+    	else
+        	cmd_start (argv, env, cmd_list, env_list);
     }
     return (0);
 }
