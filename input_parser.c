@@ -179,12 +179,6 @@ char **cut_character_array(char *inp)
 			while (inp[i] == ' ')
 				i++;
 		}
-		else if (flag == 2 && inp[i] == '$')
-		{
-			return_value[return_idx++] = cut_charactor_space(inp, start, i);
-			start = i;
-			flag = 2;
-		}
 		if (i >= len)
 			break ;
 		else if (inp[i] == '>')

@@ -78,14 +78,7 @@ void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 
 int brand_type(char **inp, int is_args, t_linked_list *env_list)
 {
-	char	*temp;
-	if (!ft_strncmp(*inp, "$", 1))
-	{
-		temp = find_environ(env_list, &(*inp)[1]);
-		free (*inp);
-		*inp = temp;
-	}
-	else if (*inp[0] == '\'')
+	if (*inp[0] == '\'')
 		*inp = ft_strtrim(*inp, "\'");
 	else if (*inp[0] == '\"')
 	{
@@ -102,6 +95,8 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list)
 		return (REDIRECTING_INPUT);
 	else if (!ft_strncmp(*inp, ">", 1))
 		return (REDIRECTING_OUTPUT);
+	else
+		dollar_expend_in_double_quote(inp, env_list);
 	if(is_args)
 		return (ARGS);
 	if (!ft_strncmp(*inp, "echo", 5) || !ft_strncmp(*inp, "cd", 3) || !ft_strncmp(*inp, "pwd", 4) \
