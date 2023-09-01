@@ -18,8 +18,14 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	char	*parr;
 
 	all_len = 0;
-	if (s2 == NULL)
-		return ((char *)s1);
+	if (s2 == NULL && s1 != NULL)
+	{
+		parr = malloc(ft_strlen(s1) + 1);
+		if (parr == 0)
+			return (0);
+		ft_memcpy(parr, (char *)s1, ft_strlen(s1) + 1);
+		return (parr);
+	}
 	else if (s1 == NULL)
 	{
 		parr = malloc(ft_strlen(s2) + 1);
