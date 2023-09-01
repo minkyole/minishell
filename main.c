@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/29 19:38:38 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/08/29 21:02:11 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -163,7 +163,7 @@ int check_builtin(t_linked_list *cmd_list)
 	return (0);
 }
 
-void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag)
+void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list, int flag)
 {
 	if (flag == 1)
 		ft_echo(cmd_list);
@@ -172,7 +172,7 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag)
 	else if (flag == 3)
 		ft_exit(cmd_list);
 	else if (flag == 4)
-		ft_export(cmd_list, env_list);
+		ft_export(cmd_list, env_list, export_list);
 	else if (flag == 5)
 		ft_env(cmd_list, env_list);
 	else if (flag == 6)
@@ -183,10 +183,11 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, int flag)
 
 void parse_envp(char **env, t_linked_list *env_list)
 {
-	int   i;
-  	int   j;
-	char *key;
-	char *value;
+	int   	i;
+  	int   	j;
+	int		k;
+	char 	*key;
+	char 	*value;
 	t_node *node;
 
 	i = 0;
@@ -194,17 +195,19 @@ void parse_envp(char **env, t_linked_list *env_list)
   {
 	j = 0;
     key = malloc(sizeof(char) * count_start_to_equals(env[i]));
-    value = malloc (sizeof(char) * (int) ft_strlen(env[i]) - count_start_to_equals(env[i]) + 1);
+    value = malloc (sizeof(char) * (int) ft_strlen(env[i]) - count_start_to_equals(env[i]));
 	while (env[i][j] && env[i][j] != '=')
 	{
 		key[j] = env[i][j];
 		j++; 
 	}
-	j = 0;
+	j++;
+	k = 0;
 	while (env[i][j])
 	{
-		value[j] = env[i][j];
+		value[k] = env[i][j];
 		j++;
+		k++;
 	}
 	node = make_new_node(value);
 	node -> key = key;
@@ -237,10 +240,13 @@ int main(int argc, char **argv, char **env)
 {
 	t_linked_list	*cmd_list;
 	t_linked_list *env_list;
-	char **token;
+	t_linked_list *export_list;
+
+	char 			**token;
 	int				builtin;
 
 	env_list = make_new_list();
+	export_list = make_new_list();
 	(void) argc;
 	mongshell_image_print();
 	hide_ctrl_char();
@@ -263,7 +269,7 @@ int main(int argc, char **argv, char **env)
 		expand_dollar_to_environ(cmd_list, env_list);
 		print_all(cmd_list);
     	if (builtin)
-    		start_builtin(cmd_list, env_list, builtin);
+    		start_builtin(cmd_list, env_list, export_list, builtin);
     	else
         	cmd_start (argv, env, cmd_list, env_list);
     }
