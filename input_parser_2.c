@@ -58,11 +58,6 @@ int	count_word(char *str)
 			flag = 1;
 			count++;
 		}
-		else if (str[i] == '$')
-		{
-			flag = 0;
-			count++;
-		}
 		else
 		{
 			if (flag == 1)
