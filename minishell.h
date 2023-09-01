@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/29 21:06:12 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/01 20:34:22 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ void	free_pipe(t_pipex *pipex);
 void	close_pipe(t_pipex *pipex, int flag);
 void	init_pipe(t_pipex *pipex);
 void	fork_start(t_pipex *pipex, char **env);
-int		cmd_start(char **argv, char **env, t_linked_list *cmd_list, t_linked_list *env_list);
+int	cmd_start(char **argv, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
 int max(int a, int b);
 int	ft_echo(t_linked_list *linked_list);
 int	ft_pwd(t_linked_list *linked_list);
