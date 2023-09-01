@@ -271,7 +271,7 @@ int main(int argc, char **argv, char **env)
     	if (builtin)
     		start_builtin(cmd_list, env_list, export_list, builtin);
     	else
-        	cmd_start (argv, env, cmd_list, env_list);
+        	cmd_start (argv, env, cmd_list, env_list, export_list);
     }
     return (0);
 }
