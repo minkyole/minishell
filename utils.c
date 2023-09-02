@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:02:08 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/28 15:57:10 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/02 19:39:51 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,4 +27,39 @@ int max(int a, int b)
 	if (a > b)
 		return (a);
 	return (b);
+}
+
+t_node	*find_node_by_idx(t_linked_list *export_list, int idx)
+{
+	t_node *node;
+
+	node = export_list -> head -> next;
+	while (idx)
+	{
+		node = node -> next;
+		idx--;
+	}
+	return (node);
+}
+
+void	arrange_export_list(t_linked_list *export_list)
+{
+	int	size;
+	int	i;
+	int	j;
+
+	i = 0;
+	size = export_list -> size;
+	while (i < size - 1)
+	{
+		j = i;
+		while (j < size)
+		{
+			if (ft_strncmp(find_node_by_idx(export_list, i) -> key, find_node_by_idx(export_list, j) -> key, \
+			max(ft_strlen(find_node_by_idx(export_list, i) -> key), ft_strlen(find_node_by_idx(export_list, j) -> key))) > 0)
+				swap_nodes(find_node_by_idx(export_list, j), find_node_by_idx(export_list, i));
+			j++;
+		}
+		i++;
+	}
 }
