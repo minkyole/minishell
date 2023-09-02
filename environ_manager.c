@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 15:37:17 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/01 21:01:14 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/02 18:37:01 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,21 +28,23 @@ char	*find_environ(t_linked_list *linked_list, char *key)
 	node = linked_list -> head -> next;
 	while (node != linked_list -> head)
 	{
-		if (!ft_strncmp(node -> key, key, max(ft_strlen(node -> key), ft_strlen(key))))
+		if (!ft_strncmp(node -> key, key, \
+		max(ft_strlen(node -> key), ft_strlen(key))))
 			return (node -> item);
 		node = node -> next;
 	}
 	return (ft_strdup(""));
 }
 
-void delete_environ(t_linked_list *linked_list, char *key)
+void	delete_environ(t_linked_list *linked_list, char *key)
 {
-	t_node *node;
+	t_node	*node;
 
 	node = linked_list -> head -> next;
 	while (node != linked_list -> head)
 	{
-		if (!ft_strncmp(node -> key, key, max(ft_strlen(node -> key), ft_strlen(key))))
+		if (!ft_strncmp(node -> key, key, max(ft_strlen(node -> key), \
+		ft_strlen(key))))
 		{
 			node -> prev -> next = node -> next;
 			node -> next -> prev = node -> prev;
@@ -53,9 +55,9 @@ void delete_environ(t_linked_list *linked_list, char *key)
 	}
 }
 
-void print_environ(t_linked_list *linked_list)
+void	print_environ(t_linked_list *linked_list)
 {
-	t_node *node;
+	t_node	*node;
 
 	node = linked_list -> head -> next;
 	while (node != linked_list -> head)
@@ -65,9 +67,9 @@ void print_environ(t_linked_list *linked_list)
 	}
 }
 
-void print_export(t_linked_list *linked_list)
+void	print_export(t_linked_list *linked_list)
 {
-	t_node *node;
+	t_node	*node;
 
 	node = linked_list -> head -> next;
 	while (node != linked_list -> head)
