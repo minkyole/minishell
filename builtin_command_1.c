@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/02 18:47:02 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/02 19:53:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	ft_echo(t_linked_list *linked_list)
 	t_node	*node;
 
 	exit_status = 0;
-	is_option_activated = check_if__option_activated(linked_list);
+	is_option_activated = check_if_option_activated(linked_list);
 	node = linked_list -> head -> next;
 	while (node != linked_list -> head && node -> type != PIPE)
 	{
@@ -68,6 +68,8 @@ int	ft_pwd(t_linked_list *linked_list)
 	}
 	while (!(node == linked_list -> head || node -> type == PIPE))
 	{
+		if (node -> item && node -> item[0] == '-')
+			exit_status = 1;
 		delete_first(linked_list);
 		node = linked_list -> head -> next;
 	}
@@ -134,9 +136,8 @@ t_linked_list *export_list)
 	}
 }
 
-void	add_to_env_list(t_linked_list *linked_list, t_linked_list *env_list)
+void	add_to_env_list(t_linked_list *env_list, char *env)
 {
-	char	*env;
 	char	*key;
 	char	*value;
 	t_node	*node;
@@ -163,7 +164,6 @@ int ft_export(t_linked_list *linked_list, t_linked_list *env_list, \
 t_linked_list *export_list)
 {
 	t_node	*node;
-	t_node	*tmp;
 	char	*env;
 	int		i;
 	int		exit_status;
@@ -185,7 +185,7 @@ t_linked_list *export_list)
 		add_to_export_list(linked_list, export_list);
 		return (exit_status);
 	}
-	add_to_env_list(linked_list, env_list);
+	add_to_env_list(env_list, env);
 	return (exit_status);
 }
 

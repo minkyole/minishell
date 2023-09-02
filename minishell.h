@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/01 20:34:22 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/02 19:44:35 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,4 +122,6 @@ void	delete_all(t_linked_list *list);
 int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list);
 int	count_start_to_equals(char *env);
 void print_export(t_linked_list *linked_list);
+void swap_nodes(t_node *node1, t_node *node2);
+void	arrange_export_list(t_linked_list *export_list);
 #endif
