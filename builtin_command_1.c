@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/02 19:19:03 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/02 19:53:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,7 +136,7 @@ t_linked_list *export_list)
 	}
 }
 
-void	add_to_env_list(t_linked_list *env_list, char * env)
+void	add_to_env_list(t_linked_list *env_list, char *env)
 {
 	char	*key;
 	char	*value;
