@@ -155,10 +155,20 @@ char **cut_character_array(char *inp)
 		i++;
     while (i < len)
     {
-		if ((i + 1 != '\0' && flag == 2 && (!ft_memcmp(&inp[i], "<<", 2) || \
-		!ft_memcmp(&inp[i], ">>", 2))))
+		if ((flag == 1 && inp[i] == ' ') || (flag == 2 && (inp[i] == ' ' || inp[i] == '\'' || \
+		inp[i] == '\"' || inp[i] == '<' || inp[i] == '>' || inp[i] == '|')))
 		{
 			return_value[return_idx++] = cut_charactor_space(inp, start, i);
+			flag = 0;
+			while (inp[i] == ' ')
+				i++;
+		}
+		if (i >= len)
+			break ;
+		else if(inp[i + 1] != '\0' && (!ft_memcmp(&inp[i], "<<", 2) || !ft_memcmp(&inp[i], ">>", 2)))
+		{
+			if (flag == 2)
+				return_value[return_idx++] = cut_charactor_space(inp, start, i);
 			flag = 0;
 			if (!ft_memcmp(&inp[i], "<<", 2))
 				return_value[return_idx++] = ft_strdup("<<");
@@ -169,18 +179,7 @@ char **cut_character_array(char *inp)
 				i++;
 			flag = 1;
 			start = i;
-			continue ;
 		}
-		else if ((flag == 1 && inp[i] == ' ') || (flag == 2 && (inp[i] == ' ' || inp[i] == '\'' || \
-		inp[i] == '\"' || inp[i] == '<' || inp[i] == '>' || inp[i] == '|')))
-		{
-			return_value[return_idx++] = cut_charactor_space(inp, start, i);
-			flag = 0;
-			while (inp[i] == ' ')
-				i++;
-		}
-		if (i >= len)
-			break ;
 		else if (inp[i] == '>')
 		{
 			return_value[return_idx++] = ft_strdup(">");

@@ -92,3 +92,14 @@ int	print_all(t_linked_list *list)
 	}
 	return (1);
 }
+
+void	delete_curr_node(t_linked_list *linked_list, t_node *node)
+{
+	t_node *tmp;
+
+	tmp = node;
+	node -> prev -> next = node -> next;
+	node -> next -> prev = node -> prev;
+	linked_list -> size--;
+	free(tmp);
+}

@@ -29,27 +29,31 @@ void	error(int flag, t_pipex *pipex)
 	}
 }
 
-void	init_pipex(t_pipex *pipex, int flag)
+void	set_redirection(t_pipex *pipex, int flag, char *name)
 {
 	if (flag == 1)
 	{
-		pipex->infile = open(pipex->argv[1], O_RDONLY);
+		pipex->infile = open(name, O_RDONLY);
 		if (pipex->infile == -1)
 			error(1, pipex);
+		if (dup2(pipex->infile, STDIN) == -1)
+			error (0, NULL);
 	}
-	else if (flag == 2 && pipex->here_doc == 1)
+	else if (flag == 2)
 	{
-		pipex->outfile = open(pipex->argv[pipex->pipe_num + 3], \
-		O_WRONLY | O_CREAT | O_APPEND, 0644);
+		pipex->outfile = open(name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 		if (pipex->outfile == -1)
 			error(4, pipex);
+		if (dup2(pipex->outfile, STDOUT) == -1)
+			error (0, NULL);
 	}
-	else if (flag == 2 && pipex->here_doc == 0)
+	else if (flag == 3)
 	{
-		pipex->outfile = open(pipex->argv[pipex->pipe_num + 3], \
-		O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		pipex->outfile = open(name, O_WRONLY | O_CREAT | O_APPEND, 0644);
 		if (pipex->outfile == -1)
 			error(4, pipex);
+		if (dup2(pipex->outfile, STDOUT) == -1)
+			error (0, NULL);
 	}
 }
 

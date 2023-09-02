@@ -49,7 +49,6 @@ void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 		if ((*inp)[i] == '$')
 		{
 			start = i;
-			printf("%d\n", i);
 			while ((*inp)[++i] != '\0' && (*inp)[i] != '$' && (*inp)[i] != ' ')
 				;
 			prev_str = malloc (start + 1);
@@ -120,10 +119,8 @@ void handle_sigint(int signum) {
 }
 
 void handle_sigquit(int signum) {
-    if (signum == SIGQUIT) {
-
+    if (signum == SIGQUIT)
 		return ;
-    }
 }
 
 void hide_ctrl_char() {
@@ -267,9 +264,8 @@ int main(int argc, char **argv, char **env)
     	cmd_list = parse_cmd(token, env_list);
     	builtin = check_builtin(cmd_list);
 		expand_dollar_to_environ(cmd_list, env_list);
-		print_all(cmd_list);
     	if (builtin)
-    		start_builtin(cmd_list, env_list, export_list, builtin);
+    		start_builtin(cmd_list, env_list, export_list, builtin); // 리다이렉션 추가
     	else
         	cmd_start (argv, env, cmd_list, env_list, export_list);
     }

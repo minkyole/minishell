@@ -2,6 +2,8 @@
     "files.associations": {
         "libft.h": "c",
         "__node_handle": "c",
-        "sstream": "c"
+        "sstream": "c",
+        "minishell.h": "c",
+        "ratio": "c"
     }
 }

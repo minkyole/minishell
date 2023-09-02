@@ -13,7 +13,7 @@
 #include "minishell.h"
 #include "libft.h"
 
-void	here_doc_input(t_pipex *pipex)
+void	here_doc_input(t_pipex *pipex, char *limiter)
 {
 	char	*buf;
 
@@ -23,9 +23,9 @@ void	here_doc_input(t_pipex *pipex)
 		buf = get_next_line(STDIN);
 		if (buf == NULL)
 			break ;
-		if (ft_strncmp(pipex->argv[2], buf, \
-		(unsigned int)ft_strlen(pipex->argv[2])) == 0 && \
-		buf[ft_strlen(pipex->argv[2])] == '\n')
+		if (ft_strncmp(limiter, buf, \
+		(unsigned int)ft_strlen(limiter)) == 0 && \
+		buf[ft_strlen(limiter)] == '\n')
 		{
 			free(buf);
 			break ;
@@ -52,8 +52,6 @@ int	cmd_start(char **argv, char **env, t_linked_list *cmd_list, t_linked_list *e
 
 	pipex_init(&pipex, argv, cmd_list);
 	init_pipe(&pipex);
-	// if (ft_strncmp(argv[1], "<<", 2) == 0)
-	// 	here_doc_input(&pipex);
 	while (++pipex.num <= pipex.pipe_num)
 	{
 		pipex.pid2 = fork();

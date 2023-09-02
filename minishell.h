@@ -96,7 +96,7 @@ void	mongshell_image_print(void);
 int		execve_start_first(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
 int		execve_start_last(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_listm, t_linked_list *export_list);
 int		execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
-void	init_pipex(t_pipex *pipex, int flag);
+void	set_redirection(t_pipex *pipex, int flag, char *name);
 void	error(int flag, t_pipex *pipex);
 int		check_path(t_pipex *pipex);
 char	*where_command_in_path(t_pipex *pipex);
@@ -122,4 +122,7 @@ void	delete_all(t_linked_list *list);
 int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list);
 int	count_start_to_equals(char *env);
 void print_export(t_linked_list *linked_list);
+void	delete_curr_node(t_linked_list *linked_list, t_node *node);
+void	here_doc_input(t_pipex *pipex, char *limiter);
+void find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
 #endif

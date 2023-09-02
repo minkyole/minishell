@@ -14,7 +14,7 @@
 #include "libft.h"
 #include <sys/wait.h>
 
-int	execve_start_only_one(t_pipex *pipex, char **env)
+int	execve_start_only_one(t_pipex *pipex, char **env, t_linked_list *cmd_list)
 {
 	close_pipe(pipex, pipex->num);
 	pipex->path = where_command_in_path(pipex);
@@ -25,6 +25,7 @@ int	execve_start_only_one(t_pipex *pipex, char **env)
 		ft_putstr_fd(": command not found\n", STDERR);
 		exit(1);
 	}
+	find_redirection(cmd_list, pipex);
 	if (execve(pipex->path, pipex->cmd, env) == -1)
 		error(0, NULL);
 	return (0);
@@ -33,7 +34,6 @@ int	execve_start_only_one(t_pipex *pipex, char **env)
 int	execve_start_first(t_pipex *pipex, char **env, \
 t_linked_list *cmd_list, t_linked_list *export_list, t_linked_list *env_list)
 {
-	// init_pipex(pipex, 1);
 	close_pipe(pipex, pipex->num);
 	if (pipex->if_builtin == 0)
 	{
@@ -48,9 +48,8 @@ t_linked_list *cmd_list, t_linked_list *export_list, t_linked_list *env_list)
 	}
 	if (dup2(pipex->fildes[pipex->num][WRITE], STDOUT) == -1)
 		error(0, NULL);
-	// if (dup2(pipex->infile, STDIN) == -1)
-	// 	error(0, NULL);
 	close(pipex->fildes[pipex->num][WRITE]);
+	find_redirection(cmd_list, pipex);
 	if (pipex->if_builtin)
 	{
 		start_builtin(cmd_list, env_list, export_list, pipex->if_builtin);
@@ -64,7 +63,6 @@ t_linked_list *cmd_list, t_linked_list *export_list, t_linked_list *env_list)
 int	execve_start_last(t_pipex *pipex, char **env, \
 t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 {
-	// init_pipex(pipex, 2);
 	close_pipe(pipex, pipex->num);
 	if (pipex->if_builtin == 0)
 	{
@@ -79,9 +77,8 @@ t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 	}
 	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
 		error(0, NULL);
-	// if (dup2(pipex->outfile, STDOUT) == -1)
-	// 	error(0, NULL);
 	close(pipex->fildes[pipex->num - 1][READ]);
+	find_redirection(cmd_list, pipex);
 	if (pipex->if_builtin)
 	{
 		start_builtin(cmd_list, env_list, export_list, pipex->if_builtin);
@@ -92,6 +89,71 @@ t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 	return (0);
 }
 
+void find_redirection(t_linked_list *cmd_list, t_pipex *pipex)
+{
+	t_node *node;
+
+	node = cmd_list -> head -> next;
+	while (node != cmd_list -> head)
+	{
+		// else if (!ft_strncmp(node -> item, "<<", 3))
+		// {
+		// 	if (node -> next == cmd_list -> head)
+		// 		ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+		// 	delete_curr_node(cmd_list, node);
+		// 	here_doc_input(&pipex, node->next->item); // here_doc 포크하기 전에 실행되는걸로암 고쳐야됨
+		// 	node = node -> next;
+		// 	delete_curr_node(cmd_list, node);
+		// }
+		if (!ft_strncmp(node -> item, "<", 2))
+		{
+			if (node -> next == cmd_list -> head)
+				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+			set_redirection(pipex, 1, node->next->item);
+			delete_curr_node(cmd_list, node);
+			node = node -> next;
+			delete_curr_node(cmd_list, node);
+		}
+		else if (!ft_strncmp(node -> item, ">>", 3))
+		{
+			if (node -> next == cmd_list -> head)
+				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+			set_redirection(pipex, 3, node->next->item);
+			delete_curr_node(cmd_list, node);
+			node = node -> next;
+			delete_curr_node(cmd_list, node);
+		}
+		else if(!ft_strncmp(node -> item, ">", 2))
+		{
+			if (node -> next == cmd_list -> head)
+				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+			set_redirection(pipex, 2, node->next->item);
+			delete_curr_node(cmd_list, node);
+			node = node -> next;
+			delete_curr_node(cmd_list, node);
+		}
+		node = node -> next;
+	}
+	int i = 0;
+	while (pipex->cmd[i])
+	{
+		free(pipex->cmd[i]);
+		i++;
+	}
+	free(pipex->cmd[i]);
+	free(pipex->cmd);
+
+	pipex->cmd = malloc((cmd_list->size + 1) * sizeof(char *));
+	i = 0;
+	node = cmd_list->head->next;
+	while (i < cmd_list->size)
+	{
+		pipex->cmd[i] = ft_strdup(node->item);
+		node = node->next;
+		++i;
+	}
+	pipex->cmd[i] = NULL;
+}
 int	execve_start_cmd(t_pipex *pipex, char **env, \
 t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 {
@@ -113,6 +175,7 @@ t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 		error(0, NULL);
 	close(pipex->fildes[pipex->num][WRITE]);
 	close(pipex->fildes[pipex->num - 1][READ]);
+	find_redirection(cmd_list, pipex);
 	if (pipex->if_builtin)
 	{
 		start_builtin(cmd_list, env_list, export_list, pipex->if_builtin);
@@ -170,11 +233,13 @@ char **cmd_list_change_array(t_linked_list **cmd_list, t_pipex *pipex)
 	t_node *tmp_node; 
 	while (temp2->next != (*cmd_list) -> head && temp2->next->type != 6)
 	{
-		temp2 = temp2->next;
 		tmp_node = make_new_node(temp2 -> item);
 		add_last(bulitin_list, tmp_node);
+		temp2 = temp2->next;
 		i++;
 	}
+	tmp_node = make_new_node(temp2 -> item);
+	add_last(bulitin_list, tmp_node);
 	return_arr = malloc((i + 1) * sizeof(char *));
 	while (++j < i)
 	{
@@ -202,7 +267,7 @@ void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_
 	if (path_idx == -1)
 		error(0, NULL);
 	if (pipex->pipe_num == 0)
-		execve_start_only_one(pipex, env);
+		execve_start_only_one(pipex, env, cmd_list);
 	else if (pipex->num == 0)
 		execve_start_first(pipex, env, cmd_list, env_list, export_list);
 	else if (pipex->num == pipex->pipe_num)
