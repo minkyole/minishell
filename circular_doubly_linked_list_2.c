@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/14 01:11:34 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/24 19:15:46 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/02 18:36:09 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ char	*get_last(t_linked_list *list)
 
 void	delete_all(t_linked_list *list)
 {
-	t_node *node;
+	t_node	*node;
 
 	node = list -> head -> next;
 	while (node != list -> head)

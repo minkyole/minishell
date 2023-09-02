@@ -6,30 +6,28 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:05 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/08/29 19:55:25 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/02 18:45:20 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_linked_list    *parse_cmd(char **inp, t_linked_list *env_list)
+t_linked_list	*parse_cmd(char **inp, t_linked_list *env_list)
 {
-    int i;
-    int j;
-	int is_args;
-    t_linked_list   *cmd_list;
-    t_node          *node;
+	int				i;
+	int				is_args;
+	t_linked_list	*cmd_list;
+	t_node			*node;
 
-    i = 0;
-    j = 0;
-    is_args = 0;
-    cmd_list = make_new_list();
+	i = 0;
+	is_args = 0;
+	cmd_list = make_new_list();
 	while (inp[i])
-    {
-        node = make_new_node(inp[i]);
-        node -> type = brand_type(&inp[i], is_args, env_list);
-		node -> item = inp[i];
-        add_last(cmd_list, node);
+	{
+		node = make_new_node(inp[i]);
+		node -> type = brand_type(&inp[i], is_args, env_list);
+		node -> item = inp[i++];
+		add_last(cmd_list, node);
 		if (node -> type == COMMAND || node -> type == BUILTIN)
 		{
 			is_args = 1;
@@ -37,13 +35,11 @@ t_linked_list    *parse_cmd(char **inp, t_linked_list *env_list)
 		}
 		if (node -> type == PIPE)
 			is_args = 0;
-        i++;
-    }
-    return (cmd_list);
+	}
+	return (cmd_list);
 }
 
-
-char *cut_character_single_quote(int *i, char *inp)
+char	*cut_character_single_quote(int *i, char *inp)
 {
     int     j;
     char    *tmp;
@@ -58,9 +54,9 @@ char *cut_character_single_quote(int *i, char *inp)
 		exit (1);
 	tmp[0] = inp[*i];
     j = *i + 1;
-    while (1)
-    {
-        tmp[k] = inp[j];
+	while (1)
+	{
+		tmp[k] = inp[j];
 		if (inp[j] && inp[j] == '\'')
 		{
 			k++;
