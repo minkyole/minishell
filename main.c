@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/02 18:11:41 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/02 19:51:59 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -248,6 +248,7 @@ int main(int argc, char **argv, char **env)
 	mongshell_image_print();
 	hide_ctrl_char();
 	parse_envp(env, env_list);
+	parse_envp(env, export_list);
 	signal(SIGINT, handle_sigint);
 	signal(SIGQUIT, handle_sigquit);
 
@@ -263,11 +264,12 @@ int main(int argc, char **argv, char **env)
     		continue ;
     	cmd_list = parse_cmd(token, env_list);
     	builtin = check_builtin(cmd_list);
+		arrange_export_list(export_list);
 		expand_dollar_to_environ(cmd_list, env_list);
     	if (builtin)
     		start_builtin(cmd_list, env_list, export_list, builtin); // 리다이렉션 추가
     	else
         	cmd_start (argv, env, cmd_list, env_list, export_list);
-    }
+	}
     return (0);
 }
