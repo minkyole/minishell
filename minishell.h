@@ -55,6 +55,9 @@ typedef struct s_linked_list
 	t_node	*head;
 	int		size;
 	int		command_num;
+	int		here_doc_num;
+	char	**here_doc_name;
+	int		*here_doc_fd;
 }	t_linked_list;
 
 typedef struct s_pipex
@@ -125,6 +128,6 @@ void print_export(t_linked_list *linked_list);
 void swap_nodes(t_node *node1, t_node *node2);
 void	arrange_export_list(t_linked_list *export_list);
 void	delete_curr_node(t_linked_list *linked_list, t_node *node);
-void	here_doc_input(t_pipex *pipex, char *limiter);
+void	here_doc_input(t_linked_list *cmd_list, int cnt, t_node *limiter_node);
 void find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
 #endif

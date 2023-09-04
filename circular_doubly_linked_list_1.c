@@ -26,6 +26,7 @@ t_linked_list	*make_new_list(void)
 	list -> head = head;
 	list -> size = 0;
 	list -> command_num = 0;
+	list -> here_doc_num = 0;
 	return (list);
 }
 

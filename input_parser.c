@@ -33,7 +33,9 @@ t_linked_list	*parse_cmd(char **inp, t_linked_list *env_list)
 			is_args = 1;
 			cmd_list -> command_num += 1;
 		}
-		if (node -> type == PIPE)
+		else if (node -> type == HERE_DOC)
+			cmd_list -> here_doc_num += 1;
+		else if (node -> type == PIPE)
 			is_args = 0;
 	}
 	return (cmd_list);
