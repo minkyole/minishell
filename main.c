@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/02 19:51:59 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/04 21:04:11 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,8 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list)
 	else if (*inp[0] == '\"')
 	{
 		*inp = ft_strtrim(*inp, "\"");
+		if (!ft_strncmp(*inp, "$?", 3))
+			return (CHECK_EXIT_STATUS);
 		dollar_expend_in_double_quote(inp, env_list);
 	}
 	else if (!ft_strncmp(*inp, "|", 1))
@@ -94,6 +96,8 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list)
 		return (REDIRECTING_INPUT);
 	else if (!ft_strncmp(*inp, ">", 1))
 		return (REDIRECTING_OUTPUT);
+	else if (!ft_strncmp(*inp, "$?", 3))
+		return (CHECK_EXIT_STATUS);
 	else
 		dollar_expend_in_double_quote(inp, env_list);
 	if(is_args)
@@ -351,6 +355,13 @@ int main(int argc, char **argv, char **env)
     	cmd_list = parse_cmd(token, env_list);
     	builtin = check_builtin(cmd_list);
 		arrange_export_list(export_list);
+		if (cmd_list -> head -> next -> type == CHECK_EXIT_STATUS)
+		{
+			printf("mongshell: %d: command not found\n", exit_status);
+			delete_first(cmd_list);
+			if (cmd_list -> head -> next == cmd_list -> head)
+				continue;
+		}
 		if (here_doc_check(cmd_list) == 1)
 			continue ;
 		expand_dollar_to_environ(cmd_list, env_list);
