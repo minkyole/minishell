@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/04 21:04:11 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/04 22:04:54 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,10 +106,6 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list)
 	|| !ft_strncmp(*inp, "export", 7) || !ft_strncmp(*inp, "unset", 6) || !ft_strncmp(*inp, "env", 4) \
 	|| !ft_strncmp(*inp, "exit", 5))
 		return (BUILTIN);
-	if (ft_strncmp(*inp, "/", 1) == 0 || \
-	ft_strncmp(*inp, "./", 2) == 0 || \
-	ft_strncmp(*inp, "../", 3) == 0)
-		return (ADDRESS);
 	return (COMMAND);
 }
 
@@ -341,7 +337,6 @@ int main(int argc, char **argv, char **env)
 	parse_envp(env, export_list);
 	signal(SIGINT, handle_sigint);
 	signal(SIGQUIT, handle_sigquit);
-
     while (1)
     {
     	char *cmd;
