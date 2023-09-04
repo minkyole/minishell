@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/02 19:44:35 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/04 21:06:07 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@
 # define REDIRECTING_APPEND_OUTPUT 10
 # define HERE_DOC 11
 # define DOLLAR 12
+# define CHECK_EXIT_STATUS 13
 # define READ 0
 # define WRITE 1
 # define STDIN 0
@@ -128,6 +129,7 @@ void print_export(t_linked_list *linked_list);
 void swap_nodes(t_node *node1, t_node *node2);
 void	arrange_export_list(t_linked_list *export_list);
 void	delete_curr_node(t_linked_list *linked_list, t_node *node);
-void	here_doc_input(t_linked_list *cmd_list, int cnt, t_node *limiter_node);
 void find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
+void	here_doc_input(t_linked_list *cmd_list, int cnt, t_node *limiter_node);
+int	exit_status;
 #endif
