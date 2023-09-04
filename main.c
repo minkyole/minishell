@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/04 21:04:11 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/04 22:04:54 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -340,7 +340,6 @@ int main(int argc, char **argv, char **env)
 	parse_envp(env, export_list);
 	signal(SIGINT, handle_sigint);
 	signal(SIGQUIT, handle_sigquit);
-
     while (1)
     {
     	char *cmd;
