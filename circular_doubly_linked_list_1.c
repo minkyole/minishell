@@ -23,6 +23,7 @@ t_linked_list	*make_new_list(void)
 	head = make_new_node(0);
 	head -> next = head;
 	head -> prev = head;
+	head ->type = HEAD;
 	list -> head = head;
 	list -> size = 0;
 	list -> command_num = 0;

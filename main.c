@@ -75,16 +75,19 @@ void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 	}
 }
 
-int brand_type(char **inp, int is_args, t_linked_list *env_list)
+int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *cmd_list)
 {
 	if (*inp[0] == '\'')
 		*inp = ft_strtrim(*inp, "\'");
 	else if (*inp[0] == '\"')
 	{
 		*inp = ft_strtrim(*inp, "\"");
-		if (!ft_strncmp(*inp, "$?", 3))
-			return (CHECK_EXIT_STATUS);
-		dollar_expend_in_double_quote(inp, env_list);
+		if (cmd_list -> head -> prev -> type != HERE_DOC)
+		{
+			if (!ft_strncmp(*inp, "$?", 3))
+				return (CHECK_EXIT_STATUS);
+			dollar_expend_in_double_quote(inp, env_list);
+		}
 	}
 	else if (!ft_strncmp(*inp, "|", 1))
 		return (PIPE);
@@ -98,7 +101,7 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list)
 		return (REDIRECTING_OUTPUT);
 	else if (!ft_strncmp(*inp, "$?", 3))
 		return (CHECK_EXIT_STATUS);
-	else
+	else if (cmd_list -> head -> prev -> type != HERE_DOC)
 		dollar_expend_in_double_quote(inp, env_list);
 	if(is_args)
 		return (ARGS);
@@ -106,10 +109,6 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list)
 	|| !ft_strncmp(*inp, "export", 7) || !ft_strncmp(*inp, "unset", 6) || !ft_strncmp(*inp, "env", 4) \
 	|| !ft_strncmp(*inp, "exit", 5))
 		return (BUILTIN);
-	if (ft_strncmp(*inp, "/", 1) == 0 || \
-	ft_strncmp(*inp, "./", 2) == 0 || \
-	ft_strncmp(*inp, "../", 3) == 0)
-		return (ADDRESS);
 	return (COMMAND);
 }
 
