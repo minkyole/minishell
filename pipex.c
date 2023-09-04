@@ -13,30 +13,6 @@
 #include "minishell.h"
 #include "libft.h"
 
-void	here_doc_input(t_pipex *pipex, char *limiter)
-{
-	char	*buf;
-
-	while (1)
-	{
-		ft_printf ("> ");
-		buf = get_next_line(STDIN);
-		if (buf == NULL)
-			break ;
-		if (ft_strncmp(limiter, buf, \
-		(unsigned int)ft_strlen(limiter)) == 0 && \
-		buf[ft_strlen(limiter)] == '\n')
-		{
-			free(buf);
-			break ;
-		}
-		ft_putstr_fd(buf, pipex->fildes[0][WRITE]);
-		free(buf);
-	}
-	pipex->num = 0;
-	pipex->here_doc = 1;
-}
-
 void	pipex_init(t_pipex *pipex, char **argv, t_linked_list *cmd_list)
 {
 	pipex->num = -1;

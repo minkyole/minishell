@@ -96,15 +96,6 @@ void find_redirection(t_linked_list *cmd_list, t_pipex *pipex)
 	node = cmd_list -> head -> next;
 	while (node != cmd_list -> head)
 	{
-		// else if (!ft_strncmp(node -> item, "<<", 3))
-		// {
-		// 	if (node -> next == cmd_list -> head)
-		// 		ft_putstr_fd("mongshell : redirection syntax error\n", 2);
-		// 	delete_curr_node(cmd_list, node);
-		// 	here_doc_input(&pipex, node->next->item); // here_doc 포크하기 전에 실행되는걸로암 고쳐야됨
-		// 	node = node -> next;
-		// 	delete_curr_node(cmd_list, node);
-		// }
 		if (!ft_strncmp(node -> item, "<", 2))
 		{
 			if (node -> next == cmd_list -> head)

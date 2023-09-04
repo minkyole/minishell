@@ -233,6 +233,92 @@ void	expand_dollar_to_environ(t_linked_list *cmd_list, t_linked_list *env_list)
 	}
 }
 
+void	here_doc_input(t_linked_list *cmd_list, int cnt, t_node *limiter_node)
+{
+	int		i;
+	char	*id;
+	char	*tmp;
+
+	i = 0;
+	while (1)
+	{
+		id = ft_itoa(i);
+		tmp = ft_strjoin("minishell_heredoc", id);
+		cmd_list -> here_doc_name[cnt] = ft_strjoin ("/tmp/", tmp);
+		free (tmp);
+		free(id);
+		if (access(cmd_list -> here_doc_name[cnt], F_OK) != 0)
+			break ;
+		free(cmd_list -> here_doc_name[cnt]);
+		i++;
+	}
+	cmd_list -> here_doc_fd[cnt] = open(cmd_list -> here_doc_name[cnt], \
+	O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	while (1)
+	{
+		ft_printf ("> ");
+		tmp = get_next_line(STDIN);
+		if (tmp == NULL)
+			break ;
+		if (ft_strncmp(limiter_node -> item, tmp, \
+		(unsigned int)ft_strlen(limiter_node -> item)) == 0 && \
+		tmp[ft_strlen(limiter_node -> item)] == '\n')
+		{
+			free(tmp);
+			break ;
+		}
+		ft_putstr_fd(tmp, cmd_list -> here_doc_fd[cnt]);
+		free(tmp);
+	}
+	close (cmd_list -> here_doc_fd[cnt]);
+	free (limiter_node -> item);
+	limiter_node -> item = cmd_list -> here_doc_name[cnt];
+}
+
+void unlink_here_doc(t_linked_list *cmd_list, int num)
+{
+	int i;
+
+	i = 0;
+	while (i < num)
+	{
+		unlink(cmd_list -> here_doc_name[i]);
+		++i;
+	}
+}
+
+int	here_doc_check(t_linked_list *cmd_list)
+{
+	t_node	*node;
+	int		cnt;
+
+	cmd_list -> here_doc_name = malloc (sizeof(char *) * \
+	cmd_list -> here_doc_num);
+	cmd_list -> here_doc_fd = malloc (sizeof (int) * cmd_list -> here_doc_num);
+	node = cmd_list -> head -> next;
+	cnt = 0;
+	while (node != cmd_list -> head)
+	{
+		if (node -> type == HERE_DOC)
+		{
+			if (node -> next == cmd_list -> head || node -> next ->type != ARGS)
+			{
+				ft_putstr_fd("mongshell : syntax error redirection\n", 2);
+				unlink_here_doc (cmd_list, cnt);
+				return (1);
+			}
+			here_doc_input(cmd_list, cnt, node -> next);
+			free(node -> item);
+			node -> item = ft_strdup("<");
+			node -> type = REDIRECTING_INPUT;
+			++cnt;
+			node = node -> next;
+		}
+		node = node -> next;
+	}
+	return (0);
+}
+
 int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
@@ -265,11 +351,14 @@ int main(int argc, char **argv, char **env)
     	cmd_list = parse_cmd(token, env_list);
     	builtin = check_builtin(cmd_list);
 		arrange_export_list(export_list);
+		if (here_doc_check(cmd_list) == 1)
+			continue ;
 		expand_dollar_to_environ(cmd_list, env_list);
-    	if (builtin)
+    	if (builtin && cmd_list->command_num == 1)
     		start_builtin(cmd_list, env_list, export_list, builtin); // 리다이렉션 추가
     	else
         	cmd_start (argv, env, cmd_list, env_list, export_list);
+		unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
 	}
     return (0);
 }

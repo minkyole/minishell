@@ -4,6 +4,8 @@
         "__node_handle": "c",
         "sstream": "c",
         "minishell.h": "c",
-        "ratio": "c"
+        "ratio": "c",
+        "typeinfo": "c",
+        "dirent.h": "c"
     }
 }
