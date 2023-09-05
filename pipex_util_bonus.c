@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pipex_util_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/22 22:47:09 by minkyole          #+#    #+#             */
-/*   Updated: 2023/07/22 22:47:11 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/05 17:41:23 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,15 +17,19 @@ void	error(int flag, t_pipex *pipex)
 {
 	if (flag == 0)
 	{
+		printf("?????\n");
 		perror (NULL);
-		exit (1);
+		exit_status = 1;
+		exit (exit_status);
 	}
 	else
 	{
+		printf("!!!!\n");
 		ft_putstr_fd(pipex->argv[flag], STDERR);
 		ft_putstr_fd(": ", STDERR);
 		perror (NULL);
-		exit (1);
+		exit_status = 1;
+		exit (exit_status);
 	}
 }
 
@@ -86,6 +90,7 @@ int	check_cmd_is_path(t_pipex *pipex)
 	if ((access(pipex->cmd[0], F_OK) != 0) || \
 	(access(pipex->cmd[0], X_OK) != 0))
 	{
+		printf("ppp\n");
 		ft_putstr_fd(pipex->cmd[0], STDERR);
 		ft_putstr_fd(": ", STDERR);
 		perror(NULL);
