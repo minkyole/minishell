@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/04 22:04:54 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/05 17:49:43 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -381,10 +381,12 @@ int main(int argc, char **argv, char **env)
 			continue;
 		}
     	builtin = check_builtin(cmd_list);
+		env = convert_linked_list_to_array(env_list);
 		arrange_export_list(export_list);
 		if (here_doc_check(cmd_list) == 1)
 			continue ;
 		expand_dollar_to_environ(cmd_list, env_list);
+		env = convert_linked_list_to_array(env_list);
     	if (builtin && cmd_list->command_num == 1)
     		start_builtin(cmd_list, env_list, export_list, builtin); // 리다이렉션 추가
     	else

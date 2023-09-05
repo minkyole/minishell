@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/22 22:46:40 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/04 21:55:17 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/05 18:27:03 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -260,11 +260,22 @@ void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_
 		error(0, NULL);
 	pipex->env = env;
 	path_idx = check_path(pipex);
+	if (path_idx == -1)
+	{
+		printf("mongshell: %s: No such file or directory\n", pipex -> cmd[0]);
+		exit_status = 127;
+		exit(127);
+	}
 	pipex->env = ft_split(&env[path_idx][5], ':');
 	if (pipex->env == NULL)
 		error(0, NULL);
 	if (path_idx == -1)
 		error(0, NULL);
+	if (!ft_strncmp(find_environ(env_list, "PATH"), "\0", 2))
+	{
+		printf("!!\n");
+		error(0, NULL);
+	}
 	if (pipex->pipe_num == 0)
 		execve_start_only_one(pipex, env, cmd_list);
 	else if (pipex->num == 0)
