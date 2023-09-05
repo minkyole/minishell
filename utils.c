@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:02:08 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/02 19:39:51 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/05 17:13:14 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,4 +62,24 @@ void	arrange_export_list(t_linked_list *export_list)
 		}
 		i++;
 	}
+}
+
+char	**convert_linked_list_to_array(t_linked_list *linked_list)
+{
+	t_node	*node;
+	char	**return_value;
+	int		i;
+
+	node = linked_list -> head -> next;
+	return_value = malloc (sizeof (char *) * linked_list -> size);
+	i = 0;
+	while (node != linked_list -> head)
+	{
+		return_value[i] = node -> key;
+		return_value[i] = ft_strjoin(return_value[i], "=");
+		return_value[i] = ft_strjoin(return_value[i], node -> item);
+		i++;
+		node = node -> next;
+	}
+	return (return_value);
 }
