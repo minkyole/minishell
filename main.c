@@ -51,6 +51,8 @@ void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 			start = i;
 			while ((*inp)[++i] != '\0' && (*inp)[i] != '$' && (*inp)[i] != ' ')
 				;
+			if (start + 1 == i)
+				continue ;
 			prev_str = malloc (start + 1);
 			ft_memcpy(prev_str, *inp, start);
 			dollar_str = malloc (i - start);
@@ -75,16 +77,35 @@ void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 	}
 }
 
-int brand_type(char **inp, int is_args, t_linked_list *env_list)
+int brand_type_append_after(char *inp, int is_args)
+{
+	if(is_args)
+		return (ARGS);
+	else if (!ft_strncmp(inp, "$?", 3))
+		return (CHECK_EXIT_STATUS);
+	else if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) || !ft_strncmp(inp, "pwd", 4) \
+	|| !ft_strncmp(inp, "export", 7) || !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
+	|| !ft_strncmp(inp, "exit", 5))
+		return (BUILTIN);
+	return (COMMAND);
+}
+
+int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *cmd_list)
 {
 	if (*inp[0] == '\'')
 		*inp = ft_strtrim(*inp, "\'");
 	else if (*inp[0] == '\"')
 	{
 		*inp = ft_strtrim(*inp, "\"");
-		if (!ft_strncmp(*inp, "$?", 3))
-			return (CHECK_EXIT_STATUS);
-		dollar_expend_in_double_quote(inp, env_list);
+		if (cmd_list -> head -> prev -> type != HERE_DOC)
+		{
+			if (!ft_strncmp(*inp, "$?", 3))
+			{
+				free(*inp);
+				*inp = ft_itoa(exit_status);
+			}
+			dollar_expend_in_double_quote(inp, env_list);
+		}
 	}
 	else if (!ft_strncmp(*inp, "|", 1))
 		return (PIPE);
@@ -97,15 +118,20 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list)
 	else if (!ft_strncmp(*inp, ">", 1))
 		return (REDIRECTING_OUTPUT);
 	else if (!ft_strncmp(*inp, "$?", 3))
-		return (CHECK_EXIT_STATUS);
-	else
+	{
+		free(*inp);
+		*inp = ft_itoa(exit_status);
+	}
+	else if (cmd_list -> head -> prev -> type != HERE_DOC)
 		dollar_expend_in_double_quote(inp, env_list);
 	if(is_args)
 		return (ARGS);
-	if (!ft_strncmp(*inp, "echo", 5) || !ft_strncmp(*inp, "cd", 3) || !ft_strncmp(*inp, "pwd", 4) \
+	else if (!ft_strncmp(*inp, "echo", 5) || !ft_strncmp(*inp, "cd", 3) || !ft_strncmp(*inp, "pwd", 4) \
 	|| !ft_strncmp(*inp, "export", 7) || !ft_strncmp(*inp, "unset", 6) || !ft_strncmp(*inp, "env", 4) \
 	|| !ft_strncmp(*inp, "exit", 5))
 		return (BUILTIN);
+	else if (*inp[0] == '\0')
+		return (ZERO);
 	return (COMMAND);
 }
 
@@ -326,6 +352,7 @@ int main(int argc, char **argv, char **env)
 	t_linked_list *export_list;
 
 	char 			**token;
+	int				*token_combine;
 	int				builtin;
 
 	env_list = make_new_list();
@@ -344,20 +371,18 @@ int main(int argc, char **argv, char **env)
     	if (!cmd)
     		exit(0);
     	add_history(cmd);
-    	token = cut_character_array(cmd);
+    	token = cut_character_array(cmd, &token_combine);
     	if (token == NULL)
     		continue ;
-    	cmd_list = parse_cmd(token, env_list);
+    	cmd_list = parse_cmd(token, env_list, token_combine);
+		if (cmd_list -> command_num == 0)
+		{
+			ft_putstr_fd("syntax error\n", 2);
+			continue;
+		}
     	builtin = check_builtin(cmd_list);
 		env = convert_linked_list_to_array(env_list);
 		arrange_export_list(export_list);
-		if (cmd_list -> head -> next -> type == CHECK_EXIT_STATUS)
-		{
-			printf("mongshell: %d: command not found\n", exit_status);
-			delete_first(cmd_list);
-			if (cmd_list -> head -> next == cmd_list -> head)
-				continue;
-		}
 		if (here_doc_check(cmd_list) == 1)
 			continue ;
 		expand_dollar_to_environ(cmd_list, env_list);
