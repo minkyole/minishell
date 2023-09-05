@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/22 22:46:40 by minkyole          #+#    #+#             */
-/*   Updated: 2023/08/29 21:06:21 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/04 21:55:17 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,16 @@ int	execve_start_only_one(t_pipex *pipex, char **env, t_linked_list *cmd_list)
 		ft_putstr_fd("mongshell: ", STDERR);
 		ft_putstr_fd(pipex->cmd[0], STDERR);
 		ft_putstr_fd(": command not found\n", STDERR);
-		exit(1);
+		exit_status = 1;
+		exit(exit_status);
 	}
 	find_redirection(cmd_list, pipex);
 	if (execve(pipex->path, pipex->cmd, env) == -1)
-		error(0, NULL);
+	{
+		printf("mongshell: %s: is a directory\n", pipex -> cmd[0]);
+		exit_status = 126;
+		return (exit_status);
+	}
 	return (0);
 }
 
@@ -43,7 +48,8 @@ t_linked_list *cmd_list, t_linked_list *export_list, t_linked_list *env_list)
 			ft_putstr_fd("mongshell: ", STDERR);
 			ft_putstr_fd(pipex->cmd[0], STDERR);
 			ft_putstr_fd(": command not found\n", STDERR);
-			exit(1);
+			exit_status = 1;
+			exit(exit_status);
 		}
 	}
 	if (dup2(pipex->fildes[pipex->num][WRITE], STDOUT) == -1)
@@ -72,7 +78,8 @@ t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 			ft_putstr_fd("mongshell: ", STDERR);
 			ft_putstr_fd(pipex->cmd[0], STDERR);
 			ft_putstr_fd(": command not found\n", STDERR);
-			exit(1);
+			exit_status = 1;
+			exit(exit_status);
 		}
 	}
 	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
@@ -157,7 +164,8 @@ t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
 			ft_putstr_fd("mongshell: ", STDERR);
 			ft_putstr_fd(pipex->cmd[0], STDERR);
 			ft_putstr_fd(": command not found\n", STDERR);
-			exit(1);
+			exit_status = 1;
+			exit(exit_status);
 		}
 	}
 	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)

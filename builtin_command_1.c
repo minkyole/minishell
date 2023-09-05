@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/04 20:33:35 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/04 21:16:54 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,10 +174,14 @@ int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
 	node = cmd_list -> head -> next;
 	while (!(node == cmd_list -> head || node -> type == PIPE))
 	{
-		printf("env: %s: No such file or directory", node -> item);
-		exit (1);
-		//delete_first(cmd_list);
-		//node = cmd_list -> head -> next;
+		printf("env: %s: No such file or directory\n", node -> item);
+		exit_status = 127;
+		while (!(node == cmd_list -> head || node -> type == PIPE))
+		{
+			delete_first(cmd_list);
+			node = cmd_list -> head -> next;
+		}
+		return (exit_status);
 	}
 	exit_status = 0;
 	print_environ(env_list);
@@ -212,7 +216,6 @@ int ft_unset(t_linked_list *cmd_list, t_linked_list *env_list)
 
 int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 {
-	int				exit_status;
 	t_node			*node;
 	int				is_open_failed;
 
@@ -227,7 +230,10 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 	else
 		is_open_failed = chdir(node -> item);
 	if (is_open_failed == -1)
+	{
 		printf("mongshell: cd: %s: No such file or directory\n", node -> item);
+		exit_status = 127;
+	}
 	delete_first(cmd_list);
 	node = cmd_list -> head -> next;
 	while (!(node == cmd_list -> head || node -> type == PIPE))
