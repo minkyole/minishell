@@ -32,6 +32,7 @@
 # define HERE_DOC 11
 # define DOLLAR 12
 # define CHECK_EXIT_STATUS 13
+# define HEAD 14
 # define READ 0
 # define WRITE 1
 # define STDIN 0
@@ -95,7 +96,7 @@ char *cut_charactor_double_quote(int *i, char *inp);
 char *cut_charactor_space(char *inp, int start, int end);
 void	free_two_dimension_array(char **str, int n);
 char **cut_character_array(char *inp);
-int brand_type(char **inp, int is_args, t_linked_list *env_list);
+int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *cmd_list);
 void	mongshell_image_print(void);
 int		execve_start_first(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
 int		execve_start_last(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_listm, t_linked_list *export_list);
