@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/04 21:16:54 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/05 18:40:15 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -226,7 +226,15 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 		delete_first(cmd_list);
 	node = cmd_list -> head -> next;
 	if (node == cmd_list -> head)
+	{
+		if (!strncmp(find_environ(env_list, "HOME"), "", 1))
+		{
+			printf("mongshell: cd: HOME not set\n");
+			exit_status = 1;
+			return (exit_status);
+		}
 		chdir(find_environ(env_list, "HOME"));
+	}
 	else
 		is_open_failed = chdir(node -> item);
 	if (is_open_failed == -1)
