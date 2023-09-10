@@ -202,6 +202,13 @@ char **cut_character_array(char *inp, int **token_combine)
 			start = i;
 			continue ;
 		}
+		else if (flag == 2 && inp[i] == '$')
+		{
+			(*token_combine)[return_idx] = combine_cnt;
+			return_value[return_idx++] = cut_charactor_space(inp, start, i);
+			start = i;
+			flag = 2;
+		}
 		else if (inp[i] == '>')
 		{
 			++combine_cnt;

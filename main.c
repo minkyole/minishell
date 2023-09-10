@@ -111,7 +111,7 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *
 		return (PIPE);
 	else if (!ft_strncmp(*inp, "<<", 2))
 		return (HERE_DOC);
-	else if (!ft_strncmp(*inp, ">>", 1))
+	else if (!ft_strncmp(*inp, ">>", 2))
 		return (REDIRECTING_APPEND_OUTPUT);
 	else if (!ft_strncmp(*inp, "<", 1))
 		return (REDIRECTING_INPUT);
@@ -124,6 +124,9 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *
 	}
 	else if (cmd_list -> head -> prev -> type != HERE_DOC)
 		dollar_expend_in_double_quote(inp, env_list);
+	if (cmd_list -> head -> prev -> type == REDIRECTING_INPUT || cmd_list -> head -> prev -> type == REDIRECTING_OUTPUT || \
+	cmd_list -> head -> prev -> type == REDIRECTING_APPEND_OUTPUT || cmd_list -> head -> prev -> type == HERE_DOC)
+		return (REDIRECTING_FILE);
 	if(is_args)
 		return (ARGS);
 	else if (!ft_strncmp(*inp, "echo", 5) || !ft_strncmp(*inp, "cd", 3) || !ft_strncmp(*inp, "pwd", 4) \
@@ -162,7 +165,7 @@ int check_builtin(t_linked_list *cmd_list)
 	t_node	*curr_cmd;
 
 	curr_cmd = cmd_list -> head -> next;
-	if (cmd_list -> head != curr_cmd)
+	while (cmd_list -> head != curr_cmd)
 	{
 		if (curr_cmd -> type == BUILTIN)
 		{
@@ -181,13 +184,85 @@ int check_builtin(t_linked_list *cmd_list)
 			else if (!ft_strncmp(curr_cmd -> item, "cd", 3))
 				return (7);
 		}
-		curr_cmd = cmd_list -> head -> next;
+		curr_cmd = curr_cmd -> next;
 	}
 	return (0);
 }
 
+void	bulitin_set_redirection(int flag, char *name)
+{
+	int fd;
+	if (flag == 1)
+	{
+		fd = open(name, O_RDONLY);
+		if (fd == -1)
+			error(0, NULL);
+		if (dup2(fd, STDIN) == -1)
+			error (0, NULL);
+	}
+	else if (flag == 2)
+	{
+		fd = open(name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		if (fd == -1)
+			error(0, NULL);
+		if (dup2(fd, STDOUT) == -1)
+			error (0, NULL);
+	}
+	else if (flag == 3)
+	{
+		fd = open(name, O_WRONLY | O_CREAT | O_APPEND, 0644);
+		if (fd == -1)
+			error(0, NULL);
+		if (dup2(fd, STDOUT) == -1)
+			error(0, NULL);
+	}
+}
+
+void bulitin_find_redirection(t_linked_list *cmd_list)
+{
+	t_node *node;
+
+	node = cmd_list -> head -> next;
+	while (node != cmd_list -> head)
+	{
+		if (node -> type == REDIRECTING_INPUT)
+		{
+			if (node -> next -> type != REDIRECTING_FILE)
+				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+			bulitin_set_redirection(1, node->next->item);
+			delete_curr_node(cmd_list, node);
+			node = node -> next;
+			delete_curr_node(cmd_list, node);
+		}
+		else if (node -> type == REDIRECTING_APPEND_OUTPUT)
+		{
+			if (node -> next -> type != REDIRECTING_FILE)
+				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+			bulitin_set_redirection(3, node->next->item);
+			delete_curr_node(cmd_list, node);
+			node = node -> next;
+			delete_curr_node(cmd_list, node);
+		}
+		else if(node -> type == REDIRECTING_OUTPUT)
+		{
+			if (node -> next -> type != REDIRECTING_FILE)
+				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+			bulitin_set_redirection(2, node->next->item);
+			delete_curr_node(cmd_list, node);
+			node = node -> next;
+			delete_curr_node(cmd_list, node);
+		}
+		node = node -> next;
+	}
+}
+
 void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list, int flag)
 {
+	int save_input;
+	int	save_output;
+	save_input = dup(STDIN);
+	save_output = dup(STDOUT);
+	bulitin_find_redirection(cmd_list);
 	if (flag == 1)
 		ft_echo(cmd_list);
 	else if (flag == 2)
@@ -202,6 +277,10 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, t_linked_li
 		ft_unset(cmd_list, env_list);
 	else if (flag == 7)
 		ft_cd(cmd_list, env_list);
+	dup2(save_input, STDIN);
+	dup2(save_output, STDOUT);
+	close (save_input);
+	close (save_output);
 }
 
 void parse_envp(char **env, t_linked_list *env_list)
@@ -327,7 +406,7 @@ int	here_doc_check(t_linked_list *cmd_list)
 	{
 		if (node -> type == HERE_DOC)
 		{
-			if (node -> next == cmd_list -> head || node -> next ->type != ARGS)
+			if (node -> next -> type != REDIRECTING_FILE)
 			{
 				ft_putstr_fd("mongshell : syntax error redirection\n", 2);
 				unlink_here_doc (cmd_list, cnt);
