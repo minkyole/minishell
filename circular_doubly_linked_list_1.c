@@ -88,7 +88,7 @@ int	print_all(t_linked_list *list)
 	while (i < size)
 	{
 		printf("%s\n", node -> item);
-		printf("%d\n", node -> type);
+		// printf("%d\n", node -> type);
 		node = node -> next;
 		i++;
 	}

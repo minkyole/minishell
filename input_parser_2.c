@@ -53,7 +53,7 @@ int	count_word(char *str)
 			count++;
 			i++;
 		}
-		else if (str[i] == '|' || str[i] == '>' || str[i] == '<')
+		else if (str[i] == '|' || str[i] == '>' || str[i] == '<' || str[i] == '$')
 		{
 			flag = 1;
 			count++;

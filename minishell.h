@@ -33,6 +33,7 @@
 # define HERE_DOC 11
 # define DOLLAR 12
 # define CHECK_EXIT_STATUS 13
+# define REDIRECTING_FILE 14
 # define HEAD 14
 # define READ 0
 # define WRITE 1

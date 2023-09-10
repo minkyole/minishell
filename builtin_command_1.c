@@ -120,6 +120,7 @@ int ft_export(t_linked_list *linked_list, t_linked_list *env_list, t_linked_list
 	i = 0;
 	exit_status = 0;
 	node = linked_list -> head -> next;
+	print_all(linked_list);
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "export", 7))
 		delete_first(linked_list);
 	node = linked_list -> head -> next;

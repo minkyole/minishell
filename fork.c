@@ -103,27 +103,28 @@ void find_redirection(t_linked_list *cmd_list, t_pipex *pipex)
 	node = cmd_list -> head -> next;
 	while (node != cmd_list -> head)
 	{
-		if (!ft_strncmp(node -> item, "<", 2))
+		if (node -> type == REDIRECTING_INPUT)
 		{
-			if (node -> next == cmd_list -> head)
+			if (node -> next -> type != REDIRECTING_FILE)
 				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
 			set_redirection(pipex, 1, node->next->item);
 			delete_curr_node(cmd_list, node);
 			node = node -> next;
 			delete_curr_node(cmd_list, node);
 		}
-		else if (!ft_strncmp(node -> item, ">>", 3))
+		else if (node -> type == REDIRECTING_APPEND_OUTPUT)
 		{
-			if (node -> next == cmd_list -> head)
+			if (node -> next -> type != REDIRECTING_FILE)
 				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
 			set_redirection(pipex, 3, node->next->item);
 			delete_curr_node(cmd_list, node);
 			node = node -> next;
 			delete_curr_node(cmd_list, node);
 		}
-		else if(!ft_strncmp(node -> item, ">", 2))
+		else if(node -> type == REDIRECTING_OUTPUT)
 		{
-			if (node -> next == cmd_list -> head)
+			printf("test %s\n", node -> item);
+			if (node -> next -> type != REDIRECTING_FILE)
 				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
 			set_redirection(pipex, 2, node->next->item);
 			delete_curr_node(cmd_list, node);
@@ -233,11 +234,13 @@ char **cmd_list_change_array(t_linked_list **cmd_list, t_pipex *pipex)
 	while (temp2->next != (*cmd_list) -> head && temp2->next->type != 6)
 	{
 		tmp_node = make_new_node(temp2 -> item);
+		tmp_node -> type = temp2 -> type;
 		add_last(bulitin_list, tmp_node);
 		temp2 = temp2->next;
 		i++;
 	}
 	tmp_node = make_new_node(temp2 -> item);
+	tmp_node -> type = temp2 -> type;
 	add_last(bulitin_list, tmp_node);
 	return_arr = malloc((i + 1) * sizeof(char *));
 	while (++j < i)
