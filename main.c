@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/05 19:02:47 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/11 17:19:52 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -424,6 +424,10 @@ int	here_doc_check(t_linked_list *cmd_list)
 	return (0);
 }
 
+void a(void)
+{
+	system("leaks minishell");
+}
 int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
@@ -445,6 +449,7 @@ int main(int argc, char **argv, char **env)
 	signal(SIGQUIT, handle_sigquit);
     while (1)
     {
+		atexit(a);
     	char *cmd;
     	cmd = readline("mongshell-1.0$ ");
     	if (!cmd)
@@ -454,24 +459,28 @@ int main(int argc, char **argv, char **env)
     	if (token == NULL)
     		continue ;
     	cmd_list = parse_cmd(token, env_list, token_combine);
+		free(token_combine);
 		if (cmd_list -> command_num == 0)
 		{
 			ft_putstr_fd("syntax error\n", 2);
 			continue;
 		}
     	builtin = check_builtin(cmd_list);
-		env = convert_linked_list_to_array(env_list);
 		arrange_export_list(export_list);
 		if (here_doc_check(cmd_list) == 1)
 			continue ;
 		expand_dollar_to_environ(cmd_list, env_list);
-		print_all(cmd_list);
-		env = convert_linked_list_to_array(env_list);
     	if (builtin && cmd_list->command_num == 1)
     		start_builtin(cmd_list, env_list, export_list, builtin); // 리다이렉션 추가
     	else
+		{
+			env = convert_linked_list_to_array(env_list);
         	cmd_start (argv, env, cmd_list, env_list, export_list);
+			free_two_dimension_array(env, env_list -> size);
+		}
 		unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
+		free_two_dimension_array(token, count_word(cmd) + 1);
+		delete_cmd_list(cmd_list);
 	}
-    return (0);
+    exit (0);
 }

@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/05 18:40:15 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/11 17:19:28 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,7 @@ int ft_export(t_linked_list *linked_list, t_linked_list *env_list, t_linked_list
 	char	*env;
 	char	*key;
 	char	*value;
+	char	*environ_res;
 	int		i;
 
 	i = 0;
@@ -157,11 +158,13 @@ int ft_export(t_linked_list *linked_list, t_linked_list *env_list, t_linked_list
 		i++;
 		env++;
 	}
-	if (find_environ(env_list, key))
+	environ_res = find_environ(env_list, key);
+	if (environ_res)
 		delete_environ(env_list, key);
 	node = make_new_node(value);
 	node -> key = key;
 	add_last(env_list, node);
+	free(environ_res);
 	return (exit_status);
 }
 
@@ -219,6 +222,7 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	t_node			*node;
 	int				is_open_failed;
+	struct stat		file_info;
 
 	exit_status = 0;
 	is_open_failed = 0;
@@ -236,12 +240,19 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 		}
 		chdir(find_environ(env_list, "HOME"));
 	}
-	else
-		is_open_failed = chdir(node -> item);
-	if (is_open_failed == -1)
+	if (stat(node -> item, &file_info) == 0 && S_ISREG(file_info.st_mode))
 	{
-		printf("mongshell: cd: %s: No such file or directory\n", node -> item);
-		exit_status = 127;
+		printf("mongshell: cd: %s: Not a directory\n", node -> item);
+		exit_status = 1;
+	}
+	else
+	{
+		is_open_failed = chdir(node -> item);
+		if (is_open_failed == -1)
+		{
+			printf("mongshell: cd: %s: No such file or directory\n", node -> item);
+			exit_status = 127;
+		}
 	}
 	delete_first(cmd_list);
 	node = cmd_list -> head -> next;
