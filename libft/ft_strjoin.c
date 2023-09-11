@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/18 17:09:41 by minkyole          #+#    #+#             */
-/*   Updated: 2023/03/28 21:05:50 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/11 16:40:09 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,31 +14,28 @@
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
-	int		all_len;
-	char	*parr;
+	int		s1_len;
+	int		s2_len;
+	int		return_value_i;
+	int		s_i;
+	char	*return_value;
 
-	all_len = 0;
-	if (s2 == NULL && s1 != NULL)
+	s_i = 0;
+	return_value_i = 0;
+	s1_len = ft_strlen(s1);
+	s2_len = ft_strlen(s2);
+	return_value = (char *) malloc (sizeof (char) * (s1_len + s2_len) + 1);
+	if (!return_value)
+		return ((void *)0);
+	while (return_value_i < s1_len)
+		return_value[return_value_i++] = s1[s_i++];
+	s_i = 0;
+	while (return_value_i < s2_len + s1_len)
 	{
-		parr = malloc(ft_strlen(s1) + 1);
-		if (parr == 0)
-			return (0);
-		ft_memcpy(parr, (char *)s1, ft_strlen(s1) + 1);
-		return (parr);
+		return_value[return_value_i] = s2[s_i];
+		return_value_i++;
+		s_i++;
 	}
-	else if (s1 == NULL)
-	{
-		parr = malloc(ft_strlen(s2) + 1);
-		if (parr == 0)
-			return (0);
-		ft_memcpy(parr, (char *)s2, ft_strlen(s2) + 1);
-		return (parr);
-	}
-	all_len += ft_strlen(s1) + ft_strlen(s2);
-	parr = malloc(all_len + 1);
-	if (parr == 0)
-		return (0);
-	ft_memcpy(parr, (char *)s1, ft_strlen(s1));
-	ft_memcpy(parr + ft_strlen(s1), (char *)s2, ft_strlen(s2) + 1);
-	return (parr);
+	return_value[return_value_i] = '\0';
+	return (return_value);
 }

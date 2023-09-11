@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:02:08 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/05 17:50:40 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/11 16:40:18 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,15 +69,16 @@ char	**convert_linked_list_to_array(t_linked_list *linked_list)
 	t_node	*node;
 	char	**return_value;
 	int		i;
+	char	*join_res;
 
 	node = linked_list -> head -> next;
 	return_value = malloc (sizeof (char *) * linked_list -> size + 1);
 	i = 0;
 	while (node != linked_list -> head)
 	{
-		return_value[i] = node -> key;
-		return_value[i] = ft_strjoin(return_value[i], "=");
-		return_value[i] = ft_strjoin(return_value[i], node -> item);
+		join_res = ft_strjoin(node -> key, "=");
+		return_value[i] = ft_strjoin(join_res, node -> item);
+		free(join_res);
 		i++;
 		node = node -> next;
 	}
