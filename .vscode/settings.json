@@ -6,6 +6,7 @@
         "minishell.h": "c",
         "ratio": "c",
         "typeinfo": "c",
-        "dirent.h": "c"
+        "dirent.h": "c",
+        "_types.h": "c"
     }
 }
