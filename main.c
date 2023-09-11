@@ -34,7 +34,7 @@ void	mongshell_image_print(void)
     printf("\x1b[0;34m%21cminjeon2 minkyole\n\x1b[0m", ' ');
 }
 
-void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
+int dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 {
 	int start;
 	int	i;
@@ -42,6 +42,7 @@ void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 	char *prev_str;
 	char *dollar_str;
 	char *temp;
+	int	dollar_flag = 0;
 
 	i = 0;
 	while (1)
@@ -49,6 +50,7 @@ void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 		if ((*inp)[i] == '$')
 		{
 			start = i;
+			dollar_flag = 1;
 			while ((*inp)[++i] != '\0' && (*inp)[i] != '$' && (*inp)[i] != ' ')
 				;
 			if (start + 1 == i)
@@ -75,6 +77,7 @@ void dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 			break ;
 		i++;
 	}
+	return (dollar_flag);
 }
 
 int brand_type_append_after(char *inp, int is_args)
@@ -82,7 +85,7 @@ int brand_type_append_after(char *inp, int is_args)
 	if(is_args)
 		return (ARGS);
 	else if (!ft_strncmp(inp, "$?", 3))
-		return (CHECK_EXIT_STATUS);
+		return (CHECK_EXIT_STATUS); // ㅁㅝ가맞지 확확인인필필요
 	else if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) || !ft_strncmp(inp, "pwd", 4) \
 	|| !ft_strncmp(inp, "export", 7) || !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
 	|| !ft_strncmp(inp, "exit", 5))
@@ -123,7 +126,10 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *
 		*inp = ft_itoa(exit_status);
 	}
 	else if (cmd_list -> head -> prev -> type != HERE_DOC)
-		dollar_expend_in_double_quote(inp, env_list);
+	{
+		if (dollar_expend_in_double_quote(inp, env_list))
+			return (DOLLAR);
+	}
 	if (cmd_list -> head -> prev -> type == REDIRECTING_INPUT || cmd_list -> head -> prev -> type == REDIRECTING_OUTPUT || \
 	cmd_list -> head -> prev -> type == REDIRECTING_APPEND_OUTPUT || cmd_list -> head -> prev -> type == HERE_DOC)
 		return (REDIRECTING_FILE);
@@ -436,7 +442,11 @@ int main(int argc, char **argv, char **env)
 
 	env_list = make_new_list();
 	export_list = make_new_list();
-	(void) argc;
+	if (argc != 1)
+	{
+		ft_putstr_fd("argc error\n", 2);
+		exit (1);
+	}
 	mongshell_image_print();
 	hide_ctrl_char();
 	parse_envp(env, env_list);
@@ -454,18 +464,19 @@ int main(int argc, char **argv, char **env)
     	if (token == NULL)
     		continue ;
     	cmd_list = parse_cmd(token, env_list, token_combine);
-		if (cmd_list -> command_num == 0)
+		if (cmd_list -> redirection_num != cmd_list -> redirection_file_num)
 		{
 			ft_putstr_fd("syntax error\n", 2);
-			continue;
+			exit_status = 127;
+			continue ;
 		}
+		if (cmd_list -> command_num == 0)
+			continue;
     	builtin = check_builtin(cmd_list);
 		env = convert_linked_list_to_array(env_list);
 		arrange_export_list(export_list);
 		if (here_doc_check(cmd_list) == 1)
 			continue ;
-		expand_dollar_to_environ(cmd_list, env_list);
-		print_all(cmd_list);
 		env = convert_linked_list_to_array(env_list);
     	if (builtin && cmd_list->command_num == 1)
     		start_builtin(cmd_list, env_list, export_list, builtin); // 리다이렉션 추가

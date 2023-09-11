@@ -17,14 +17,12 @@ void	error(int flag, t_pipex *pipex)
 {
 	if (flag == 0)
 	{
-		printf("?????\n");
 		perror (NULL);
 		exit_status = 1;
 		exit (exit_status);
 	}
 	else
 	{
-		printf("!!!!\n");
 		ft_putstr_fd(pipex->argv[flag], STDERR);
 		ft_putstr_fd(": ", STDERR);
 		perror (NULL);
@@ -90,7 +88,6 @@ int	check_cmd_is_path(t_pipex *pipex)
 	if ((access(pipex->cmd[0], F_OK) != 0) || \
 	(access(pipex->cmd[0], X_OK) != 0))
 	{
-		printf("ppp\n");
 		ft_putstr_fd(pipex->cmd[0], STDERR);
 		ft_putstr_fd(": ", STDERR);
 		perror(NULL);
