@@ -60,6 +60,8 @@ typedef struct s_linked_list
 	t_node	*head;
 	int		size;
 	int		command_num;
+	int		redirection_num;
+	int		redirection_file_num;
 	int		here_doc_num;
 	char	**here_doc_name;
 	int		*here_doc_fd;
@@ -138,5 +140,6 @@ void find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
 void	here_doc_input(t_linked_list *cmd_list, int cnt, t_node *limiter_node);
 char	**convert_linked_list_to_array(t_linked_list *linked_list);
 void	delete_cmd_list(t_linked_list *linked_list);
+void	add_after_curr_node(t_linked_list *linked_list, t_node *curr_node, char *new_item);
 int	exit_status;
 #endif

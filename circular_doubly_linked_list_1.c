@@ -28,6 +28,8 @@ t_linked_list	*make_new_list(void)
 	list -> size = 0;
 	list -> command_num = 0;
 	list -> here_doc_num = 0;
+	list -> redirection_num = 0;
+	list -> redirection_file_num = 0;
 	return (list);
 }
 
@@ -88,7 +90,7 @@ int	print_all(t_linked_list *list)
 	while (i < size)
 	{
 		printf("%s\n", node -> item);
-		// printf("%d\n", node -> type);
+		printf("%d\n", node -> type);
 		node = node -> next;
 		i++;
 	}
@@ -118,4 +120,16 @@ void	delete_cmd_list(t_linked_list *linked_list)
 	}
 	free(linked_list -> here_doc_fd);
 	free_two_dimension_array(linked_list -> here_doc_name, linked_list -> here_doc_num);
+}
+
+void	add_after_curr_node(t_linked_list *linked_list, t_node *curr_node, char *new_item)
+{
+	t_node *new_node;
+
+	new_node = make_new_node(new_item);
+	new_node -> next = curr_node -> next;
+	new_node -> prev = curr_node;
+	curr_node -> next -> prev = new_node;
+	curr_node -> next = new_node;
+	linked_list -> size++;
 }

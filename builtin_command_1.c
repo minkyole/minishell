@@ -89,7 +89,7 @@ int ft_exit(t_linked_list *linked_list)
 			}
 			i++;
 		}
-		exit((int) node -> item[i]);
+		exit((int) ft_atoi(node -> item));
 	}
 	exit (0);
 }
@@ -121,7 +121,6 @@ int ft_export(t_linked_list *linked_list, t_linked_list *env_list, t_linked_list
 	i = 0;
 	exit_status = 0;
 	node = linked_list -> head -> next;
-	print_all(linked_list);
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "export", 7))
 		delete_first(linked_list);
 	node = linked_list -> head -> next;
@@ -250,10 +249,10 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 		is_open_failed = chdir(node -> item);
 		if (is_open_failed == -1)
 		{
-			printf("mongshell: cd: %s: No such file or directory\n", node -> item);
-			exit_status = 127;
-		}
-	}
+		  printf("mongshell: cd: %s: No such file or directory\n", node -> item);
+		  exit_status = 1;
+	  }
+  }
 	delete_first(cmd_list);
 	node = cmd_list -> head -> next;
 	while (!(node == cmd_list -> head || node -> type == PIPE))
