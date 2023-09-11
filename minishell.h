@@ -20,6 +20,7 @@
 # include <fcntl.h>
 # include <stdio.h>
 # include <sys/stat.h>
+
 # define ZERO 0
 # define BUILTIN 1
 # define ARGS 2
@@ -36,11 +37,18 @@
 # define CHECK_EXIT_STATUS 13
 # define REDIRECTING_FILE 14
 # define HEAD 14
+
 # define READ 0
 # define WRITE 1
+
 # define STDIN 0
 # define STDOUT 1
 # define STDERR 2
+
+# define CMD_LIST 0
+# define ENV_LIST 1
+# define EXPORT_LIST 2
+
 # include <termios.h>
 # include <stdlib.h>
 # include <unistd.h>
@@ -104,19 +112,21 @@ char **cut_character_array(char *inp, int **token_combine);
 int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *cmd_list);
 int brand_type_append_after(char *inp, int is_args);
 void	mongshell_image_print(void);
-int		execve_start_first(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
-int		execve_start_last(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_listm, t_linked_list *export_list);
-int		execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
+void	execve_start_first(t_pipex *pipex, char **env, t_linked_list *list[3]);
+void	execve_start_last(t_pipex *pipex, char **env, t_linked_list *list[3]);
+void	execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *list[3]);
+void	execve_start_only_one(t_pipex *pipex, char **env, t_linked_list *cmd_list);
 void	set_redirection(t_pipex *pipex, int flag, char *name);
 void	error(int flag, t_pipex *pipex);
 int		check_path(t_pipex *pipex);
 char	*where_command_in_path(t_pipex *pipex);
-void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
+void	fork_process(t_pipex *pipex, char **env, t_linked_list *list[3]);
 void	free_pipe(t_pipex *pipex);
 void	close_pipe(t_pipex *pipex, int flag);
 void	init_pipe(t_pipex *pipex);
 void	fork_start(t_pipex *pipex, char **env);
-int	cmd_start(char **argv, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
+int		cmd_start(char **argv, t_linked_list *cmd_list, \
+t_linked_list *env_list, t_linked_list *export_list);
 int max(int a, int b);
 int	ft_echo(t_linked_list *linked_list);
 int	ft_pwd(t_linked_list *linked_list);
