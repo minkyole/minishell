@@ -14,7 +14,6 @@
 
 void	mongshell_image_print(void)
 {
-	// ANSI Escape 코드를 사용하여 빨간색 텍스트 출력
     printf("\x1b[0;33m⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣖\n\
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀\n\
 ⣿⣿⣿⣿⡿⠁⠀⠙⣿⠙⣿⠋⣍⠻⡉⢉⣏⠉⣹⠉⠉⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀\n\
@@ -430,10 +429,6 @@ int	here_doc_check(t_linked_list *cmd_list)
 	return (0);
 }
 
-void a(void)
-{
-	system("leaks minishell");
-}
 int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
@@ -459,7 +454,6 @@ int main(int argc, char **argv, char **env)
 	signal(SIGQUIT, handle_sigquit);
     while (1)
     {
-		atexit(a);
     	char *cmd;
     	cmd = readline("mongshell-1.0$ ");
     	if (!cmd)
@@ -483,16 +477,12 @@ int main(int argc, char **argv, char **env)
 		if (here_doc_check(cmd_list) == 1)
 			continue ;
     if (builtin && cmd_list->command_num == 1)
-    	start_builtin(cmd_list, env_list, export_list, builtin); // 리다이렉션 추가
+    	start_builtin(cmd_list, env_list, export_list, builtin);
     else
-		{
-			env = convert_linked_list_to_array(env_list);
-      cmd_start (argv, env, cmd_list, env_list, export_list);
-			free_two_dimension_array(env, env_list -> size);
-		}
-		unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
-		free_two_dimension_array(token, count_word(cmd) + 1);
-		delete_cmd_list(cmd_list);
+		cmd_start (argv, cmd_list, env_list, export_list);
+	unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
+	free_two_dimension_array(token, count_word(cmd) + 1);
+	delete_cmd_list(cmd_list);
 	}
     exit (0);
 }

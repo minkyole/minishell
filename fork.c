@@ -11,123 +11,6 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "libft.h"
-#include <sys/wait.h>
-
-int	execve_start_only_one(t_pipex *pipex, char **env, t_linked_list *cmd_list)
-{
-	close_pipe(pipex, pipex->num);
-	pipex->path = where_command_in_path(pipex);
-	if (pipex->path == NULL)
-	{
-		ft_putstr_fd("mongshell: ", STDERR);
-		ft_putstr_fd(pipex->cmd[0], STDERR);
-		ft_putstr_fd(": command not found\n", STDERR);
-		exit_status = 127;
-		exit(exit_status);
-	}
-	find_redirection(cmd_list, pipex);
-	if (execve(pipex->path, pipex->cmd, env) == -1)
-	{
-		printf("mongshell: %s: is a directory\n", pipex -> cmd[0]);
-		exit_status = 126;
-		return (exit_status);
-	}
-	return (0);
-}
-
-int	execve_start_first(t_pipex *pipex, char **env, \
-t_linked_list *cmd_list, t_linked_list *export_list, t_linked_list *env_list)
-{
-	close_pipe(pipex, pipex->num);
-	if (pipex->if_builtin == 0)
-	{
-		pipex->path = where_command_in_path(pipex);
-		if (pipex->path == NULL)
-		{
-			ft_putstr_fd("mongshell: ", STDERR);
-			ft_putstr_fd(pipex->cmd[0], STDERR);
-			ft_putstr_fd(": command not found\n", STDERR);
-			exit_status = 127;
-			exit(exit_status);
-		}
-	}
-	if (dup2(pipex->fildes[pipex->num][WRITE], STDOUT) == -1)
-		error(0, NULL);
-	close(pipex->fildes[pipex->num][WRITE]);
-	find_redirection(cmd_list, pipex);
-	if (pipex->if_builtin)
-	{
-		start_builtin(cmd_list, env_list, export_list, pipex->if_builtin);
-		exit (0);
-	}
-	else if (execve(pipex->path, pipex->cmd, env) == -1)
-		error(0, NULL);
-	return (0);
-}
-
-int	execve_start_last(t_pipex *pipex, char **env, \
-t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
-{
-	close_pipe(pipex, pipex->num);
-	if (pipex->if_builtin == 0)
-	{
-		pipex->path = where_command_in_path(pipex);
-		if (pipex->path == NULL)
-		{
-			ft_putstr_fd("mongshell: ", STDERR);
-			ft_putstr_fd(pipex->cmd[0], STDERR);
-			ft_putstr_fd(": command not found\n", STDERR);
-			exit_status = 127;
-			exit(exit_status);
-		}
-	}
-	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
-		error(0, NULL);
-	close(pipex->fildes[pipex->num - 1][READ]);
-	find_redirection(cmd_list, pipex);
-	if (pipex->if_builtin)
-	{
-		start_builtin(cmd_list, env_list, export_list, pipex->if_builtin);
-		exit (0);
-	}
-	else if (execve(pipex->path, pipex->cmd, env) == -1)
-		error(0, NULL);
-	return (0);
-}
-
-int	execve_start_cmd(t_pipex *pipex, char **env, \
-t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
-{
-	close_pipe(pipex, pipex->num);
-	if (pipex->if_builtin == 0)
-	{
-		pipex->path = where_command_in_path(pipex);
-		if (pipex->path == NULL)
-		{
-			ft_putstr_fd("mongshell: ", STDERR);
-			ft_putstr_fd(pipex->cmd[0], STDERR);
-			ft_putstr_fd(": command not found\n", STDERR);
-			exit_status = 127;
-			exit(exit_status);
-		}
-	}
-	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
-		error(0, NULL);
-	if (dup2(pipex->fildes[pipex->num][WRITE], STDOUT) == -1)
-		error(0, NULL);
-	close(pipex->fildes[pipex->num][WRITE]);
-	close(pipex->fildes[pipex->num - 1][READ]);
-	find_redirection(cmd_list, pipex);
-	if (pipex->if_builtin)
-	{
-		start_builtin(cmd_list, env_list, export_list, pipex->if_builtin);
-		exit (0);
-	}
-	else if (execve(pipex->path, pipex->cmd, env) == -1)
-		error(0, NULL);
-	return (0);
-}
 
 void find_redirection(t_linked_list *cmd_list, t_pipex *pipex)
 {
@@ -254,11 +137,11 @@ char **cmd_list_change_array(t_linked_list **cmd_list, t_pipex *pipex)
 	return (return_arr);
 }
 
-void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list)
+void	fork_process(t_pipex *pipex, char **env, t_linked_list *list[3])
 {
 	int	path_idx;
 
-	pipex->cmd = cmd_list_change_array(&cmd_list, pipex);
+	pipex->cmd = cmd_list_change_array(&(list[CMD_LIST]), pipex);
 	if (pipex->cmd == NULL)
 		error(0, NULL);
 	pipex->env = env;
@@ -274,14 +157,14 @@ void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_
 		error(0, NULL);
 	if (path_idx == -1)
 		error(0, NULL);
-	if (!ft_strncmp(find_environ(env_list, "PATH"), "\0", 2))
+	if (!ft_strncmp(find_environ(list[ENV_LIST], "PATH"), "\0", 2))
 		error(0, NULL);
 	if (pipex->pipe_num == 0)
-		execve_start_only_one(pipex, env, cmd_list);
+		execve_start_only_one(pipex, env, list[CMD_LIST]);
 	else if (pipex->num == 0)
-		execve_start_first(pipex, env, cmd_list, env_list, export_list);
+		execve_start_first(pipex, env, list);
 	else if (pipex->num == pipex->pipe_num)
-		execve_start_last(pipex, env, cmd_list, env_list, export_list);
+		execve_start_last(pipex, env, list);
 	else
-		execve_start_cmd(pipex, env, cmd_list, env_list, export_list);
+		execve_start_cmd(pipex, env, list);
 }
