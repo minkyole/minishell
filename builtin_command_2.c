@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 19:55:19 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 21:32:09 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 
 int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
 {
-	t_node *node;
+	t_node	*node;
 
 	node = cmd_list -> head -> next;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "env", 4))
