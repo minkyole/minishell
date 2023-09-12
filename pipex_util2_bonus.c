@@ -38,6 +38,7 @@ void	close_pipe(t_pipex *pipex, int flag)
 				error(0, NULL);
 		}
 	}
+	pipex->num = -1;
 }
 
 void	init_pipe(t_pipex *pipex)
@@ -70,4 +71,56 @@ void	free_pipe(t_pipex *pipex)
 	while (++i < pipex->pipe_num)
 		free(pipex->fildes[i]);
 	free(pipex->fildes);
+}
+
+void	pipex_array_reset(t_pipex *pipex, t_linked_list *cmd_list)
+{
+	int		i;
+	t_node	*node;
+
+	i = 0;
+	while (pipex->cmd[i])
+	{
+		free(pipex->cmd[i]);
+		i++;
+	}
+	free(pipex->cmd[i]);
+	free(pipex->cmd);
+	pipex->cmd = malloc((cmd_list->size + 1) * sizeof(char *));
+	i = 0;
+	node = cmd_list->head->next;
+	while (i < cmd_list->size)
+	{
+		pipex->cmd[i] = ft_strdup(node->item);
+		node = node->next;
+		++i;
+	}
+	pipex->cmd[i] = NULL;
+}
+
+void	find_redirection(t_linked_list *cmd_list, t_pipex *pipex)
+{
+	t_node	*node;
+
+	node = cmd_list -> head -> next;
+	while (node != cmd_list -> head)
+	{
+		if (node -> type == REDIRECTING_INPUT || node -> type == \
+		REDIRECTING_APPEND_OUTPUT || node -> type == REDIRECTING_OUTPUT)
+		{
+			if (node -> next -> type != REDIRECTING_FILE)
+				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+			if (node -> type == REDIRECTING_INPUT)
+				set_redirection(pipex, 1, node->next->item);
+			else if (node -> type == REDIRECTING_APPEND_OUTPUT)
+				set_redirection(pipex, 3, node->next->item);
+			else if (node -> type == REDIRECTING_OUTPUT)
+				set_redirection(pipex, 2, node->next->item);
+			delete_curr_node(cmd_list, node);
+			node = node -> next;
+			delete_curr_node(cmd_list, node);
+		}
+		node = node -> next;
+	}
+	pipex_array_reset(pipex, cmd_list);
 }
