@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/14 01:10:51 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/11 16:57:40 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 19:43:29 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,8 +89,8 @@ int	print_all(t_linked_list *list)
 	node = list -> head -> next;
 	while (i < size)
 	{
+		printf("%s\n", node -> key);
 		printf("%s\n", node -> item);
-		printf("%d\n", node -> type);
 		node = node -> next;
 		i++;
 	}
@@ -132,4 +132,13 @@ void	add_after_curr_node(t_linked_list *linked_list, t_node *curr_node, char *ne
 	curr_node -> next -> prev = new_node;
 	curr_node -> next = new_node;
 	linked_list -> size++;
+}
+
+t_node *copy_node(t_node *node)
+{
+	t_node *ret;
+
+	ret = make_new_node(node -> item);
+	ret -> key = node -> key;
+	return (ret);
 }

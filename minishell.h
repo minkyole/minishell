@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/11 17:16:11 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 20:10:32 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,7 +151,9 @@ void	here_doc_input(t_linked_list *cmd_list, int cnt, t_node *limiter_node);
 char	**convert_linked_list_to_array(t_linked_list *linked_list);
 void	delete_cmd_list(t_linked_list *linked_list);
 void	add_after_curr_node(t_linked_list *linked_list, t_node *curr_node, char *new_item);
-int		return_builtin_num(t_node *curr_cmd);
+void	print_environ(t_linked_list *linked_list);
+t_node *copy_node(t_node *node);
+void	delete_nodes(t_linked_list *cmd_list);n_num(t_node *curr_cmd);
 void	pipex_array_reset(t_pipex *pipex, t_linked_list *cmd_list);
 void	find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
 int	exit_status;

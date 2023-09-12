@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/11 17:19:52 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 20:12:59 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 void	mongshell_image_print(void)
 {
+	// ANSI Escape 코드를 사용하여 빨간색 텍스트 출력
     printf("\x1b[0;33m⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣖\n\
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀\n\
 ⣿⣿⣿⣿⡿⠁⠀⠙⣿⠙⣿⠋⣍⠻⡉⢉⣏⠉⣹⠉⠉⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀\n\
@@ -152,38 +153,18 @@ void handle_sigint(int signum) {
 	return ;
 }
 
-void handle_sigquit(int signum)
-{
+void handle_sigquit(int signum) {
     if (signum == SIGQUIT)
 		return ;
 }
 
-void hide_ctrl_char()
-{
+void hide_ctrl_char() {
     struct termios term;
     tcgetattr(0, &term);
     term.c_lflag &= ~ECHOCTL;
     tcsetattr(0, TCSANOW, &term);
 }
 
-int return_builtin_num(t_node *curr_cmd)
-{
-	if (!ft_strncmp(curr_cmd -> item, "echo", 5))
-		return (1);
-	else if (!ft_strncmp(curr_cmd -> item, "pwd", 4))
-		return (2);
-	else if (!ft_strncmp(curr_cmd -> item, "exit", 5))
-		return (3);
-	else if (!ft_strncmp(curr_cmd -> item, "export", 7))
-		return (4);
-	else if (!ft_strncmp(curr_cmd -> item, "env", 4))
-		return (5);
-	else if (!ft_strncmp(curr_cmd -> item, "unset", 6))
-		return (6);
-	else if (!ft_strncmp(curr_cmd -> item, "cd", 3))
-		return (7);
-	return (0);
-}
 
 int check_builtin(t_linked_list *cmd_list)
 {
@@ -193,7 +174,22 @@ int check_builtin(t_linked_list *cmd_list)
 	while (cmd_list -> head != curr_cmd)
 	{
 		if (curr_cmd -> type == BUILTIN)
-			return (return_builtin_num(curr_cmd));
+		{
+			if (!ft_strncmp(curr_cmd -> item, "echo", 5))
+				return (1);
+			else if (!ft_strncmp(curr_cmd -> item, "pwd", 4))
+				return (2);
+			else if (!ft_strncmp(curr_cmd -> item, "exit", 5))
+				return (3);
+			else if (!ft_strncmp(curr_cmd -> item, "export", 7))
+				return (4);
+			else if (!ft_strncmp(curr_cmd -> item, "env", 4))
+				return (5);
+			else if (!ft_strncmp(curr_cmd -> item, "unset", 6))
+				return (6);
+			else if (!ft_strncmp(curr_cmd -> item, "cd", 3))
+				return (7);
+		}
 		curr_cmd = curr_cmd -> next;
 	}
 	return (0);
@@ -434,12 +430,15 @@ int	here_doc_check(t_linked_list *cmd_list)
 	return (0);
 }
 
+void a(void)
+{
+	system("leaks minishell");
+}
 int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
 	t_linked_list *env_list;
 	t_linked_list *export_list;
-
 	char 			**token;
 	int				*token_combine;
 	int				builtin;
@@ -459,6 +458,7 @@ int main(int argc, char **argv, char **env)
 	signal(SIGQUIT, handle_sigquit);
     while (1)
     {
+		//atexit(a);
     	char *cmd;
     	cmd = readline("mongshell-1.0$ ");
     	if (!cmd)
@@ -481,13 +481,15 @@ int main(int argc, char **argv, char **env)
 		arrange_export_list(export_list);
 		if (here_doc_check(cmd_list) == 1)
 			continue ;
-		if (builtin && cmd_list->command_num == 1)
-			start_builtin(cmd_list, env_list, export_list, builtin);
-		else
-			cmd_start (argv, cmd_list, env_list, export_list);
-		unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
-		free_two_dimension_array(token, count_word(cmd, -1, 0, 1) + 1);
-		delete_cmd_list(cmd_list);
+    if (builtin && cmd_list->command_num == 1)
+    	start_builtin(cmd_list, env_list, export_list, builtin); // 리다이렉션 추가
+    else
+	{
+		env = convert_linked_list_to_array(env_list);
+		cmd_start (argv, env, cmd_list, env_list, export_list);
+		free_two_dimension_array(env, env_list -> size);
 	}
+	unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
+	delete_cmd_list(cmd_list);
     exit (0);
 }
