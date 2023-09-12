@@ -152,18 +152,38 @@ void handle_sigint(int signum) {
 	return ;
 }
 
-void handle_sigquit(int signum) {
+void handle_sigquit(int signum)
+{
     if (signum == SIGQUIT)
 		return ;
 }
 
-void hide_ctrl_char() {
+void hide_ctrl_char()
+{
     struct termios term;
     tcgetattr(0, &term);
     term.c_lflag &= ~ECHOCTL;
     tcsetattr(0, TCSANOW, &term);
 }
 
+int return_builtin_num(t_node *curr_cmd)
+{
+	if (!ft_strncmp(curr_cmd -> item, "echo", 5))
+		return (1);
+	else if (!ft_strncmp(curr_cmd -> item, "pwd", 4))
+		return (2);
+	else if (!ft_strncmp(curr_cmd -> item, "exit", 5))
+		return (3);
+	else if (!ft_strncmp(curr_cmd -> item, "export", 7))
+		return (4);
+	else if (!ft_strncmp(curr_cmd -> item, "env", 4))
+		return (5);
+	else if (!ft_strncmp(curr_cmd -> item, "unset", 6))
+		return (6);
+	else if (!ft_strncmp(curr_cmd -> item, "cd", 3))
+		return (7);
+	return (0);
+}
 
 int check_builtin(t_linked_list *cmd_list)
 {
@@ -173,22 +193,7 @@ int check_builtin(t_linked_list *cmd_list)
 	while (cmd_list -> head != curr_cmd)
 	{
 		if (curr_cmd -> type == BUILTIN)
-		{
-			if (!ft_strncmp(curr_cmd -> item, "echo", 5))
-				return (1);
-			else if (!ft_strncmp(curr_cmd -> item, "pwd", 4))
-				return (2);
-			else if (!ft_strncmp(curr_cmd -> item, "exit", 5))
-				return (3);
-			else if (!ft_strncmp(curr_cmd -> item, "export", 7))
-				return (4);
-			else if (!ft_strncmp(curr_cmd -> item, "env", 4))
-				return (5);
-			else if (!ft_strncmp(curr_cmd -> item, "unset", 6))
-				return (6);
-			else if (!ft_strncmp(curr_cmd -> item, "cd", 3))
-				return (7);
-		}
+			return (return_builtin_num(curr_cmd));
 		curr_cmd = curr_cmd -> next;
 	}
 	return (0);
