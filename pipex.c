@@ -25,7 +25,7 @@ t_linked_list *cmd_list, pid_t **pid_arr)
 	*pid_arr = malloc(sizeof(pid_t) * (pipex->pipe_num + 1));
 }
 
-int	cmd_start(char **argv, t_linked_list *cmd_list, \
+void	cmd_start(char **argv, t_linked_list *cmd_list, \
 t_linked_list *env_list, t_linked_list *export_list)
 {
 	t_pipex			pipex;
@@ -46,11 +46,11 @@ t_linked_list *env_list, t_linked_list *export_list)
 		if (pid_arr[pipex.num] == 0)
 			fork_process(&pipex, env, list);
 	}
+	pipex.num = -1;
 	close_pipe(&pipex, -1);
 	while (++pipex.num <= pipex.pipe_num)
 		waitpid(pid_arr[pipex.num], &exit_status, WUNTRACED);
 	exit_status = WEXITSTATUS(exit_status);
 	free_pipe(&pipex);
 	free_two_dimension_array(env, env_list -> size);
-	return (0);
 }

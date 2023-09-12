@@ -481,13 +481,13 @@ int main(int argc, char **argv, char **env)
 		arrange_export_list(export_list);
 		if (here_doc_check(cmd_list) == 1)
 			continue ;
-    if (builtin && cmd_list->command_num == 1)
-    	start_builtin(cmd_list, env_list, export_list, builtin);
-    else
-		cmd_start (argv, cmd_list, env_list, export_list);
-	unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
-	free_two_dimension_array(token, count_word(cmd) + 1);
-	delete_cmd_list(cmd_list);
+		if (builtin && cmd_list->command_num == 1)
+			start_builtin(cmd_list, env_list, export_list, builtin);
+		else
+			cmd_start (argv, cmd_list, env_list, export_list);
+		unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
+		free_two_dimension_array(token, count_word(cmd, -1, 0, 1) + 1);
+		delete_cmd_list(cmd_list);
 	}
     exit (0);
 }
