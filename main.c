@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/11 17:19:52 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 20:03:29 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -439,7 +439,6 @@ int main(int argc, char **argv, char **env)
 	t_linked_list	*cmd_list;
 	t_linked_list *env_list;
 	t_linked_list *export_list;
-
 	char 			**token;
 	int				*token_combine;
 	int				builtin;
@@ -459,7 +458,7 @@ int main(int argc, char **argv, char **env)
 	signal(SIGQUIT, handle_sigquit);
     while (1)
     {
-		atexit(a);
+		//atexit(a);
     	char *cmd;
     	cmd = readline("mongshell-1.0$ ");
     	if (!cmd)
@@ -485,14 +484,13 @@ int main(int argc, char **argv, char **env)
     if (builtin && cmd_list->command_num == 1)
     	start_builtin(cmd_list, env_list, export_list, builtin); // 리다이렉션 추가
     else
-		{
-			env = convert_linked_list_to_array(env_list);
-      cmd_start (argv, env, cmd_list, env_list, export_list);
-			free_two_dimension_array(env, env_list -> size);
-		}
-		unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
-		free_two_dimension_array(token, count_word(cmd) + 1);
-		delete_cmd_list(cmd_list);
+	{
+		env = convert_linked_list_to_array(env_list);
+		cmd_start (argv, env, cmd_list, env_list, export_list);
+		free_two_dimension_array(env, env_list -> size);
+	}
+	unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
+	delete_cmd_list(cmd_list);
 	}
     exit (0);
 }

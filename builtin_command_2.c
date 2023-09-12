@@ -1,0 +1,139 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   builtin_command_2.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
+/*   Updated: 2023/09/12 19:55:19 by minjeon2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+void	print_cd_error_message(t_node *node)
+{
+	int				is_open_failed;
+	struct stat		file_info;
+
+	if (stat(node -> item, &file_info) == 0 && S_ISREG(file_info.st_mode))
+	{
+		printf("mongshell: cd: %s: Not a directory\n", node -> item);
+		exit_status = 1;
+	}
+	else
+	{
+		is_open_failed = chdir(node -> item);
+		if (is_open_failed == -1)
+		{
+			printf("mongshell: cd: %s: No such file or directory\n", \
+			node -> item);
+			exit_status = 1;
+		}
+	}
+}
+
+int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
+{
+	t_node			*node;
+
+	exit_status = 0;
+	node = cmd_list -> head -> next;
+	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "cd", 3))
+		delete_first(cmd_list);
+	node = cmd_list -> head -> next;
+	if (node == cmd_list -> head)
+	{
+		if (!strncmp(find_environ(env_list, "HOME"), "", 1))
+		{
+			printf("mongshell: cd: HOME not set\n");
+			exit_status = 1;
+			return (exit_status);
+		}
+		chdir(find_environ(env_list, "HOME"));
+	}
+	print_cd_error_message(node);
+	delete_first(cmd_list);
+	delete_nodes(cmd_list);
+	return (exit_status);
+}
+
+int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
+{
+	t_node *node;
+
+	node = cmd_list -> head -> next;
+	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "env", 4))
+		delete_first(cmd_list);
+	node = cmd_list -> head -> next;
+	while (!(node == cmd_list -> head || node -> type == PIPE))
+	{
+		printf("env: %s: No such file or directory\n", node -> item);
+		exit_status = 127;
+		while (!(node == cmd_list -> head || node -> type == PIPE))
+		{
+			delete_first(cmd_list);
+			node = cmd_list -> head -> next;
+		}
+		return (exit_status);
+	}
+	exit_status = 0;
+	print_environ(env_list);
+	return (exit_status);
+}
+
+int	ft_unset(t_linked_list *cmd_list, t_linked_list *env_list)
+{
+	int		exit_status;
+	char	*target;
+	t_node	*node;
+
+	exit_status = 0;
+	node = cmd_list -> head -> next;
+	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "unset", 6))
+		delete_first(cmd_list);
+	node = cmd_list -> head -> next;
+	if (node == cmd_list -> head || node -> type == PIPE)
+	{
+		exit_status = 1;
+		return (exit_status);
+	}
+	target = find_environ(env_list, node -> item);
+	if (!target)
+	{
+		exit_status = 1;
+		return (exit_status);
+	}
+	delete_environ(env_list, node -> item);
+	return (exit_status);
+}
+
+int	ft_exit(t_linked_list *linked_list)
+{
+	t_node	*node;
+	int		i;
+
+	i = 0;
+	node = linked_list -> head -> next;
+	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "exit", 5))
+	{
+		node = node -> next;
+		delete_first(linked_list);
+	}
+	node = linked_list -> head -> next;
+	if (node -> type == ARGS)
+	{
+		while (node -> item[i])
+		{
+			if (!ft_isdigit(node -> item[i]))
+			{
+				printf("numeric argument required !");
+				exit (1);
+			}
+			i++;
+		}
+		exit((int) ft_atoi(node -> item));
+	}
+	exit (0);
+}

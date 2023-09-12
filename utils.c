@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:02:08 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/11 16:40:18 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 17:02:47 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ void	arrange_export_list(t_linked_list *export_list)
 		j = i;
 		while (j < size)
 		{
+			//printf("%s %s\n",find_node_by_idx(export_list, i) -> key, find_node_by_idx(export_list, j) -> key);
 			if (ft_strncmp(find_node_by_idx(export_list, i) -> key, find_node_by_idx(export_list, j) -> key, \
 			max(ft_strlen(find_node_by_idx(export_list, i) -> key), ft_strlen(find_node_by_idx(export_list, j) -> key))) > 0)
 				swap_nodes(find_node_by_idx(export_list, j), find_node_by_idx(export_list, i));

@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:38:35 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/11 17:01:36 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/11 18:31:49 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	cmd_start(char **argv, char **env, t_linked_list *cmd_list, t_linked_list *e
 	pipex.num = -1;
 	while (++pipex.num <= pipex.pipe_num)
 		waitpid(pid_arr[pipex.num], &exit_status, WUNTRACED);
-	//free(pid_arr);
+	free(pid_arr);
 	if (exit_status == 256)
 		exit_status = 1;
 	if (exit_status == 32512)
