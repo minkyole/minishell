@@ -153,8 +153,9 @@ void	delete_cmd_list(t_linked_list *linked_list);
 void	add_after_curr_node(t_linked_list *linked_list, t_node *curr_node, char *new_item);
 void	print_environ(t_linked_list *linked_list);
 t_node *copy_node(t_node *node);
-void	delete_nodes(t_linked_list *cmd_list);n_num(t_node *curr_cmd);
+void	delete_nodes(t_linked_list *cmd_list);
 void	pipex_array_reset(t_pipex *pipex, t_linked_list *cmd_list);
 void	find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
+int	 return_builtin_num(t_node *curr_cmd);
 int	exit_status;
 #endif
