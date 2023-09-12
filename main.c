@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 20:12:59 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 21:30:43 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -282,7 +282,7 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, t_linked_li
 	else if (flag == 3)
 		ft_exit(cmd_list);
 	else if (flag == 4)
-		ft_export(cmd_list, env_list, export_list);
+		ft_export(cmd_list, env_list, export_list, cmd_list -> head -> next);
 	else if (flag == 5)
 		ft_env(cmd_list, env_list);
 	else if (flag == 6)
