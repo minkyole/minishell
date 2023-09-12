@@ -22,7 +22,7 @@ READLINE_minjeon = readline_minjeon
 READLINE_LIB = /lib
 READLINE_HEADER = /include
 SRCS = main.c circular_doubly_linked_list_1.c circular_doubly_linked_list_2.c utils.c input_parser.c input_parser_2.c pipex.c \
-pipex_util_bonus.c pipex_util2_bonus.c fork.c builtin_command_1.c environ_manager.c builtin_command_2.c, execve.c
+pipex_util_bonus.c pipex_util2_bonus.c fork.c builtin_command_1.c environ_manager.c builtin_command_2.c execve.c parser_expend.c
 
 OBJS = $(SRCS:.c=.o)
 
