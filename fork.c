@@ -37,7 +37,7 @@ t_node	*check_cur_command_builtin(t_linked_list **cmd_list, t_pipex *pipex)
 }
 
 void	make_cur_cmd_list_arr(t_linked_list **cmd_list, t_node *temp, \
-t_linked_list *builtin_list, char ***return_arr)
+t_linked_list *cur_list, char ***return_arr)
 {
 	t_node	*temp2;
 	t_node	*temp3;
@@ -51,7 +51,7 @@ t_linked_list *builtin_list, char ***return_arr)
 	{
 		temp3 = make_new_node(temp2 -> item);
 		temp3 -> type = temp2 -> type;
-		add_last(builtin_list, temp3);
+		add_last(cur_list, temp3);
 		temp2 = temp2->next;
 		i++;
 	}
@@ -67,16 +67,16 @@ t_linked_list *builtin_list, char ***return_arr)
 char	**cmd_list_change_array(t_linked_list **cmd_list, t_pipex *pipex)
 {
 	t_node			*temp;
-	t_linked_list	*builtin_list;
+	t_linked_list	*cur_list;
 	char			**return_arr;
 	int				j;
 
-	builtin_list = make_new_list();
+	cur_list = make_new_list();
 	j = -1;
 	temp = check_cur_command_builtin(cmd_list, pipex);
-	make_cur_cmd_list_arr(cmd_list, temp, builtin_list, &return_arr);
+	make_cur_cmd_list_arr(cmd_list, temp, cur_list, &return_arr);
 	delete_all(*cmd_list);
-	*cmd_list = builtin_list;
+	*cmd_list = cur_list;
 	return (return_arr);
 }
 

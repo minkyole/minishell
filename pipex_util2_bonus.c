@@ -38,7 +38,6 @@ void	close_pipe(t_pipex *pipex, int flag)
 				error(0, NULL);
 		}
 	}
-	pipex->num = -1;
 }
 
 void	init_pipe(t_pipex *pipex)

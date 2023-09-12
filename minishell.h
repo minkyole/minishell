@@ -102,7 +102,7 @@ int	delete_last(t_linked_list *list);
 int	delete_first(t_linked_list *list);
 char	*get_first(t_linked_list *list);
 char	*get_last(t_linked_list *list);
-int	count_word(char *str);
+int	count_word(char *str, int i, int count , int flag);
 t_linked_list    *parse_cmd(char **inp, t_linked_list *env_list, int *token_combine);
 char *cut_character_single_quote(int *i, char *inp);
 char *cut_charactor_double_quote(int *i, char *inp);
@@ -125,7 +125,7 @@ void	free_pipe(t_pipex *pipex);
 void	close_pipe(t_pipex *pipex, int flag);
 void	init_pipe(t_pipex *pipex);
 void	fork_start(t_pipex *pipex, char **env);
-int		cmd_start(char **argv, t_linked_list *cmd_list, \
+void	cmd_start(char **argv, t_linked_list *cmd_list, \
 t_linked_list *env_list, t_linked_list *export_list);
 int max(int a, int b);
 int	ft_echo(t_linked_list *linked_list);
