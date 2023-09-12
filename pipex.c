@@ -54,4 +54,5 @@ t_linked_list *env_list, t_linked_list *export_list)
 	free(pid_arr);
 	free_pipe(&pipex);
 	free_two_dimension_array(env, env_list -> size);
+	
 }
