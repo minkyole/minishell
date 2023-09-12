@@ -485,11 +485,7 @@ int main(int argc, char **argv, char **env)
 		if (builtin && cmd_list->command_num == 1)
 			start_builtin(cmd_list, env_list, export_list, builtin);
 		else
-		{
-			env = convert_linked_list_to_array(env_list);
 			cmd_start (argv, cmd_list, env_list, export_list);
-			free_two_dimension_array(env, env_list -> size);
-		}
 		unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
 		delete_cmd_list(cmd_list);
 	}

@@ -34,6 +34,7 @@ char	*find_environ(t_linked_list *linked_list, char *key)
 		max(ft_strlen(node -> key), ft_strlen(key))))
 			return (node -> key);
 		i++;
+		node = node -> next;
 	}
 	return (ft_strdup(""));
 }

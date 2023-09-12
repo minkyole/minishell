@@ -97,7 +97,7 @@ void	fork_process(t_pipex *pipex, char **env, t_linked_list *list[3])
 	}
 	pipex->env = ft_split(&env[path_idx][5], ':');
 	if (pipex->env == NULL || path_idx == -1 || \
-	(!ft_strncmp(find_environ(list[ENV_LIST], "PATH"), "\0", 2)))
+	(!ft_strncmp(find_environ(list[ENV_LIST], "PATH"), "\0", 1)))
 		error(0, NULL);
 	if (pipex->pipe_num == 0)
 		execve_start_only_one(pipex, env, list[CMD_LIST]);
