@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 15:37:17 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 19:47:58 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 21:57:25 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	add_environ(t_linked_list *linked_list, char *key, char *value)
 
 char	*find_environ(t_linked_list *linked_list, char *key)
 {
-	t_node *node;
+	t_node	*node;
 	int		i;
 
 	i = 0;
@@ -68,7 +68,7 @@ void	print_environ(t_linked_list *linked_list)
 	node = linked_list -> head -> next;
 	while (node != linked_list -> head)
 	{
-		printf("%s=%s\n",node -> key, node ->item);
+		printf("%s=%s\n", node -> key, node ->item);
 		node = node -> next;
 	}
 }
@@ -81,9 +81,9 @@ void	print_export(t_linked_list *linked_list)
 	while (node != linked_list -> head)
 	{
 		if (!node -> item)
-			printf("declare -x %s\n",node -> key);
+			printf("declare -x %s\n", node -> key);
 		else
-			printf("declare -x %s=%s\n",node -> key, node ->item);
+			printf("declare -x %s=%s\n", node -> key, node ->item);
 		node = node -> next;
 	}
 }
