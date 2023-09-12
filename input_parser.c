@@ -232,7 +232,7 @@ char **cut_character_array(char *inp, int **token_combine)
 
 	start = 0;
 	combine_cnt = 0;
-	cnt_word = count_word(inp);
+	cnt_word = count_word(inp, -1, 0, 1);
 	if (cnt_word == 0)
 		return (NULL);
     return_value = malloc((cnt_word + 1) * sizeof (char *));

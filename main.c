@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 20:03:29 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 20:12:59 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -491,6 +491,5 @@ int main(int argc, char **argv, char **env)
 	}
 	unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
 	delete_cmd_list(cmd_list);
-	}
     exit (0);
 }

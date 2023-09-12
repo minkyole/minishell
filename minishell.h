@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/12 20:03:05 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 20:10:32 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <fcntl.h>
 # include <stdio.h>
 # include <sys/stat.h>
+
 # define ZERO 0
 # define BUILTIN 1
 # define ARGS 2
@@ -36,11 +37,18 @@
 # define CHECK_EXIT_STATUS 13
 # define REDIRECTING_FILE 14
 # define HEAD 14
+
 # define READ 0
 # define WRITE 1
+
 # define STDIN 0
 # define STDOUT 1
 # define STDERR 2
+
+# define CMD_LIST 0
+# define ENV_LIST 1
+# define EXPORT_LIST 2
+
 # include <termios.h>
 # include <stdlib.h>
 # include <unistd.h>
@@ -94,7 +102,7 @@ int	delete_last(t_linked_list *list);
 int	delete_first(t_linked_list *list);
 char	*get_first(t_linked_list *list);
 char	*get_last(t_linked_list *list);
-int	count_word(char *str);
+int	count_word(char *str, int i, int count , int flag);
 t_linked_list    *parse_cmd(char **inp, t_linked_list *env_list, int *token_combine);
 char *cut_character_single_quote(int *i, char *inp);
 char *cut_charactor_double_quote(int *i, char *inp);
@@ -104,19 +112,21 @@ char **cut_character_array(char *inp, int **token_combine);
 int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *cmd_list);
 int brand_type_append_after(char *inp, int is_args);
 void	mongshell_image_print(void);
-int		execve_start_first(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
-int		execve_start_last(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_listm, t_linked_list *export_list);
-int		execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
+void	execve_start_first(t_pipex *pipex, char **env, t_linked_list *list[3]);
+void	execve_start_last(t_pipex *pipex, char **env, t_linked_list *list[3]);
+void	execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *list[3]);
+void	execve_start_only_one(t_pipex *pipex, char **env, t_linked_list *cmd_list);
 void	set_redirection(t_pipex *pipex, int flag, char *name);
 void	error(int flag, t_pipex *pipex);
 int		check_path(t_pipex *pipex);
 char	*where_command_in_path(t_pipex *pipex);
-void	fork_process(t_pipex *pipex, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
+void	fork_process(t_pipex *pipex, char **env, t_linked_list *list[3]);
 void	free_pipe(t_pipex *pipex);
 void	close_pipe(t_pipex *pipex, int flag);
 void	init_pipe(t_pipex *pipex);
 void	fork_start(t_pipex *pipex, char **env);
-int	cmd_start(char **argv, char **env, t_linked_list *cmd_list, t_linked_list *env_list, t_linked_list *export_list);
+void	cmd_start(char **argv, t_linked_list *cmd_list, \
+t_linked_list *env_list, t_linked_list *export_list);
 int max(int a, int b);
 int	ft_echo(t_linked_list *linked_list);
 int	ft_pwd(t_linked_list *linked_list);
@@ -143,6 +153,8 @@ void	delete_cmd_list(t_linked_list *linked_list);
 void	add_after_curr_node(t_linked_list *linked_list, t_node *curr_node, char *new_item);
 void	print_environ(t_linked_list *linked_list);
 t_node *copy_node(t_node *node);
-void	delete_nodes(t_linked_list *cmd_list);
+void	delete_nodes(t_linked_list *cmd_list);n_num(t_node *curr_cmd);
+void	pipex_array_reset(t_pipex *pipex, t_linked_list *cmd_list);
+void	find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
 int	exit_status;
 #endif
