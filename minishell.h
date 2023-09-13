@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 21:24:31 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 22:07:34 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,12 +93,12 @@ typedef struct s_pipex
 	int		if_builtin;
 }	t_pipex;
 
-typedef	struct	s_parser
+typedef struct s_parser
 {
-    int				i;
-    int				return_idx;
-    int				len;
-    char 			**return_value;
+	int				i;
+	int				return_idx;
+	int				len;
+	char			**return_value;
 	int				flag;
 	int				start;
 	int				cnt_word;
@@ -127,8 +127,10 @@ char *inp, int **token_combine);
 char			*cut_charactor_space(char *inp, int start, int end);
 int				cut_in_out_pipe(char c, t_parser *parser, \
 char *inp, int **token_combine);
-void			cut_space_or_stock(t_parser *parser, char *inp, int **token_combine);
-int				cut_heredoc_append(t_parser *parser, char *inp, int **token_combine);
+void			cut_space_or_stock(t_parser *parser, char *inp, \
+int **token_combine);
+int				cut_heredoc_append(t_parser *parser, char *inp, \
+int **token_combine);
 void			cut_dollar(t_parser *parser, char *inp, int **token_combine);
 void			cut_stock_and_return_value_set(t_parser *parser, \
 char *inp, int **token_combine);
@@ -205,17 +207,17 @@ int				here_doc_check(t_linked_list *cmd_list);
 void			unlink_here_doc(t_linked_list *cmd_list, int num);
 void			parse_envp(char **env, t_linked_list *env_list);
 t_linked_list	*parse_input(char *cmd, t_linked_list *env_list);
-// int				brand_type_with_double_quote(char **inp, \
-// t_linked_list *env_list, t_linked_list *cmd_list);
-// int	dollar_expend_in_double_quote(char **inp, \
-// t_linked_list *env_list, int i, int dollar_flag);
-// int				dollar_expend_in_double_quote(char **inp, t_linked_list *env_list, \
-// int i, int dollar_flag);
-// void			current_dollar_expend_in_double_quote(int start, int *i, \
-// char **inp, t_linked_list *env_list);
-// t_node			*dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i);
-// void			dollar_expend_append(char **inp, t_linked_list *cmd_list, \
-// t_parser *parser, int j);
-// void			redirection_check(t_node *node, t_linked_list *cmd_list);
+int				brand_type_with_double_quote(char **inp, \
+t_linked_list *env_list, t_linked_list *cmd_list);
+int				dollar_expend_in_double_quote(char **inp, \
+t_linked_list *env_list, int i, int dollar_flag);
+void			current_dollar_expend_in_double_quote(int start, int *i, \
+char **inp, t_linked_list *env_list);
+t_node			*dollar_expend(char **inp, t_linked_list *cmd_list, \
+int *is_args, int i);
+void			dollar_expend_append(char **inp, t_linked_list *cmd_list, \
+t_parser *parser, int j);
+void			redirection_check(t_node *node, t_linked_list *cmd_list);
+int				is_redirection_file(t_linked_list *cmd_list);
 int				g_exit_status;
 #endif

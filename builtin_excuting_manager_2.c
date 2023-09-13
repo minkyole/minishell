@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 20:26:46 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 21:06:10 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 22:06:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,21 @@ void	bulitin_find_redirection(t_linked_list *cmd_list)
 	node = cmd_list -> head -> next;
 	while (node != cmd_list -> head)
 	{
-		if (node -> type != node -> next -> type)
-			ft_putstr_fd("mongshell : redirection syntax error\n", 2);
-		if (node -> type == REDIRECTING_INPUT)
-			bulitin_set_redirection(1, node->next->item);
-		else if (node -> type == REDIRECTING_APPEND_OUTPUT)
-			bulitin_set_redirection(3, node->next->item);
-		else if (node -> type == REDIRECTING_OUTPUT)
-			bulitin_set_redirection(2, node->next->item);
-		delete_curr_node(cmd_list, node);
-		node = node -> next;
-		delete_curr_node(cmd_list, node);
+		if (node -> type == REDIRECTING_INPUT || node -> type == \
+		REDIRECTING_APPEND_OUTPUT || node -> type == REDIRECTING_OUTPUT)
+		{
+			if (node -> type != REDIRECTING_FILE)
+				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+			if (node -> type == REDIRECTING_INPUT)
+				bulitin_set_redirection(1, node->next->item);
+			else if (node -> type == REDIRECTING_APPEND_OUTPUT)
+				bulitin_set_redirection(3, node->next->item);
+			else if (node -> type == REDIRECTING_OUTPUT)
+				bulitin_set_redirection(2, node->next->item);
+			delete_curr_node(cmd_list, node);
+			node = node -> next;
+			delete_curr_node(cmd_list, node);
+		}
 		node = node -> next;
 	}
 }
@@ -56,7 +60,7 @@ t_linked_list *env_list, t_linked_list *export_list, int flag)
 void	start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, \
 t_linked_list *export_list, int flag)
 {
-	int save_input;
+	int	save_input;
 	int	save_output;
 
 	save_input = dup(STDIN);

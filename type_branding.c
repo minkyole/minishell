@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 18:49:47 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 21:25:20 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 22:07:12 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_linked_list *env_list, t_linked_list *cmd_list)
 			free(*inp);
 			*inp = ft_itoa(g_exit_status);
 		}
-		dollar_expend_in_double_quote(inp, env_list, cmd_list);
+		dollar_expend_in_double_quote(inp, env_list, 0, 0);
 	}
 	return (0);
 }
@@ -45,16 +45,6 @@ int	is_builtin_command_signal(char **inp)
 	return (0);
 }
 
-int	is_redirection_file(t_linked_list *cmd_list)
-{
-	if (cmd_list -> head -> prev -> type == REDIRECTING_INPUT || \
-	cmd_list -> head -> prev -> type == REDIRECTING_OUTPUT || \
-	cmd_list -> head -> prev -> type == REDIRECTING_APPEND_OUTPUT || \
-	cmd_list -> head -> prev -> type == HERE_DOC)
-		return (1);
-	return (0);
-}
-
 int	command_check(t_linked_list *cmd_list, int is_args, char **inp)
 {
 	if (is_redirection_file(cmd_list))
@@ -65,6 +55,7 @@ int	command_check(t_linked_list *cmd_list, int is_args, char **inp)
 		return (BUILTIN);
 	else if (*inp[0] == '\0')
 		return (ZERO);
+	return (COMMAND);
 }
 
 int	brand_type(char **inp, int is_args, \
@@ -87,8 +78,7 @@ t_linked_list *env_list, t_linked_list *cmd_list)
 	else if (!ft_strncmp(*inp, "$?", 3))
 		brand_type_with_exit_status(inp);
 	else if (cmd_list -> head -> prev -> type != HERE_DOC \
-	&& dollar_expend_in_double_quote(inp, env_list))
+	&& dollar_expend_in_double_quote(inp, env_list, 0, 0))
 		return (DOLLAR);
-	command_check(cmd_list, is_args, inp);
-	return (COMMAND);
+	return (command_check(cmd_list, is_args, inp));
 }
