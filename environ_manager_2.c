@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   environ_manager_2.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: minjeon2 <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/09/13 22:04:52 by minjeon2          #+#    #+#             */
+/*   Updated: 2023/09/13 22:04:53 by minjeon2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
 t_node	*make_new_envp_node(char *key, char *item)
@@ -30,7 +42,10 @@ void	parse_envp(char **env, t_linked_list *env_list)
 		value = malloc (sizeof(char) * (int) ft_strlen(env[i]) \
 		- count_start_to_equals(env[i]));
 		while (env[i][j] && env[i][j] != '=')
-			key[j] = env[i][j++];
+		{
+			key[j] = env[i][j];
+			j++;
+		}
 		j++;
 		k = 0;
 		while (env[i][j])

@@ -1,0 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   type_branding2.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/09/13 22:06:53 by minjeon2          #+#    #+#             */
+/*   Updated: 2023/09/13 22:07:19 by minjeon2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+int	is_redirection_file(t_linked_list *cmd_list)
+{
+	if (cmd_list -> head -> prev -> type == REDIRECTING_INPUT || \
+	cmd_list -> head -> prev -> type == REDIRECTING_OUTPUT || \
+	cmd_list -> head -> prev -> type == REDIRECTING_APPEND_OUTPUT || \
+	cmd_list -> head -> prev -> type == HERE_DOC)
+		return (1);
+	return (0);
+}
