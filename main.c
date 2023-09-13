@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 20:12:59 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 16:33:50 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	mongshell_image_print(void)
 {
-    printf("\x1b[0;33m⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣖\n\
+	printf("\x1b[0;33m⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣖\n\
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀\n\
 ⣿⣿⣿⣿⡿⠁⠀⠙⣿⠙⣿⠋⣍⠻⡉⢉⣏⠉⣹⠉⠉⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀\n\
 ⣿⣿⣿⣿⣷⣀⠀⣠⣿⣤⣭⣤⣋⣴⣧⣼⣿⣤⣿⣤⣭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀\n\
@@ -30,7 +30,7 @@ void	mongshell_image_print(void)
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀\n\
 ⣿⣿⡿⠿⠿⠛⠛⠛⠛⠛⠛⠛⠛⠛⠿⠿⠿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠿⠛⠀\n\
 ⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠙⠛⠛⠛⠛⠛⠛⠉⠉⠉⠀⠀⠀⠀⠀\n\x1b[0m\n");
-    printf("\x1b[0;34m%21cminjeon2 minkyole\n\x1b[0m", ' ');
+	printf("\x1b[0;34m%21cminjeon2 minkyole\n\x1b[0m", ' ');
 }
 
 int dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
@@ -58,7 +58,7 @@ int dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 			ft_memcpy(prev_str, *inp, start);
 			dollar_str = malloc (i - start);
 			ft_memcpy(dollar_str, &(*inp)[start + 1], i - start - 1);
-			temp = ft_strdup(find_environ(env_list, dollar_str));
+			temp = ft_strdup(find_environ(env_list, dollar_str, 0));
 			dollar_size = ft_strlen(temp);
 			free(dollar_str);
 			dollar_str = temp;
@@ -79,10 +79,12 @@ int dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
 	return (dollar_flag);
 }
 
-int brand_type_append_after(char *inp, int is_args)
+int	brand_type_append_after(char *inp, int is_args)
 {
-	if(is_args)
+	if (is_args)
 		return (ARGS);
+	else if (!ft_strncmp(inp, "$?", 3))
+		return (CHECK_EXIT_STATUS); // ㅁㅝ가맞지 확확인인필필요
 	else if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) || !ft_strncmp(inp, "pwd", 4) \
 	|| !ft_strncmp(inp, "export", 7) || !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
 	|| !ft_strncmp(inp, "exit", 5))
@@ -90,7 +92,8 @@ int brand_type_append_after(char *inp, int is_args)
 	return (COMMAND);
 }
 
-int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *cmd_list)
+int	brand_type(char **inp, int is_args, \
+t_linked_list *env_list, t_linked_list *cmd_list)
 {
 	if (*inp[0] == '\'')
 		*inp = ft_strtrim(*inp, "\'");
@@ -102,7 +105,7 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *
 			if (!ft_strncmp(*inp, "$?", 3))
 			{
 				free(*inp);
-				*inp = ft_itoa(exit_status);
+				*inp = ft_itoa(g_exit_status);
 			}
 			dollar_expend_in_double_quote(inp, env_list);
 		}
@@ -120,7 +123,7 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *
 	else if (!ft_strncmp(*inp, "$?", 3))
 	{
 		free(*inp);
-		*inp = ft_itoa(exit_status);
+		*inp = ft_itoa(g_exit_status);
 	}
 	else if (cmd_list -> head -> prev -> type != HERE_DOC)
 	{
@@ -141,29 +144,28 @@ int brand_type(char **inp, int is_args, t_linked_list *env_list, t_linked_list *
 	return (COMMAND);
 }
 
-
-void handle_sigint(int signum)
+void	handle_sigint(int signum)
 {
 	signum = 2;
 	rl_on_new_line();
 	rl_replace_line("\n", 0);
-    rl_redisplay();
+	rl_redisplay();
 	return ;
 }
 
-void handle_sigquit(int signum)
+void	handle_sigquit(int signum)
 {
-    if (signum == SIGQUIT)
+	if (signum == SIGQUIT)
 		return ;
 }
 
 void hide_ctrl_char() {
-    struct termios term;
-    tcgetattr(0, &term);
-    term.c_lflag &= ~ECHOCTL;
-    tcsetattr(0, TCSANOW, &term);
-}
+    struct termios	term;
 
+	tcgetattr(0, &term);
+	term.c_lflag &= ~ECHOCTL;
+	tcsetattr(0, TCSANOW, &term);
+}
 
 int return_builtin_num(t_node *curr_cmd)
 {
@@ -200,7 +202,8 @@ int check_builtin(t_linked_list *cmd_list)
 
 void	bulitin_set_redirection(int flag, char *name)
 {
-	int fd;
+	int	fd;
+
 	if (flag == 1)
 	{
 		fd = open(name, O_RDONLY);
@@ -269,6 +272,7 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, t_linked_li
 {
 	int save_input;
 	int	save_output;
+
 	save_input = dup(STDIN);
 	save_output = dup(STDOUT);
 	bulitin_find_redirection(cmd_list);
@@ -279,7 +283,7 @@ void start_builtin(t_linked_list *cmd_list, t_linked_list *env_list, t_linked_li
 	else if (flag == 3)
 		ft_exit(cmd_list);
 	else if (flag == 4)
-		ft_export(cmd_list, env_list, export_list);
+		ft_export(cmd_list, env_list, export_list, cmd_list -> head -> next);
 	else if (flag == 5)
 		ft_env(cmd_list, env_list);
 	else if (flag == 6)
@@ -339,7 +343,7 @@ void	expand_dollar_to_environ(t_linked_list *cmd_list, t_linked_list *env_list)
 		{
 			tmp = node -> item;
 			node -> item++;
-			node -> item = find_environ(env_list, node -> item);
+			node -> item = find_environ(env_list, node -> item, 0);
 			free(node -> item);
 			break ;
 		}
@@ -436,11 +440,12 @@ int	here_doc_check(t_linked_list *cmd_list)
 int main(int argc, char **argv, char **env) 
 {
 	t_linked_list	*cmd_list;
-	t_linked_list *env_list;
-	t_linked_list *export_list;
-	char 			**token;
+	t_linked_list	*env_list;
+	t_linked_list	*export_list;
+	char			**token;
 	int				*token_combine;
 	int				builtin;
+	char			*cmd;
 
 	env_list = make_new_list();
 	export_list = make_new_list();
@@ -457,7 +462,6 @@ int main(int argc, char **argv, char **env)
 	signal(SIGQUIT, handle_sigquit);
     while (1)
     {
-    	char *cmd;
     	cmd = readline("mongshell-1.0$ ");
     	if (!cmd)
     		exit(0);
@@ -470,7 +474,7 @@ int main(int argc, char **argv, char **env)
 		if (cmd_list -> redirection_num != cmd_list -> redirection_file_num)
 		{
 			ft_putstr_fd("syntax error\n", 2);
-			exit_status = 127;
+			g_exit_status = 127;
 			continue ;
 		}
 		if (cmd_list -> command_num == 0)

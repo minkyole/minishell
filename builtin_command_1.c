@@ -6,72 +6,11 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 20:02:57 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 16:03:55 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-void	print_echo(int is_option_activated, t_linked_list *linked_list)
-{
-	t_node	*node;
-
-	node = linked_list -> head -> next;
-	while (node != linked_list -> head && node -> type != PIPE)
-	{
-		if (node -> next == linked_list -> head)
-			printf("%s", node -> item);
-		else
-			printf("%s ", node -> item);
-		delete_first(linked_list);
-		node = linked_list -> head -> next;
-	}
-	if (!is_option_activated)
-		printf("\n");
-}
-
-int	ft_echo(t_linked_list *linked_list)
-{
-	int		is_option_activated;
-	t_node	*node;
-
-	node = linked_list -> head -> next;
-	is_option_activated = 0;
-	exit_status = 0;
-	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "echo", 5))
-	{
-		delete_first(linked_list);
-		node = linked_list -> head -> next;
-		if (node -> type == ARGS && !ft_strncmp(node -> item, "-n", 3))
-		{
-			delete_first(linked_list);
-			is_option_activated = 1;
-		}
-		print_echo(is_option_activated, linked_list);
-	}
-	return (exit_status);
-}
-
-int	ft_pwd(t_linked_list *linked_list)
-{
-	t_node	*node;
-	char	cwd[1024];
-
-	node = linked_list -> head -> next;
-	exit_status = 0;
-	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "pwd", 4))
-	{
-		node = node -> next;
-		delete_first(linked_list);
-	}
-	while (!(node == linked_list -> head || node -> type == PIPE))
-	{
-		delete_first(linked_list);
-		node = linked_list -> head -> next;
-	}
-	printf("%s\n", getcwd(cwd, sizeof (cwd)));
-	return (exit_status);
-}
 
 int	count_start_to_equals(char *env)
 {
@@ -106,7 +45,7 @@ t_node	*make_new_env_node(char *env, t_linked_list *export_list)
 	while (*env)
 		value[i++] = *env++;
 		env++;
-	environ_res = find_environ(export_list, key);
+	environ_res = find_environ(export_list, key, 1);
 	if (environ_res)
 		delete_environ(export_list, key);
 	node = make_new_node(value);
@@ -115,33 +54,31 @@ t_node	*make_new_env_node(char *env, t_linked_list *export_list)
 	return (node);
 }
 
-int	check_if_export_args_is_one(t_linked_list *cmd_list,\
- t_linked_list *export_list)
+int	check_if_export_args_is_one(t_linked_list *cmd_list, \
+t_linked_list *export_list)
 {
-	t_node *node;
+	t_node	*node;
 
 	node = cmd_list -> head -> next;
 	if (node == cmd_list -> head)
 	{
 		print_export(export_list);
-		return (1);	
+		return (1);
 	}
 	return (0);
 }
 
 int	ft_export(t_linked_list *linked_list, t_linked_list *env_list, \
-t_linked_list *export_list)
+t_linked_list *export_list, t_node *node)
 {
-	t_node	*node;
 	t_node	*tmp;
 	char	*env;
 
-	exit_status = 0;
-	node = linked_list -> head -> next;
+	g_exit_status = 0;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "export", 7))
 		delete_first(linked_list);
 	if (check_if_export_args_is_one(linked_list, export_list))
-		return (exit_status);
+		return (g_exit_status);
 	env = get_first(linked_list);
 	if (!ft_strchr(env, '='))
 	{
@@ -153,16 +90,17 @@ t_linked_list *export_list)
 			add_last(export_list, tmp);
 			node = node -> next;
 		}
-		return (exit_status);
+		return (g_exit_status);
 	}
 	node = make_new_env_node(env, export_list);
 	add_last(export_list, node);
 	add_last(env_list, copy_node(node));
-	return (exit_status);
+	return (g_exit_status);
 }
+
 void	delete_nodes(t_linked_list *cmd_list)
 {
-	t_node *node;
+	t_node	*node;
 
 	node = cmd_list -> head -> next;
 	while (!(node == cmd_list -> head || node -> type == PIPE))

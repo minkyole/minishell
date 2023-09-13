@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:38:35 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/12 20:15:09 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 21:49:12 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,7 @@ t_linked_list *env_list, t_linked_list *export_list)
 	pipex.num = -1;
 	close_pipe(&pipex, -1);
 	while (++pipex.num <= pipex.pipe_num)
-		waitpid(pid_arr[pipex.num], &exit_status, WUNTRACED);
-	exit_status = WEXITSTATUS(exit_status);
-	free_pipe(&pipex, &pid_arr);
+		waitpid(pid_arr[pipex.num], &g_exit_status, WUNTRACED);
+	g_exit_status = WEXITSTATUS(exit_status);
 	free_two_dimension_array(env, env_list -> size);
 }
