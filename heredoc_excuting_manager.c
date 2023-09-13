@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 20:29:26 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 20:29:55 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 22:38:30 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ int	here_doc_check(t_linked_list *cmd_list)
 	{
 		if (node -> type == HERE_DOC)
 		{
-			if (!is_redirecting_file(node -> type, cmd_list, cnt))
+			if (!is_redirecting_file(node -> next -> type, cmd_list, cnt))
 				return (1);
 			here_doc_input(cmd_list, cnt, node -> next);
 			free(node -> item);
