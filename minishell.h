@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/12 21:46:02 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 15:58:03 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,7 +141,6 @@ int				ft_exit(t_linked_list *linked_list);
 int				ft_export(t_linked_list *linked_list, t_linked_list *env_list, \
 t_linked_list *export_list, t_node *node);
 void			add_environ(t_linked_list *linked_list, char *key, char *value);
-char			*find_environ(t_linked_list *linked_list, char *key);
 void			delete_environ(t_linked_list *linked_list, char *key);
 void			print_environ(t_linked_list *linked_list);
 int				ft_env(t_linked_list *cmd_list, t_linked_list *env_list);
@@ -168,5 +167,7 @@ void			delete_nodes(t_linked_list *cmd_list);
 void			pipex_array_reset(t_pipex *pipex, t_linked_list *cmd_list);
 void			find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
 int				return_builtin_num(t_node *curr_cmd);
+char			*find_environ(t_linked_list *linked_list, char *key, \
+int return_key);
 int				g_exit_status;
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_expend.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 20:21:20 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/12 20:21:21 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/13 16:16:07 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ t_node *dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i)
 	{
 		node = make_new_node(dollar_split_arr[j]);
 		node -> type = brand_type_append_after(dollar_split_arr[j], *is_args);
+		printf("아 졸려 %d\n", node ->  type);
 		if (dollar_split_arr[j + 1] == NULL)
 			return (node);
 		add_last(cmd_list, node);
@@ -112,6 +113,7 @@ t_linked_list	*parse_cmd(char **inp, t_linked_list *env_list, int *token_combine
 			inp[i] = node -> item;
 		}
 		i++;
+		printf ("%s : %d\n", node -> item, node -> type);
 		add_last(cmd_list, node);
 		if (node -> type == COMMAND || node -> type == BUILTIN)
 		{
