@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:02:08 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 17:02:47 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 22:03:33 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	free_two_dimension_array(char **str, int n)
 	free(str);
 }
 
-int max(int a, int b)
+int	max(int a, int b)
 {
 	if (a > b)
 		return (a);
@@ -31,7 +31,7 @@ int max(int a, int b)
 
 t_node	*find_node_by_idx(t_linked_list *export_list, int idx)
 {
-	t_node *node;
+	t_node	*node;
 
 	node = export_list -> head -> next;
 	while (idx)
@@ -55,10 +55,12 @@ void	arrange_export_list(t_linked_list *export_list)
 		j = i;
 		while (j < size)
 		{
-			//printf("%s %s\n",find_node_by_idx(export_list, i) -> key, find_node_by_idx(export_list, j) -> key);
-			if (ft_strncmp(find_node_by_idx(export_list, i) -> key, find_node_by_idx(export_list, j) -> key, \
-			max(ft_strlen(find_node_by_idx(export_list, i) -> key), ft_strlen(find_node_by_idx(export_list, j) -> key))) > 0)
-				swap_nodes(find_node_by_idx(export_list, j), find_node_by_idx(export_list, i));
+			if (ft_strncmp(find_node_by_idx(export_list, i)-> key, \
+			find_node_by_idx(export_list, j)-> key, \
+			max(ft_strlen(find_node_by_idx(export_list, i)-> key), \
+			ft_strlen(find_node_by_idx(export_list, j)-> key))) > 0)
+				swap_nodes(find_node_by_idx(export_list, j), \
+				find_node_by_idx(export_list, i));
 			j++;
 		}
 		i++;

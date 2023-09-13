@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 21:31:41 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 21:32:38 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 21:46:51 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	ft_echo(t_linked_list *linked_list)
 
 	node = linked_list -> head -> next;
 	is_option_activated = 0;
-	exit_status = 0;
+	g_exit_status = 0;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "echo", 5))
 	{
 		delete_first(linked_list);
@@ -49,7 +49,7 @@ int	ft_echo(t_linked_list *linked_list)
 		}
 		print_echo(is_option_activated, linked_list);
 	}
-	return (exit_status);
+	return (g_exit_status);
 }
 
 int	ft_pwd(t_linked_list *linked_list)
@@ -58,7 +58,7 @@ int	ft_pwd(t_linked_list *linked_list)
 	char	cwd[1024];
 
 	node = linked_list -> head -> next;
-	exit_status = 0;
+	g_exit_status = 0;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "pwd", 4))
 	{
 		node = node -> next;
@@ -70,5 +70,5 @@ int	ft_pwd(t_linked_list *linked_list)
 		node = linked_list -> head -> next;
 	}
 	printf("%s\n", getcwd(cwd, sizeof (cwd)));
-	return (exit_status);
+	return (g_exit_status);
 }

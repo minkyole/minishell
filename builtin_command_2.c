@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 21:32:09 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/12 21:52:33 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	print_cd_error_message(t_node *node)
 	if (stat(node -> item, &file_info) == 0 && S_ISREG(file_info.st_mode))
 	{
 		printf("mongshell: cd: %s: Not a directory\n", node -> item);
-		exit_status = 1;
+		g_exit_status = 1;
 	}
 	else
 	{
@@ -29,7 +29,7 @@ void	print_cd_error_message(t_node *node)
 		{
 			printf("mongshell: cd: %s: No such file or directory\n", \
 			node -> item);
-			exit_status = 1;
+			g_exit_status = 1;
 		}
 	}
 }
@@ -38,7 +38,7 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	t_node			*node;
 
-	exit_status = 0;
+	g_exit_status = 0;
 	node = cmd_list -> head -> next;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "cd", 3))
 		delete_first(cmd_list);
@@ -48,15 +48,15 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 		if (!strncmp(find_environ(env_list, "HOME"), "", 1))
 		{
 			printf("mongshell: cd: HOME not set\n");
-			exit_status = 1;
-			return (exit_status);
+			g_exit_status = 1;
+			return (g_exit_status);
 		}
 		chdir(find_environ(env_list, "HOME"));
 	}
 	print_cd_error_message(node);
 	delete_first(cmd_list);
 	delete_nodes(cmd_list);
-	return (exit_status);
+	return (g_exit_status);
 }
 
 int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
@@ -70,43 +70,43 @@ int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
 	while (!(node == cmd_list -> head || node -> type == PIPE))
 	{
 		printf("env: %s: No such file or directory\n", node -> item);
-		exit_status = 127;
+		g_exit_status = 127;
 		while (!(node == cmd_list -> head || node -> type == PIPE))
 		{
 			delete_first(cmd_list);
 			node = cmd_list -> head -> next;
 		}
-		return (exit_status);
+		return (g_exit_status);
 	}
-	exit_status = 0;
+	g_exit_status = 0;
 	print_environ(env_list);
-	return (exit_status);
+	return (g_exit_status);
 }
 
 int	ft_unset(t_linked_list *cmd_list, t_linked_list *env_list)
 {
-	int		exit_status;
+	int		g_exit_status;
 	char	*target;
 	t_node	*node;
 
-	exit_status = 0;
+	g_exit_status = 0;
 	node = cmd_list -> head -> next;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "unset", 6))
 		delete_first(cmd_list);
 	node = cmd_list -> head -> next;
 	if (node == cmd_list -> head || node -> type == PIPE)
 	{
-		exit_status = 1;
-		return (exit_status);
+		g_exit_status = 1;
+		return (g_exit_status);
 	}
 	target = find_environ(env_list, node -> item);
 	if (!target)
 	{
-		exit_status = 1;
-		return (exit_status);
+		g_exit_status = 1;
+		return (g_exit_status);
 	}
 	delete_environ(env_list, node -> item);
-	return (exit_status);
+	return (g_exit_status);
 }
 
 int	ft_exit(t_linked_list *linked_list)
