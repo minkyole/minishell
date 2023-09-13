@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execve.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/11 18:12:18 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/11 18:12:19 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/13 15:37:00 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	command_search(t_pipex *pipex)
 		ft_putstr_fd("mongshell: ", STDERR);
 		ft_putstr_fd(pipex->cmd[0], STDERR);
 		ft_putstr_fd(": command not found\n", STDERR);
-		exit(exit_status = 127);
+		exit(g_exit_status = 127);
 	}
 }
 
@@ -31,7 +31,7 @@ t_linked_list *cmd_list)
 	command_search(pipex);
 	find_redirection(cmd_list, pipex);
 	execve(pipex->path, pipex->cmd, env);
-	exit_status = 126;
+	g_exit_status = 126;
 	error(0, NULL);
 }
 
@@ -70,7 +70,7 @@ void	execve_start_last(t_pipex *pipex, char **env, t_linked_list *list[3])
 		exit (0);
 	}
 	execve(pipex->path, pipex->cmd, env);
-	exit_status = 126;
+	g_exit_status = 126;
 	error(0, NULL);
 }
 
