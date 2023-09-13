@@ -81,6 +81,8 @@ int	check_path(t_pipex *pipex)
 
 int	check_cmd_is_path(t_pipex *pipex)
 {
+	struct stat	file_info;
+
 	if (!(ft_strncmp(pipex->cmd[0], "/", 1) == 0 || \
 	ft_strncmp(pipex->cmd[0], "./", 2) == 0 || \
 	ft_strncmp(pipex->cmd[0], "../", 3) == 0))
@@ -93,6 +95,12 @@ int	check_cmd_is_path(t_pipex *pipex)
 		perror(NULL);
 		exit(1);
 	}
+    if (stat(pipex->cmd[0], &file_info) == 0 && S_ISDIR(file_info.st_mode))
+    {
+        printf("mongshell: %s: is a directory\n", pipex->cmd[0]);
+        g_exit_status = 126;
+		exit(126);
+    }
 	return (1);
 }
 

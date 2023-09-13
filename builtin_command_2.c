@@ -38,7 +38,6 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	t_node			*node;
 
-	printf("입술뜯지마\n");
 	g_exit_status = 0;
 	node = cmd_list -> head -> next;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "cd", 3))

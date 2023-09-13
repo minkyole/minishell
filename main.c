@@ -33,52 +33,6 @@ void	mongshell_image_print(void)
 	printf("\x1b[0;34m%21cminjeon2 minkyole\n\x1b[0m", ' ');
 }
 
-int dollar_expend_in_double_quote(char **inp, t_linked_list *env_list)
-{
-	int start;
-	int	i;
-	int	dollar_size;
-	char *prev_str;
-	char *dollar_str;
-	char *temp;
-	int	dollar_flag = 0;
-
-	i = 0;
-	while (1)
-	{
-		if ((*inp)[i] == '$')
-		{
-			start = i;
-			dollar_flag = 1;
-			while ((*inp)[++i] != '\0' && (*inp)[i] != '$' && (*inp)[i] != ' ')
-				;
-			if (start + 1 == i)
-				continue ;
-			prev_str = malloc (start + 1);
-			ft_memcpy(prev_str, *inp, start);
-			dollar_str = malloc (i - start);
-			ft_memcpy(dollar_str, &(*inp)[start + 1], i - start - 1);
-			temp = ft_strdup(find_environ(env_list, dollar_str, 0));
-			dollar_size = ft_strlen(temp);
-			free(dollar_str);
-			dollar_str = temp;
-			temp = ft_strjoin(prev_str, dollar_str);
-			free (dollar_str);
-			free(prev_str);
-			dollar_str = temp;
-			temp = ft_strjoin(dollar_str, &(*inp)[i]),ft_strlen(&(*inp)[i]);
-			free (dollar_str);
-			free (*inp);
-			*inp = temp;
-			i = i - (i - start - dollar_size) - 1;
-		}
-		if ((*inp)[i] == '\0')
-			break ;
-		i++;
-	}
-	return (dollar_flag);
-}
-
 int	brand_type_append_after(char *inp, int is_args)
 {
 	if (is_args)
@@ -107,7 +61,7 @@ t_linked_list *env_list, t_linked_list *cmd_list)
 				free(*inp);
 				*inp = ft_itoa(g_exit_status);
 			}
-			dollar_expend_in_double_quote(inp, env_list);
+			dollar_expend_in_double_quote(inp, env_list, 0, 0);
 		}
 	}
 	else if (!ft_strncmp(*inp, "|", 1))
@@ -127,7 +81,7 @@ t_linked_list *env_list, t_linked_list *cmd_list)
 	}
 	else if (cmd_list -> head -> prev -> type != HERE_DOC)
 	{
-		if (dollar_expend_in_double_quote(inp, env_list))
+		if (dollar_expend_in_double_quote(inp, env_list, 0, 0))
 			return (DOLLAR);
 	}
 	if (cmd_list -> head -> prev -> type == REDIRECTING_INPUT || cmd_list -> head -> prev -> type == REDIRECTING_OUTPUT || \

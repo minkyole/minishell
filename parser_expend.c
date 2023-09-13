@@ -12,6 +12,49 @@
 
 #include "minishell.h"
 
+int dollar_expend_in_double_quote(char **inp, t_linked_list *env_list, int i, int dollar_flag)
+{
+	int start;
+	int	dollar_size;
+	char *prev_str;
+	char *dollar_str;
+	char *temp;
+
+	while (1)
+	{
+		if ((*inp)[i] == '$')
+		{
+			start = i;
+			dollar_flag = 1;
+			while ((*inp)[++i] != '\0' && (*inp)[i] != '$' && (*inp)[i] != ' ')
+				;
+			if (start + 1 == i)
+				continue ;
+			prev_str = malloc (start + 1);
+			ft_memcpy(prev_str, *inp, start);
+			dollar_str = malloc (i - start);
+			ft_memcpy(dollar_str, &(*inp)[start + 1], i - start - 1);
+			temp = ft_strdup(find_environ(env_list, dollar_str, 0));
+			dollar_size = ft_strlen(temp);
+			free(dollar_str);
+			dollar_str = temp;
+			temp = ft_strjoin(prev_str, dollar_str);
+			free (dollar_str);
+			free(prev_str);
+			dollar_str = temp;
+			temp = ft_strjoin(dollar_str, &(*inp)[i]),ft_strlen(&(*inp)[i]);
+			free (dollar_str);
+			free (*inp);
+			*inp = temp;
+			i = i - (i - start - dollar_size) - 1;
+		}
+		if ((*inp)[i] == '\0')
+			break ;
+		i++;
+	}
+	return (dollar_flag);
+}
+
 t_node *dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i)
 {
 	t_node	*node;
@@ -23,7 +66,6 @@ t_node *dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i)
 	{
 		node = make_new_node(dollar_split_arr[j]);
 		node -> type = brand_type_append_after(dollar_split_arr[j], *is_args);
-		printf("아 졸려 %d\n", node ->  type);
 		if (dollar_split_arr[j + 1] == NULL)
 			return (node);
 		add_last(cmd_list, node);
@@ -113,7 +155,6 @@ t_linked_list	*parse_cmd(char **inp, t_linked_list *env_list, int *token_combine
 			inp[i] = node -> item;
 		}
 		i++;
-		printf ("%s : %d\n", node -> item, node -> type);
 		add_last(cmd_list, node);
 		if (node -> type == COMMAND || node -> type == BUILTIN)
 		{
