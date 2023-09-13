@@ -51,5 +51,6 @@ t_linked_list *env_list, t_linked_list *export_list)
 	while (++pipex.num <= pipex.pipe_num)
 		waitpid(pid_arr[pipex.num], &g_exit_status, WUNTRACED);
 	g_exit_status = WEXITSTATUS(g_exit_status);
+	free_pipe(&pipex, &pid_arr);
 	free_two_dimension_array(env, env_list -> size);
 }
