@@ -102,8 +102,8 @@ t_parser *parser, int j)
 		{
 			parser->node -> item = ft_strjoin(inp[parser->i], \
 			dollar_split_arr[j]);
-			free (inp[parser->i]);
-			inp[parser->i] = parser->node -> item;
+			free (inp[parser->i + 1]);
+			inp[parser->i + 1] = parser->node -> item;
 		}
 		parser->node -> type = brand_type_append_after(dollar_split_arr[j], \
 		parser->is_args);
