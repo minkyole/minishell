@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 15:58:03 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 21:24:31 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,5 +169,21 @@ void			find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
 int				return_builtin_num(t_node *curr_cmd);
 char			*find_environ(t_linked_list *linked_list, char *key, \
 int return_key);
+int				check_builtin(t_linked_list *cmd_list);
+void			bulitin_set_redirection(int flag, char *name);
+void			excute_builtin(t_linked_list *cmd_list, \
+t_linked_list *env_list, t_linked_list *export_list, int flag);
+void			bulitin_find_redirection(t_linked_list *cmd_list);
+int				check_argc(int argc);
+int				is_valid_redirection_num(t_linked_list *cmd_list);
+void			hide_ctrl_char(void);
+int				here_doc_check(t_linked_list *cmd_list);
+void			unlink_here_doc(t_linked_list *cmd_list, int num);
+void			parse_envp(char **env, t_linked_list *env_list);
+t_linked_list	*parse_input(char *cmd, t_linked_list *env_list);
+int				brand_type_with_double_quote(char **inp, \
+t_linked_list *env_list, t_linked_list *cmd_list);
+int	dollar_expend_in_double_quote(char **inp, \
+t_linked_list *env_list, int i, int dollar_flag);
 int				g_exit_status;
 #endif
