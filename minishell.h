@@ -128,7 +128,7 @@ int				check_path(t_pipex *pipex);
 char			*where_command_in_path(t_pipex *pipex);
 void			fork_process(t_pipex *pipex, char **env, \
 t_linked_list *list[3]);
-void			free_pipe(t_pipex *pipex);
+void			free_pipe(t_pipex *pipex, pid_t **pid_arr);
 void			close_pipe(t_pipex *pipex, int flag);
 void			init_pipe(t_pipex *pipex);
 void			fork_start(t_pipex *pipex, char **env);

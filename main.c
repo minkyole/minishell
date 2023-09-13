@@ -84,10 +84,9 @@ int	brand_type_append_after(char *inp, int is_args)
 	if (is_args)
 		return (ARGS);
 	else if (!ft_strncmp(inp, "$?", 3))
-		return (CHECK_EXIT_STATUS);
-	else if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) \
-	|| !ft_strncmp(inp, "pwd", 4) || !ft_strncmp(inp, "export", 7) \
-	|| !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
+		return (CHECK_EXIT_STATUS); // ㅁㅝ가맞지 확확인인필필요
+	else if (!ft_strncmp(inp, "echo", 5) || !ft_strncmp(inp, "cd", 3) || !ft_strncmp(inp, "pwd", 4) \
+	|| !ft_strncmp(inp, "export", 7) || !ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
 	|| !ft_strncmp(inp, "exit", 5))
 		return (BUILTIN);
 	return (COMMAND);
