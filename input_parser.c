@@ -12,254 +12,64 @@
 
 #include "minishell.h"
 
-char	*cut_character_single_quote(int *i, char *inp)
+int	parser_init(t_parser *parser, char *inp, int **token_combine)
 {
-    int     j;
-    char    *tmp;
-    int     k;
-
-    j = *i + 1;
-    k = 1;
-    while (inp[j] && inp[j] != '\'')
-        j++;
-    tmp = (char *) malloc (sizeof (char) * j - *i + 1);
-	if (!tmp)
-		exit (1);
-	tmp[0] = inp[*i];
-    j = *i + 1;
-	while (1)
-	{
-		tmp[k] = inp[j];
-		if (inp[j] && inp[j] == '\'')
-		{
-			k++;
-			j++;
-			break;
-		}
-		if (inp[j] == '\0')
-		{
-			ft_putstr_fd("not close quote\n", 2);
-			return (NULL);
-		}
-        k++;
-        j++;
-    }
-	tmp[k] = '\0';
-	*i = j;
-	return (tmp);
+	parser->i = 0;
+	parser->return_idx = 0;
+	parser->flag = 1;
+	parser->start = 0;
+	parser->combine_cnt = 0;
+	parser->len = ft_strlen(inp);
+	parser->cnt_word = count_word(inp, -1, 0, 1);
+	if (parser->cnt_word == 0)
+		return (1);
+	parser->return_value = malloc((parser->cnt_word + 1) * sizeof (char *));
+	if (parser->return_value == NULL)
+		return (1);
+	*token_combine = malloc ((parser->cnt_word + 1) * sizeof (int));
+	if (*token_combine == NULL)
+		return (1);
+	while (inp[parser->i] == ' ')
+		parser->i++;
+	return (0);
 }
 
-
-char *cut_charactor_double_quote(int *i, char *inp)
+void	flag_start_set(t_parser *parser)
 {
-    int     j;
-    char    *tmp;
-    int     k;
-
-    j = *i + 1;
-	k = 1;
-    while (inp[j] && inp[j] != '\"')
-        j++;
-    tmp = (char *) malloc (sizeof (char) * j - *i + 1);
-	if (!tmp)
-		exit (1);
-	tmp[0] = inp[*i];
-    j = *i + 1;
-    while (1)
-    {
-        tmp[k] = inp[j];
-		if (inp[j] && inp[j] == '\"')
-		{
-			k++;
-			j++;
-			break;
-		}
-		if (inp[j] == '\0')
-		{
-			ft_putstr_fd("not close quote\n", 2);
-			return (NULL);
-		}
-        k++;
-		j++;
-    }
-	tmp[k] = '\0';
-	*i = j;
-	return (tmp);
-}
-
-char *cut_charactor_space(char *inp, int start, int end)
-{
-	char *temp;
-	int i;
-
-	i = -1;
-	temp = malloc(end - start + 1);
-	if (!temp)
-		exit (1);
-	while (start <=end)
+	if (parser->flag == 1)
+		parser->flag = 2;
+	if (parser->flag == 0)
 	{
-		temp[++i] = inp[start];
-		start++;
+		parser->flag = 2;
+		parser->start = parser->i;
 	}
-	temp[i] = '\0';
-	return (temp);
 }
 
-char **cut_character_array(char *inp, int **token_combine)
+char	**cut_character_array(char *inp, int **token_combine)
 {
-    int i = 0;
-    int return_idx = 0;
-    int len;
-    char **return_value;
-	int	flag = 1;
-	int	start;
-	int	cnt_word;
-	int	combine_cnt;
+	t_parser	parser;
 
-	start = 0;
-	combine_cnt = 0;
-	len = ft_strlen(inp);
-	cnt_word = count_word(inp, -1, 0, 1);
-	if (cnt_word == 0)
+	if (parser_init(&parser, inp, token_combine))
 		return (NULL);
-    return_value = malloc((cnt_word + 1) * sizeof (char *));
-	*token_combine = malloc ((cnt_word + 1) * sizeof (int));
-	while (inp[i] == ' ')
-		i++;
-    while (i < len)
-    {
-		if ((flag == 1 && inp[i] == ' ') || (flag == 2 && (inp[i] == ' ' || inp[i] == '\'' || \
-		inp[i] == '\"' || inp[i] == '<' || inp[i] == '>' || inp[i] == '|')))
-		{
-			(*token_combine)[return_idx] = combine_cnt;
-			return_value[return_idx++] = cut_charactor_space(inp, start, i);
-			flag = 0;
-			while (inp[i] == ' ')
-			{
-				i++;
-				++combine_cnt;
-			}
-		}
-		if (i >= len)
-			break ;
-		else if(inp[i + 1] != '\0' && (!ft_memcmp(&inp[i], "<<", 2) || !ft_memcmp(&inp[i], ">>", 2)))
-		{
-			if (flag == 2)
-			{
-				(*token_combine)[return_idx] = combine_cnt;
-				return_value[return_idx++] = cut_charactor_space(inp, start, i);
-			}
-			flag = 0;
-			++combine_cnt;
-			(*token_combine)[return_idx] = combine_cnt;
-			if (!ft_memcmp(&inp[i], "<<", 2))
-				return_value[return_idx++] = ft_strdup("<<");
-			if (!ft_memcmp(&inp[i], ">>", 2))
-				return_value[return_idx++] = ft_strdup(">>");
-			i += 2;
-			while (inp[i] == ' ')
-				i++;
-			++combine_cnt;
-			flag = 1;
-			start = i;
-			continue ;
-		}
-		else if (flag == 2 && inp[i] == '$')
-		{
-			(*token_combine)[return_idx] = combine_cnt;
-			return_value[return_idx++] = cut_charactor_space(inp, start, i);
-			start = i;
-			flag = 2;
-		}
-		else if (inp[i] == '>')
-		{
-			++combine_cnt;
-			(*token_combine)[return_idx] = combine_cnt;
-			return_value[return_idx++] = ft_strdup(">");
-			i++;
-			while (inp[i] == ' ')
-				i++;
-			++combine_cnt;
-			start = i;
-			continue ;
-		}
-		else if (inp[i] == '<')
-		{
-			++combine_cnt;
-			(*token_combine)[return_idx] = combine_cnt;
-			return_value[return_idx++] = ft_strdup("<");
-			i++;
-			while (inp[i] == ' ')
-				i++;
-			++combine_cnt;
-			start = i;
-			continue ;
-		}
-		else if (inp[i] == '|')
-		{
-			++combine_cnt;
-			(*token_combine)[return_idx] = combine_cnt;
-			return_value[return_idx++] = ft_strdup("|");
-			i++;
-			while (inp[i] == ' ')
-				i++;
-			++combine_cnt;
-			start = i;
-			continue ;
-		}
-        else if (inp[i] == '\'')
-		{
-			(*token_combine)[return_idx] = combine_cnt;
-            return_value[return_idx++] = cut_character_single_quote(&i, inp);
-			if (return_value[return_idx - 1] == NULL)
-			{
-				free_two_dimension_array(return_value, cnt_word + 1);
-				return (NULL);
-			}
-			while (inp[i] == ' ')
-			{
-				i++;
-				++combine_cnt;
-			}
-			flag = 1;
-			start = i--;
-		}
-		else if (inp[i] == '\"')
-		{
-			(*token_combine)[return_idx] = combine_cnt;
-        	return_value[return_idx++] = cut_charactor_double_quote(&i, inp);
-			if (return_value[return_idx - 1] == NULL)
-			{
-				free_two_dimension_array(return_value, cnt_word + 1);
-				return (NULL);
-			}
-			flag = 1;
-			while (inp[i] == ' ')
-			{
-				i++;
-				++combine_cnt;
-			}
-			start = i--;
-		}
-		else if (flag == 0 && inp[i] == ' ')
-			++combine_cnt;
-		else
-		{
-			if (flag == 1)
-				flag = 2;
-			if (flag == 0)
-			{
-				flag = 2;
-				start = i;
-			}
-		}
-		i++;
-    }
-	if (flag == 2 && start != i)
+	while (parser.i < parser.len)
 	{
-		(*token_combine)[return_idx] = combine_cnt;
-		return_value[return_idx++] = cut_charactor_space(inp, start, i);
+		cut_space_or_stock(&parser, inp, token_combine);
+		if (parser.i >= parser.len)
+			break ;
+		if (cut_heredoc_append(&parser, inp, token_combine))
+			continue ;
+		else if (parser.flag == 2 && inp[parser.i] == '$')
+			cut_dollar(&parser, inp, token_combine);
+		else if (cut_in_out_pipe(inp[parser.i], &parser, inp, token_combine))
+			continue ;
+		else if (cut_quote(inp[parser.i], &parser, inp, token_combine))
+			return (NULL);
+		else if (parser.flag == 0 && inp[parser.i] == ' ')
+			parser.combine_cnt++;
+		else
+			flag_start_set(&parser);
+		parser.i++;
 	}
-	return_value[return_idx] = 0;
-	return (return_value);
+	cut_stock_and_return_value_set(&parser, inp, token_combine);
+	return (parser.return_value);
 }
