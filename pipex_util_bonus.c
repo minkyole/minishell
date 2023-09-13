@@ -95,12 +95,12 @@ int	check_cmd_is_path(t_pipex *pipex)
 		perror(NULL);
 		exit(1);
 	}
-    if (stat(pipex->cmd[0], &file_info) == 0 && S_ISDIR(file_info.st_mode))
-    {
-        printf("mongshell: %s: is a directory\n", pipex->cmd[0]);
-        g_exit_status = 126;
+	if (stat(pipex->cmd[0], &file_info) == 0 && S_ISDIR(file_info.st_mode))
+	{
+		printf("mongshell: %s: is a directory\n", pipex->cmd[0]);
+		g_exit_status = 126;
 		exit(126);
-    }
+	}
 	return (1);
 }
 

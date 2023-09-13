@@ -95,14 +95,17 @@ typedef struct s_pipex
 
 typedef	struct	s_parser
 {
-    int i;
-    int return_idx;
-    int len;
-    char **return_value;
-	int	flag;
-	int	start;
-	int	cnt_word;
-	int	combine_cnt;
+    int				i;
+    int				return_idx;
+    int				len;
+    char 			**return_value;
+	int				flag;
+	int				start;
+	int				cnt_word;
+	int				combine_cnt;
+	int				is_args;
+	t_node			*node;
+	t_linked_list	*cmd_list;
 }	t_parser;
 
 t_linked_list	*make_new_list(void);
@@ -119,7 +122,16 @@ t_linked_list	*parse_cmd(char **inp, t_linked_list *env_list, \
 int *token_combine);
 char			*cut_charactor_double_quote(int *i, char *inp, int k, int j);
 char			*cut_character_single_quote(int *i, char *inp, int k, int j);
+int				cut_quote(char c, t_parser *parser, \
+char *inp, int **token_combine);
 char			*cut_charactor_space(char *inp, int start, int end);
+int				cut_in_out_pipe(char c, t_parser *parser, \
+char *inp, int **token_combine);
+void			cut_space_or_stock(t_parser *parser, char *inp, int **token_combine);
+int				cut_heredoc_append(t_parser *parser, char *inp, int **token_combine);
+void			cut_dollar(t_parser *parser, char *inp, int **token_combine);
+void			cut_stock_and_return_value_set(t_parser *parser, \
+char *inp, int **token_combine);
 void			free_two_dimension_array(char **str, int n);
 char			**cut_character_array(char *inp, int **token_combine);
 int				brand_type(char **inp, int is_args, \
@@ -183,5 +195,11 @@ char			*find_environ(t_linked_list *linked_list, char *key, \
 int return_key);
 int				dollar_expend_in_double_quote(char **inp, t_linked_list *env_list, \
 int i, int dollar_flag);
+void			current_dollar_expend_in_double_quote(int start, int *i, \
+char **inp, t_linked_list *env_list);
+t_node			*dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i);
+void			dollar_expend_append(char **inp, t_linked_list *cmd_list, \
+t_parser *parser, int j);
+void			redirection_check(t_node *node, t_linked_list *cmd_list);
 int				g_exit_status;
 #endif
