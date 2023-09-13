@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 15:37:17 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 21:57:25 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 15:53:46 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	add_environ(t_linked_list *linked_list, char *key, char *value)
 	add_last(linked_list, node);
 }
 
-char	*find_environ(t_linked_list *linked_list, char *key)
+char	*find_environ(t_linked_list *linked_list, char *key, int return_key)
 {
 	t_node	*node;
 	int		i;
@@ -32,7 +32,12 @@ char	*find_environ(t_linked_list *linked_list, char *key)
 	{
 		if (!ft_strncmp(node -> key, key, \
 		max(ft_strlen(node -> key), ft_strlen(key))))
-			return (node -> key);
+		{
+			if (return_key)
+				return (node -> key);
+			else
+				return (node -> item);
+		}
 		i++;
 		node = node -> next;
 	}

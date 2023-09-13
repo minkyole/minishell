@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 21:52:12 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 16:03:55 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ t_node	*make_new_env_node(char *env, t_linked_list *export_list)
 	while (*env)
 		value[i++] = *env++;
 		env++;
-	environ_res = find_environ(export_list, key);
+	environ_res = find_environ(export_list, key, 1);
 	if (environ_res)
 		delete_environ(export_list, key);
 	node = make_new_node(value);

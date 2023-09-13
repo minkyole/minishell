@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 21:52:33 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/13 16:31:27 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 {
 	t_node			*node;
 
+	printf("입술뜯지마\n");
 	g_exit_status = 0;
 	node = cmd_list -> head -> next;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "cd", 3))
@@ -45,16 +46,16 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 	node = cmd_list -> head -> next;
 	if (node == cmd_list -> head)
 	{
-		if (!strncmp(find_environ(env_list, "HOME"), "", 1))
+		if (!strncmp(find_environ(env_list, "HOME", 0), "", 1))
 		{
 			printf("mongshell: cd: HOME not set\n");
 			g_exit_status = 1;
 			return (g_exit_status);
 		}
-		chdir(find_environ(env_list, "HOME"));
+		chdir(find_environ(env_list, "HOME", 0));
+		return (g_exit_status);
 	}
 	print_cd_error_message(node);
-	delete_first(cmd_list);
 	delete_nodes(cmd_list);
 	return (g_exit_status);
 }
@@ -99,7 +100,7 @@ int	ft_unset(t_linked_list *cmd_list, t_linked_list *env_list)
 		g_exit_status = 1;
 		return (g_exit_status);
 	}
-	target = find_environ(env_list, node -> item);
+	target = find_environ(env_list, node -> item, 0);
 	if (!target)
 	{
 		g_exit_status = 1;
