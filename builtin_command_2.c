@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 18:15:07 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 22:30:25 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,6 @@ t_linked_list *export_list)
 		g_exit_status = 1;
 		return (g_exit_status);
 	}
-	printf("target = %s\n", target);
 	delete_environ(env_list, target);
 	delete_environ(export_list, target);
 	return (g_exit_status);

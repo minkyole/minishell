@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 20:39:06 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 18:32:50 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 21:28:11 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	brand_type_append_after(char *inp, int is_args)
 int	check_validate(int argc)
 {
 	if (argc != 1)
-		error2();
+		error(0, NULL);
 	mongshell_image_print();
 	return (1);
 }
