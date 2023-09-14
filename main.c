@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 22:38:51 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 17:22:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,10 +61,9 @@ int	main(int argc, char **argv, char **env)
 
 	env_list = make_new_list();
 	export_list = make_new_list();
-	check_argc(argc);
 	check_signal();
-	parse_envp(env, env_list);
-	parse_envp(env, export_list);
+	check_validate(argc);
+	set_export_and_env_list(export_list, env_list, env);
 	while (1)
 	{
 		cmd = readline("mongshell-1.0$ ");

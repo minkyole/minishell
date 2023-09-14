@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 16:31:27 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 18:15:07 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,8 @@ int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
 	return (g_exit_status);
 }
 
-int	ft_unset(t_linked_list *cmd_list, t_linked_list *env_list)
+int	ft_unset(t_linked_list *cmd_list, t_linked_list *env_list, \
+t_linked_list *export_list)
 {
 	int		g_exit_status;
 	char	*target;
@@ -99,13 +100,15 @@ int	ft_unset(t_linked_list *cmd_list, t_linked_list *env_list)
 		g_exit_status = 1;
 		return (g_exit_status);
 	}
-	target = find_environ(env_list, node -> item, 0);
+	target = find_environ(export_list, node -> item, 1);
 	if (!target)
 	{
 		g_exit_status = 1;
 		return (g_exit_status);
 	}
-	delete_environ(env_list, node -> item);
+	printf("target = %s\n", target);
+	delete_environ(env_list, target);
+	delete_environ(export_list, target);
 	return (g_exit_status);
 }
 
@@ -114,7 +117,7 @@ int	ft_exit(t_linked_list *linked_list)
 	t_node	*node;
 	int		i;
 
-	i = 0;
+	i = -1;
 	node = linked_list -> head -> next;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "exit", 5))
 	{
@@ -124,14 +127,14 @@ int	ft_exit(t_linked_list *linked_list)
 	node = linked_list -> head -> next;
 	if (node -> type == ARGS)
 	{
-		while (node -> item[i])
+		while (node -> item[++i])
 		{
 			if (!ft_isdigit(node -> item[i]))
 			{
-				printf("numeric argument required !");
-				exit (1);
+				printf("mongshell: exit: %s: numeric argument required\n", \
+				node -> item);
+				exit (255);
 			}
-			i++;
 		}
 		exit((int) ft_atoi(node -> item));
 	}

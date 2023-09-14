@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 20:21:20 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 21:26:20 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 17:21:55 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int *token_combine)
 			free (parser->node);
 			dollar_expend_append(inp, parser->cmd_list, parser, -1);
 			parser->i++;
-			return (1);
+			continue ;
 		}
 		parser->node -> item = ft_strjoin(parser->node -> \
 		item, inp[parser->i + 1]);
@@ -79,8 +79,7 @@ int *token_combine)
 			free(inp[parser.i]);
 			inp[parser.i] = parser.node -> item;
 		}
-		if (combine_token(&parser, inp, env_list, token_combine))
-			continue ;
+		combine_token(&parser, inp, env_list, token_combine);
 		parser.i++;
 		add_last(parser.cmd_list, parser.node);
 		check_type(&parser);

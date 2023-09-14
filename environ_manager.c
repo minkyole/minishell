@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 15:37:17 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 15:53:46 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 18:35:22 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ void	print_export(t_linked_list *linked_list)
 		if (!node -> item)
 			printf("declare -x %s\n", node -> key);
 		else
-			printf("declare -x %s=%s\n", node -> key, node ->item);
+			printf("declare -x %s=\"%s\"\n", node -> key, node ->item);
 		node = node -> next;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 20:26:46 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 22:06:10 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 18:12:39 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ t_linked_list *env_list, t_linked_list *export_list, int flag)
 	else if (flag == 5)
 		ft_env(cmd_list, env_list);
 	else if (flag == 6)
-		ft_unset(cmd_list, env_list);
+		ft_unset(cmd_list, env_list, export_list);
 	else if (flag == 7)
 		ft_cd(cmd_list, env_list);
 }

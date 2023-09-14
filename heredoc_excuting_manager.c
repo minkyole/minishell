@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 20:29:26 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 22:38:30 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 16:20:45 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,8 @@ void	unlink_here_doc(t_linked_list *cmd_list, int num)
 	i = 0;
 	while (i < num)
 	{
-		unlink(cmd_list -> here_doc_name[i]);
+		if (unlink(cmd_list -> here_doc_name[i]) == -1)
+			error2();
 		++i;
 	}
 }

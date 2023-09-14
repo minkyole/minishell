@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 16:03:55 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 20:37:59 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,6 @@ t_linked_list *export_list, t_node *node)
 	t_node	*tmp;
 	char	*env;
 
-	g_exit_status = 0;
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "export", 7))
 		delete_first(linked_list);
 	if (check_if_export_args_is_one(linked_list, export_list))
@@ -85,6 +84,9 @@ t_linked_list *export_list, t_node *node)
 		node = linked_list -> head -> next;
 		while (!(node == linked_list -> head || node -> type == PIPE))
 		{
+			if (!is_only_include_alpha(ft_strdup(node -> item)) || \
+			find_environ(export_list, node -> item, 1)[0] != '\0')
+				break ;
 			tmp = make_new_node(0);
 			tmp -> key = node -> item;
 			add_last(export_list, tmp);
@@ -92,20 +94,24 @@ t_linked_list *export_list, t_node *node)
 		}
 		return (g_exit_status);
 	}
-	node = make_new_env_node(env, export_list);
-	add_last(export_list, node);
-	add_last(env_list, copy_node(node));
+	add_env_node_to_list(env, export_list, env_list);
 	return (g_exit_status);
 }
 
-void	delete_nodes(t_linked_list *cmd_list)
+int	add_env_node_to_list(char *env, \
+t_linked_list *export_list, t_linked_list *env_list)
 {
 	t_node	*node;
 
-	node = cmd_list -> head -> next;
-	while (!(node == cmd_list -> head || node -> type == PIPE))
+	node = make_new_env_node(env, export_list);
+	if (!is_only_include_alpha(ft_strdup(node -> key)))
 	{
-		delete_first(cmd_list);
-		node = cmd_list -> head -> next;
+		free(node -> key);
+		free(node -> item);
+		free(node);
+		return (0);
 	}
+	add_last(export_list, node);
+	add_last(env_list, copy_node(node));
+	return (1);
 }
