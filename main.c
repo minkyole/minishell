@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 22:38:51 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 21:51:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,26 +30,10 @@ void	handle_sigquit(int signum)
 void	check_signal(void)
 {
 	hide_ctrl_char();
-	signal(SIGINT, handle_sigint);
-	signal(SIGQUIT, handle_sigquit);
-}
-
-int	excute_command(char **argv, t_linked_list *cmd_list, \
-t_linked_list *env_list, t_linked_list *export_list)
-{
-	int	builtin;
-
-	builtin = check_builtin(cmd_list);
-	arrange_export_list(export_list);
-	if (here_doc_check(cmd_list) == 1)
-		return (0);
-	if (builtin && cmd_list->command_num == 1)
-		start_builtin(cmd_list, env_list, export_list, builtin);
-	else
-		cmd_start (argv, cmd_list, env_list, export_list);
-	unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
-	delete_cmd_list(cmd_list);
-	return (1);
+	if (signal(SIGINT, handle_sigint) == SIG_ERR)
+		exit(130);
+	if (signal(SIGQUIT, handle_sigquit) == SIG_ERR)
+		exit(130);
 }
 
 int	main(int argc, char **argv, char **env)
@@ -61,10 +45,9 @@ int	main(int argc, char **argv, char **env)
 
 	env_list = make_new_list();
 	export_list = make_new_list();
-	check_argc(argc);
 	check_signal();
-	parse_envp(env, env_list);
-	parse_envp(env, export_list);
+	check_validate(argc);
+	set_export_and_env_list(export_list, env_list, env);
 	while (1)
 	{
 		cmd = readline("mongshell-1.0$ ");

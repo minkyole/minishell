@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 22:07:34 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 22:22:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,7 +170,8 @@ void			add_environ(t_linked_list *linked_list, char *key, char *value);
 void			delete_environ(t_linked_list *linked_list, char *key);
 void			print_environ(t_linked_list *linked_list);
 int				ft_env(t_linked_list *cmd_list, t_linked_list *env_list);
-int				ft_unset(t_linked_list *cmd_list, t_linked_list *env_list);
+int				ft_unset(t_linked_list *cmd_list, t_linked_list *env_list, \
+t_linked_list *export_list);
 void			start_builtin(t_linked_list *cmd_list, \
 t_linked_list *env_list, t_linked_list *export_list, int flag);
 void			delete_all(t_linked_list *list);
@@ -219,5 +220,18 @@ void			dollar_expend_append(char **inp, t_linked_list *cmd_list, \
 t_parser *parser, int j);
 void			redirection_check(t_node *node, t_linked_list *cmd_list);
 int				is_redirection_file(t_linked_list *cmd_list);
+int				check_validate(int argc);
+void			set_export_and_env_list(t_linked_list *export_list, \
+t_linked_list *env_list, char **env);
+void			set_export_and_env_list(t_linked_list *export_list, \
+t_linked_list *env_list, char **env);
+int				is_only_include_alpha(char *inp);
+int				add_env_node_to_list(char *env, \
+t_linked_list *export_list, t_linked_list *env_list);
+int				excute_command(char **argv, t_linked_list *cmd_list, \
+t_linked_list *env_list, t_linked_list *export_list);
+t_node			*find_node_by_idx(t_linked_list *export_list, int idx);
+void			wait_pid(t_pipex *pipex, pid_t *pid_arr);
+void			check_exit_args(t_node *node);
 int				g_exit_status;
 #endif
