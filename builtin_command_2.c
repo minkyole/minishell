@@ -45,7 +45,7 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 	node = cmd_list -> head -> next;
 	if (node == cmd_list -> head)
 	{
-		if (!strncmp(find_environ(env_list, "HOME", 0), "", 1))
+		if (!find_environ(env_list, "HOME", 0))
 		{
 			printf("mongshell: cd: HOME not set\n");
 			g_exit_status = 1;
@@ -55,7 +55,6 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 		return (g_exit_status);
 	}
 	print_cd_error_message(node);
-	free(node -> item);
 	delete_nodes(cmd_list);
 	return (g_exit_status);
 }
