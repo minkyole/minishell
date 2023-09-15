@@ -77,7 +77,7 @@ t_node	*dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i)
 		node -> type = brand_type_append_after(dollar_split_arr[j], *is_args);
 		if (dollar_split_arr[j + 1] == NULL)
 		{
-			free_two_dimension_array_str(dollar_split_arr);
+			dollar_split_free(dollar_split_arr);
 			return (node);
 		}
 		add_last(cmd_list, node);
