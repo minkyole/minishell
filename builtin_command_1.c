@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/15 19:48:07 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/15 20:34:37 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ t_linked_list *export_list)
 int	ft_export(t_linked_list *linked_list, t_linked_list *env_list, \
 t_linked_list *export_list, t_node *node)
 {
-	t_node	*tmp;
 	char	*env;
 
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "export", 7))
@@ -86,15 +85,16 @@ t_linked_list *export_list, t_node *node)
 		{
 			if (!is_only_include_alpha(node -> item) || \
 			find_environ(export_list, node -> item, 1))
-				break ;
-			tmp = make_new_node(0);
-			tmp -> key = ft_strdup(node -> item);
-			add_last(export_list, tmp);
+			{
+				node = node -> next;
+				continue ;
+			}
+			add_last(export_list, make_env_node_2(ft_strdup(node -> item), 0));
 			node = node -> next;
 		}
 		return (g_exit_status);
 	}
-	add_env_node_to_list(env, export_list, env_list);
+	add_env_node_to_list(get_first(linked_list), export_list, env_list);
 	return (g_exit_status);
 }
 

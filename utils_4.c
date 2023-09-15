@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_4.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/15 16:34:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/15 16:34:51 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/15 20:32:56 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,4 +25,13 @@ void	dollar_split_free(char **str)
 		++i;
 	}
 	free(str);
+}
+
+t_node	*make_env_node_2(char *key, char *value)
+{
+	t_node	*node;
+
+	node = make_new_node(value);
+	node -> key = key;
+	return (node);
 }
