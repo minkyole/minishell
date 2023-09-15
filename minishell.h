@@ -138,7 +138,8 @@ void			free_two_dimension_array(char **str, int n);
 char			**cut_character_array(char *inp, int **token_combine);
 int				brand_type(char **inp, int is_args, \
 t_linked_list *env_list, t_linked_list *cmd_list);
-int				brand_type_append_after(char *inp, int is_args);
+int				brand_type_append_after(char *inp, int is_args, \
+t_linked_list *cmd_list);
 void			mongshell_image_print(void);
 void			execve_start_first(t_pipex *pipex, char **env, \
 t_linked_list *list[3]);
@@ -243,5 +244,6 @@ void			reset_arg(t_parser *parser, char **dollar_split_arr, \
 char **inp, int j);
 int				check_heredoc_append_inout_pipe_dollar(t_parser *parser, \
 char *inp, int **token_combine);
+int				command_check(t_linked_list *cmd_list, int is_args, char **inp);
 int				g_exit_status;
 #endif

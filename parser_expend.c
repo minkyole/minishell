@@ -53,7 +53,7 @@ int *token_combine)
 		free (parser->node->item);
 		parser->node->item = join_temp;
 		parser->node -> type = brand_type_append_after(parser->node->item, \
-		parser->is_args);
+		parser->is_args, parser->cmd_list);
 		free (inp[parser->i + 1]);
 		parser->i++;
 		inp[parser->i] = parser->node -> item;

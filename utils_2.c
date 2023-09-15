@@ -33,7 +33,7 @@ void	mongshell_image_print(void)
 	printf("\x1b[0;34m%21cminjeon2 minkyole\n\x1b[0m", ' ');
 }
 
-int	brand_type_append_after(char *inp, int is_args)
+int	brand_type_append_after(char *inp, int is_args, t_linked_list *cmd_list)
 {
 	if (is_args)
 		return (ARGS);
@@ -44,7 +44,7 @@ int	brand_type_append_after(char *inp, int is_args)
 	!ft_strncmp(inp, "unset", 6) || !ft_strncmp(inp, "env", 4) \
 	|| !ft_strncmp(inp, "exit", 5))
 		return (BUILTIN);
-	return (COMMAND);
+	return (command_check(cmd_list, is_args, &inp));
 }
 
 int	check_validate(int argc)

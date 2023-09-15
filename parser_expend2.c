@@ -66,18 +66,18 @@ t_linked_list *env_list, int i, int dollar_flag)
 t_node	*dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i)
 {
 	t_node	*node;
-	char	**dollar_split_arr;
+	char	**split_arr;
 	int		j;
 
-	dollar_split_arr = ft_split(inp[i], ' ');
+	split_arr = ft_split(inp[i], ' ');
 	j = -1;
-	while (dollar_split_arr && dollar_split_arr[++j])
+	while (split_arr && split_arr[++j])
 	{
-		node = make_new_node(dollar_split_arr[j]);
-		node -> type = brand_type_append_after(dollar_split_arr[j], *is_args);
-		if (dollar_split_arr[j + 1] == NULL)
+		node = make_new_node(split_arr[j]);
+		node->type = brand_type_append_after(split_arr[j], *is_args, cmd_list);
+		if (split_arr[j + 1] == NULL)
 		{
-			dollar_split_free(dollar_split_arr);
+			dollar_split_free(split_arr);
 			return (node);
 		}
 		add_last(cmd_list, node);
@@ -104,7 +104,7 @@ t_parser *parser, int j)
 		if (j == 0)
 			first_dollar_expend_append(parser, dollar_split_arr, inp, j);
 		parser->node -> type = brand_type_append_after(dollar_split_arr[j], \
-		parser->is_args);
+		parser->is_args, cmd_list);
 		if (dollar_split_arr[j + 1] == NULL)
 		{
 			reset_arg(parser, dollar_split_arr, inp, j);
