@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/14 22:22:10 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/15 20:32:12 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -246,4 +246,5 @@ int				check_heredoc_append_inout_pipe_dollar(t_parser *parser, \
 char *inp, int **token_combine);
 int				command_check(t_linked_list *cmd_list, int is_args, char **inp);
 int				g_exit_status;
+t_node			*make_env_node_2(char *key, char *value);
 #endif
