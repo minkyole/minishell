@@ -21,3 +21,10 @@ int	is_redirection_file(t_linked_list *cmd_list)
 		return (1);
 	return (0);
 }
+
+int	brand_type_with_exit_status(char **inp)
+{
+	free(*inp);
+	*inp = ft_itoa(g_exit_status);
+	return (0);
+}

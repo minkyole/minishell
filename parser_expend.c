@@ -54,8 +54,8 @@ int *token_combine)
 		parser->node->item = join_temp;
 		parser->node -> type = brand_type_append_after(parser->node->item, \
 		parser->is_args);
+		free (inp[parser->i + 1]);
 		parser->i++;
-		free (inp[parser->i]);
 		inp[parser->i] = parser->node -> item;
 	}
 	return (0);
@@ -77,6 +77,12 @@ int *token_combine)
 		if (parser.node -> type == DOLLAR)
 		{
 			free (parser.node);
+			if (inp[parser.i][0] == '\0')
+			{
+				free (inp[parser.i]);
+				parser.i++;
+				continue ;
+			}
 			parser.node = dollar_expend(inp, parser.cmd_list, \
 			&parser.is_args, parser.i);
 			free(inp[parser.i]);

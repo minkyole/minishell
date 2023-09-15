@@ -32,13 +32,6 @@ t_linked_list *env_list, t_linked_list *cmd_list)
 	return (0);
 }
 
-int	brand_type_with_exit_status(char **inp)
-{
-	free(*inp);
-	*inp = ft_itoa(g_exit_status);
-	return (0);
-}
-
 int	is_builtin_command_signal(char **inp)
 {
 	if (!ft_strncmp(*inp, "echo", 5) || !ft_strncmp(*inp, "cd", 3) || \
@@ -65,7 +58,7 @@ int	command_check(t_linked_list *cmd_list, int is_args, char **inp)
 void	brand_type_with_single_quote(char **inp)
 {
 	char	*temp;
-	
+
 	temp = ft_strtrim(*inp, "\'");
 	free(*inp);
 	*inp = temp;

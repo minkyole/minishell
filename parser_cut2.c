@@ -59,13 +59,17 @@ int	cut_heredoc_append(t_parser *parser, char *inp, int **token_combine)
 	return (1);
 }
 
-void	cut_dollar(t_parser *parser, char *inp, int **token_combine)
+int	cut_dollar(t_parser *parser, char *inp, int **token_combine)
 {
+	if (!(parser->flag == 2 && inp[parser->i] == '$'))
+		return (0);
 	(*token_combine)[parser->return_idx] = parser->combine_cnt;
 	parser->return_value[parser->return_idx++] = \
 	cut_charactor_space(inp, parser->start, parser->i);
 	parser->start = parser->i;
+	parser->i++;
 	parser->flag = 2;
+	return (1);
 }
 
 void	cut_stock_and_return_value_set(t_parser *parser, \

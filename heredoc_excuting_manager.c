@@ -44,7 +44,8 @@ void	here_doc_input(t_linked_list *cmd_list, int cnt, t_node *limiter_node)
 	while (1)
 	{
 		id = ft_itoa(i);
-		cmd_list -> here_doc_name[cnt] = ft_strjoin ("/tmp/minishell_heredoc", id);
+		cmd_list -> here_doc_name[cnt] = \
+		ft_strjoin ("/tmp/minishell_heredoc", id);
 		free(id);
 		if (access(cmd_list -> here_doc_name[cnt], F_OK) != 0)
 			break ;

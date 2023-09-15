@@ -41,7 +41,7 @@ char	*find_environ(t_linked_list *linked_list, char *key, int return_key)
 		i++;
 		node = node -> next;
 	}
-	return (ft_strdup(""));
+	return (NULL);
 }
 
 void	delete_environ(t_linked_list *linked_list, char *key)

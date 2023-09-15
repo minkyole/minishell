@@ -80,30 +80,15 @@ t_linked_list *env_list, t_linked_list *export_list)
 
 void	free_two_dimension_array_str(char **str)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    if (str == NULL)
-        return ;
-    while (str[i])
-    {
-        free(str[i]);
-        ++i;
-    }
-    free(str);
-}
-
-void	dollar_split_free(char **str)
-{
-    int i;
-
-    i = 0;
-    if (str == NULL)
-        return ;
-    while (str[i + 1])
-    {
-        free(str[i]);
-        ++i;
-    }
-    free(str);
+	i = 0;
+	if (str == NULL)
+		return ;
+	while (str[i])
+	{
+		free(str[i]);
+		++i;
+	}
+	free(str);
 }
