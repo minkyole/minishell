@@ -68,8 +68,6 @@ void	print_environ(t_linked_list *linked_list)
 {
 	t_node	*node;
 
-	linked_list -> head -> item = "hello";
-	printf("%s\n", linked_list -> head -> item);
 	node = linked_list -> head -> next;
 	while (node != linked_list -> head)
 	{

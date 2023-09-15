@@ -50,7 +50,7 @@ char	**cut_character_array(char *inp, int **token_combine)
 	t_parser	parser;
 
 	if (parser_init(&parser, inp, token_combine))
-		error(0, NULL);
+		return (NULL);
 	while (parser.i < parser.len)
 	{
 		cut_space_or_stock(&parser, inp, token_combine);

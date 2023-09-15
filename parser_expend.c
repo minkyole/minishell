@@ -61,6 +61,25 @@ int *token_combine)
 	return (0);
 }
 
+int	check_dollar(t_parser *parser, char **inp)
+{
+	if (parser->node -> type == DOLLAR)
+	{
+		free (parser->node);
+		if (inp[parser->i][0] == '\0')
+		{
+			free (inp[parser->i]);
+			parser->i++;
+			return (1);
+		}
+		parser->node = dollar_expend(inp, parser->cmd_list, \
+		&parser->is_args, parser->i);
+		free(inp[parser->i]);
+		inp[parser->i] = parser->node -> item;
+	}
+	return (0);
+}
+
 t_linked_list	*parse_cmd(char **inp, t_linked_list *env_list, \
 int *token_combine)
 {
@@ -74,20 +93,8 @@ int *token_combine)
 		parser.is_args, env_list, parser.cmd_list);
 		redirection_check(parser.node, parser.cmd_list);
 		parser.node -> item = inp[parser.i];
-		if (parser.node -> type == DOLLAR)
-		{
-			free (parser.node);
-			if (inp[parser.i][0] == '\0')
-			{
-				free (inp[parser.i]);
-				parser.i++;
-				continue ;
-			}
-			parser.node = dollar_expend(inp, parser.cmd_list, \
-			&parser.is_args, parser.i);
-			free(inp[parser.i]);
-			inp[parser.i] = parser.node -> item;
-		}
+		if (check_dollar(&parser, inp))
+			continue ;
 		combine_token(&parser, inp, env_list, token_combine);
 		parser.i++;
 		add_last(parser.cmd_list, parser.node);

@@ -120,6 +120,7 @@ char *inp, int **token_combine)
 		cut_charactor_double_quote(&parser->i, inp, 1, parser->i + 1);
 	if (parser->return_value[parser->return_idx - 1] == NULL)
 	{
+		ft_putstr_fd("not close quote\n", 2);
 		free_two_dimension_array(parser->return_value, parser->cnt_word + 1);
 		return (1);
 	}
