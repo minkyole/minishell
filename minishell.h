@@ -131,7 +131,7 @@ void			cut_space_or_stock(t_parser *parser, char *inp, \
 int **token_combine);
 int				cut_heredoc_append(t_parser *parser, char *inp, \
 int **token_combine);
-void			cut_dollar(t_parser *parser, char *inp, int **token_combine);
+int				cut_dollar(t_parser *parser, char *inp, int **token_combine);
 void			cut_stock_and_return_value_set(t_parser *parser, \
 char *inp, int **token_combine);
 void			free_two_dimension_array(char **str, int n);
@@ -236,5 +236,6 @@ void			check_exit_args(t_node *node);
 void			free_two_dimension_array_str(char **str);
 int				delete_first_not_free_item(t_linked_list *list);
 void			dollar_split_free(char **str);
+int				brand_type_with_exit_status(char **inp);
 int				g_exit_status;
 #endif

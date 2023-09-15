@@ -19,6 +19,8 @@ char	*ft_strdup(const char *s1)
 	char			*parr;
 
 	i = 0;
+	if (s1 == NULL)
+		return (ft_strdup(""));
 	len = ft_strlen(s1);
 	parr = (char *)malloc(len + 1);
 	if (parr == 0)

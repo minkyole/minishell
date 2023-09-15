@@ -56,14 +56,15 @@ char	**cut_character_array(char *inp, int **token_combine)
 		cut_space_or_stock(&parser, inp, token_combine);
 		if (parser.i >= parser.len)
 			break ;
-		if (cut_heredoc_append(&parser, inp, token_combine))
+		if (cut_heredoc_append(&parser, inp, token_combine) || \
+		cut_in_out_pipe(inp[parser.i], &parser, inp, token_combine) || \
+		cut_dollar(&parser, inp, token_combine))
 			continue ;
-		else if (parser.flag == 2 && inp[parser.i] == '$')
-			cut_dollar(&parser, inp, token_combine);
-		else if (cut_in_out_pipe(inp[parser.i], &parser, inp, token_combine))
-			continue ;
-		else if (cut_quote(inp[parser.i], &parser, inp, token_combine))
-			return (NULL);
+		else if (inp[parser.i] == '\'' || inp[parser.i] == '\"')
+		{
+			if (cut_quote(inp[parser.i], &parser, inp, token_combine))
+				return (NULL);
+		}
 		else if (parser.flag == 0 && inp[parser.i] == ' ')
 			parser.combine_cnt++;
 		else

@@ -88,6 +88,7 @@ t_node	*dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i)
 			cmd_list -> command_num += 1;
 		}
 	}
+	free (inp[i]);
 	node = make_new_node(ft_strdup(" "));
 	return (node);
 }
@@ -105,14 +106,18 @@ t_parser *parser, int j)
 		{
 			parser->node -> item = ft_strjoin(inp[parser->i], \
 			dollar_split_arr[j]);
-			free (inp[parser->i + 1]);
-			inp[parser->i + 1] = parser->node -> item;
+			free (inp[parser->i]);
+			inp[parser->i] = parser->node -> item;
 		}
 		parser->node -> type = brand_type_append_after(dollar_split_arr[j], \
 		parser->is_args);
 		if (dollar_split_arr[j + 1] == NULL)
 		{
+			if (j == 0)
+				free (dollar_split_arr[0]);
 			dollar_split_free(dollar_split_arr);
+			free(inp[parser->i + 1]);
+			inp[parser->i + 1] = parser->node->item;
 			return ;
 		}
 		add_last(cmd_list, parser->node);
