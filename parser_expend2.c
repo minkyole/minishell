@@ -70,8 +70,8 @@ t_node	*dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i)
 	int		j;
 
 	dollar_split_arr = ft_split(inp[i], ' ');
-	j = 0;
-	while (dollar_split_arr && dollar_split_arr[j])
+	j = -1;
+	while (dollar_split_arr && dollar_split_arr[++j])
 	{
 		node = make_new_node(dollar_split_arr[j]);
 		node -> type = brand_type_append_after(dollar_split_arr[j], *is_args);
@@ -81,7 +81,6 @@ t_node	*dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i)
 			return (node);
 		}
 		add_last(cmd_list, node);
-		++j;
 		if (node -> type == COMMAND || node -> type == BUILTIN)
 		{
 			*is_args = 1;
@@ -103,21 +102,12 @@ t_parser *parser, int j)
 	{
 		parser->node = make_new_node(dollar_split_arr[j]);
 		if (j == 0)
-		{
-			parser->node -> item = ft_strjoin(inp[parser->i], \
-			dollar_split_arr[j]);
-			free (inp[parser->i]);
-			inp[parser->i] = parser->node -> item;
-		}
+			first_dollar_expend_append(parser, dollar_split_arr, inp, j);
 		parser->node -> type = brand_type_append_after(dollar_split_arr[j], \
 		parser->is_args);
 		if (dollar_split_arr[j + 1] == NULL)
 		{
-			if (j == 0)
-				free (dollar_split_arr[0]);
-			dollar_split_free(dollar_split_arr);
-			free(inp[parser->i + 1]);
-			inp[parser->i + 1] = parser->node->item;
+			reset_arg(parser, dollar_split_arr, inp, j);
 			return ;
 		}
 		add_last(cmd_list, parser->node);

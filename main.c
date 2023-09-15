@@ -36,6 +36,11 @@ void	check_signal(void)
 		exit(130);
 }
 
+void	leaks(void)
+{
+	system("leaks minishell");
+}
+
 int	main(int argc, char **argv, char **env)
 {
 	t_linked_list	*cmd_list;
@@ -43,6 +48,7 @@ int	main(int argc, char **argv, char **env)
 	t_linked_list	*export_list;
 	char			*cmd;
 
+	atexit(leaks);
 	env_list = make_new_list();
 	export_list = make_new_list();
 	check_signal();
@@ -55,7 +61,6 @@ int	main(int argc, char **argv, char **env)
 			exit(0);
 		add_history(cmd);
 		cmd_list = parse_input(cmd, env_list);
-		print_all(cmd_list);
 		if (!cmd_list || cmd_list -> command_num == 0 || \
 		!is_valid_redirection_num(cmd_list))
 			continue ;

@@ -45,6 +45,18 @@ void	flag_start_set(t_parser *parser)
 	}
 }
 
+int	check_heredoc_append_inout_pipe_dollar(t_parser *parser, char *inp, \
+int **token_combine)
+{
+	if (cut_heredoc_append(parser, inp, token_combine))
+		return (1);
+	if (cut_in_out_pipe(inp[parser->i], parser, inp, token_combine))
+		return (1);
+	if (cut_dollar(parser, inp, token_combine))
+		return (1);
+	return (0);
+}
+
 char	**cut_character_array(char *inp, int **token_combine)
 {
 	t_parser	parser;
@@ -56,9 +68,7 @@ char	**cut_character_array(char *inp, int **token_combine)
 		cut_space_or_stock(&parser, inp, token_combine);
 		if (parser.i >= parser.len)
 			break ;
-		if (cut_heredoc_append(&parser, inp, token_combine) || \
-		cut_in_out_pipe(inp[parser.i], &parser, inp, token_combine) || \
-		cut_dollar(&parser, inp, token_combine))
+		if (check_heredoc_append_inout_pipe_dollar(&parser, inp, token_combine))
 			continue ;
 		else if (inp[parser.i] == '\'' || inp[parser.i] == '\"')
 		{

@@ -237,5 +237,11 @@ void			free_two_dimension_array_str(char **str);
 int				delete_first_not_free_item(t_linked_list *list);
 void			dollar_split_free(char **str);
 int				brand_type_with_exit_status(char **inp);
+void			first_dollar_expend_append(t_parser *parser, \
+char **dollar_split_arr, char **inp, int j);
+void			reset_arg(t_parser *parser, char **dollar_split_arr, \
+char **inp, int j);
+int				check_heredoc_append_inout_pipe_dollar(t_parser *parser, \
+char *inp, int **token_combine);
 int				g_exit_status;
 #endif
