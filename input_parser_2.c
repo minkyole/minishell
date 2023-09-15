@@ -81,7 +81,7 @@ int	count_word(char *str, int i, int count, int flag)
 			flag = 0;
 		}
 	}
-	if (flag == 2 || flag == 3)
-		return (-1);
+	if (i != 0 && count == 0)
+		count = 1;
 	return (count);
 }
