@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:38:35 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 21:51:25 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 22:05:45 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ t_linked_list *cmd_list, pid_t **pid_arr)
 	pipex->if_builtin = 0;
 	init_pipe(pipex);
 	*pid_arr = malloc(sizeof(pid_t) * (pipex->pipe_num + 1));
+	if (!*pid_arr)
+		error(0, NULL);
 }
 
 void	cmd_start(char **argv, t_linked_list *cmd_list, \
@@ -46,12 +48,21 @@ t_linked_list *env_list, t_linked_list *export_list)
 		if (pid_arr[pipex.num] == 0)
 			fork_process(&pipex, env, list);
 	}
-	pipex.num = -1;
 	close_pipe(&pipex, -1);
-	while (++pipex.num <= pipex.pipe_num)
-		waitpid(pid_arr[pipex.num], &g_exit_status, WUNTRACED);
+	wait_pid(&pipex, pid_arr);
 	g_exit_status = WEXITSTATUS(g_exit_status);
 	free_pipe(&pipex);
 	free(pid_arr);
 	free_two_dimension_array(env, env_list -> size);
+}
+
+void	wait_pid(t_pipex *pipex, pid_t *pid_arr)
+{
+	pipex -> num = 0;
+	while (pipex ->num <= pipex -> pipe_num)
+	{
+		if (waitpid(pid_arr[pipex -> num], &g_exit_status, WUNTRACED) == -1)
+			error(0, NULL);
+		pipex -> num += 1;
+	}	
 }

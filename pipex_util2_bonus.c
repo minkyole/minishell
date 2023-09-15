@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/22 22:47:00 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 21:58:29 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 21:09:26 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,8 @@ void	pipex_array_reset(t_pipex *pipex, t_linked_list *cmd_list)
 	free(pipex->cmd[i]);
 	free(pipex->cmd);
 	pipex->cmd = malloc((cmd_list->size + 1) * sizeof(char *));
+	if (!pipex -> cmd)
+		error(0, NULL);
 	i = 0;
 	node = cmd_list->head->next;
 	while (i < cmd_list->size)

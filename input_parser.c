@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:05 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/11 16:27:34 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/14 21:10:34 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ char	**cut_character_array(char *inp, int **token_combine)
 	t_parser	parser;
 
 	if (parser_init(&parser, inp, token_combine))
-		return (NULL);
+		error(0, NULL);
 	while (parser.i < parser.len)
 	{
 		cut_space_or_stock(&parser, inp, token_combine);
