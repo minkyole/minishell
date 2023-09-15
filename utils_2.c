@@ -68,6 +68,7 @@ t_linked_list	*parse_input(char *cmd, t_linked_list *env_list)
 	if (token == NULL)
 		return (NULL);
 	ret = parse_cmd(token, env_list, token_combine);
+	free(token);
 	free(token_combine);
 	return (ret);
 }

@@ -154,7 +154,7 @@ int				check_path(t_pipex *pipex);
 char			*where_command_in_path(t_pipex *pipex);
 void			fork_process(t_pipex *pipex, char **env, \
 t_linked_list *list[3]);
-void			free_pipe(t_pipex *pipex, pid_t **pid_arr);
+void			free_pipe(t_pipex *pipex);
 void			close_pipe(t_pipex *pipex, int flag);
 void			init_pipe(t_pipex *pipex);
 void			fork_start(t_pipex *pipex, char **env);
@@ -219,5 +219,8 @@ void			dollar_expend_append(char **inp, t_linked_list *cmd_list, \
 t_parser *parser, int j);
 void			redirection_check(t_node *node, t_linked_list *cmd_list);
 int				is_redirection_file(t_linked_list *cmd_list);
+void			free_two_dimension_array_str(char **str);
+int				delete_first_not_free_item(t_linked_list *list);
+void			dollar_split_free(char **str);
 int				g_exit_status;
 #endif

@@ -60,7 +60,7 @@ void	init_pipe(t_pipex *pipex)
 	}
 }
 
-void	free_pipe(t_pipex *pipex, pid_t **pid_arr)
+void	free_pipe(t_pipex *pipex)
 {
 	int	i;
 
@@ -70,7 +70,6 @@ void	free_pipe(t_pipex *pipex, pid_t **pid_arr)
 	while (++i < pipex->pipe_num)
 		free(pipex->fildes[i]);
 	free(pipex->fildes);
-	free(*pid_arr);
 }
 
 void	pipex_array_reset(t_pipex *pipex, t_linked_list *cmd_list)

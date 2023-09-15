@@ -20,6 +20,7 @@ void	delete_curr_node(t_linked_list *linked_list, t_node *node)
 	node -> prev -> next = node -> next;
 	node -> next -> prev = node -> prev;
 	linked_list -> size--;
+	free(tmp -> item);
 	free(tmp);
 }
 
@@ -33,9 +34,9 @@ void	delete_cmd_list(t_linked_list *linked_list)
 		delete_first(linked_list);
 		node = linked_list -> head -> next;
 	}
+	free(linked_list -> head);
 	free(linked_list -> here_doc_fd);
-	free_two_dimension_array(linked_list -> here_doc_name, \
-	linked_list -> here_doc_num);
+	free(linked_list);
 }
 
 void	add_after_curr_node(t_linked_list *linked_list, t_node *curr_node, \

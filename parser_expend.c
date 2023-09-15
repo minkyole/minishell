@@ -35,6 +35,8 @@ void	parser_init2(t_parser *parser)
 int	combine_token(t_parser *parser, char **inp, t_linked_list *env_list, \
 int *token_combine)
 {
+	char	*join_temp;
+
 	while (inp[parser->i + 1] && token_combine[parser->i] == \
 	token_combine[parser->i + 1])
 	{
@@ -47,8 +49,9 @@ int *token_combine)
 			parser->i++;
 			continue ;
 		}
-		parser->node -> item = ft_strjoin(parser->node -> \
-		item, inp[parser->i + 1]);
+		join_temp = ft_strjoin(parser->node->item, inp[parser->i + 1]);
+		free (parser->node->item);
+		parser->node->item = join_temp;
 		parser->node -> type = brand_type_append_after(parser->node->item, \
 		parser->is_args);
 		parser->i++;

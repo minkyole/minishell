@@ -76,7 +76,10 @@ t_node	*dollar_expend(char **inp, t_linked_list *cmd_list, int *is_args, int i)
 		node = make_new_node(dollar_split_arr[j]);
 		node -> type = brand_type_append_after(dollar_split_arr[j], *is_args);
 		if (dollar_split_arr[j + 1] == NULL)
+		{
+			free_two_dimension_array_str(dollar_split_arr);
 			return (node);
+		}
 		add_last(cmd_list, node);
 		++j;
 		if (node -> type == COMMAND || node -> type == BUILTIN)
@@ -108,7 +111,10 @@ t_parser *parser, int j)
 		parser->node -> type = brand_type_append_after(dollar_split_arr[j], \
 		parser->is_args);
 		if (dollar_split_arr[j + 1] == NULL)
+		{
+			dollar_split_free(dollar_split_arr);
 			return ;
+		}
 		add_last(cmd_list, parser->node);
 		if (parser->node -> type == COMMAND || parser->node -> type == BUILTIN)
 		{
@@ -116,6 +122,7 @@ t_parser *parser, int j)
 			cmd_list -> command_num += 1;
 		}
 	}
+	free_two_dimension_array_str(dollar_split_arr);
 	parser->node = make_new_node(inp[parser->i]);
 }
 

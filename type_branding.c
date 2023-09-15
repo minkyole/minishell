@@ -15,7 +15,11 @@
 int	brand_type_with_double_quote(char **inp, \
 t_linked_list *env_list, t_linked_list *cmd_list)
 {
-	*inp = ft_strtrim(*inp, "\"");
+	char	*temp;
+
+	temp = ft_strtrim(*inp, "\"");
+	free (*inp);
+	*inp = temp;
 	if (cmd_list -> head -> prev -> type != HERE_DOC)
 	{
 		if (!ft_strncmp(*inp, "$?", 3))
@@ -58,11 +62,20 @@ int	command_check(t_linked_list *cmd_list, int is_args, char **inp)
 	return (COMMAND);
 }
 
+void	brand_type_with_single_quote(char **inp)
+{
+	char	*temp;
+	
+	temp = ft_strtrim(*inp, "\'");
+	free(*inp);
+	*inp = temp;
+}
+
 int	brand_type(char **inp, int is_args, \
 t_linked_list *env_list, t_linked_list *cmd_list)
 {
 	if (*inp[0] == '\'')
-		*inp = ft_strtrim(*inp, "\'");
+		brand_type_with_single_quote(inp);
 	else if (*inp[0] == '\"')
 		brand_type_with_double_quote(inp, env_list, cmd_list);
 	else if (!ft_strncmp(*inp, "|", 1))

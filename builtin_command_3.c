@@ -65,7 +65,7 @@ int	ft_pwd(t_linked_list *linked_list)
 		delete_first(linked_list);
 	}
 	while (!(node == linked_list -> head || node -> type == PIPE))
-	{
+	{;
 		delete_first(linked_list);
 		node = linked_list -> head -> next;
 	}

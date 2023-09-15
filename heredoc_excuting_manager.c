@@ -39,15 +39,12 @@ void	here_doc_input(t_linked_list *cmd_list, int cnt, t_node *limiter_node)
 {
 	int		i;
 	char	*id;
-	char	*tmp;
 
 	i = 0;
 	while (1)
 	{
 		id = ft_itoa(i);
-		tmp = ft_strjoin("minishell_heredoc", id);
-		cmd_list -> here_doc_name[cnt] = ft_strjoin ("/tmp/", tmp);
-		free (tmp);
+		cmd_list -> here_doc_name[cnt] = ft_strjoin ("/tmp/minishell_heredoc", id);
 		free(id);
 		if (access(cmd_list -> here_doc_name[cnt], F_OK) != 0)
 			break ;
@@ -72,6 +69,7 @@ void	unlink_here_doc(t_linked_list *cmd_list, int num)
 		unlink(cmd_list -> here_doc_name[i]);
 		++i;
 	}
+	free(cmd_list->here_doc_name);
 }
 
 int	is_redirecting_file(int type, t_linked_list *cmd_list, int cnt)
@@ -91,7 +89,7 @@ int	here_doc_check(t_linked_list *cmd_list)
 	int		cnt;
 
 	cmd_list -> here_doc_name = malloc (sizeof(char *) * \
-	cmd_list -> here_doc_num);
+	(cmd_list -> here_doc_num));
 	cmd_list -> here_doc_fd = malloc (sizeof (int) * cmd_list -> here_doc_num);
 	node = cmd_list -> head -> next;
 	cnt = 0;

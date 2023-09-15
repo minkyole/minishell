@@ -39,6 +39,7 @@ int	delete_first(t_linked_list *list)
 	node_saver = head -> next;
 	head -> next -> next -> prev = head;
 	head -> next = head -> next -> next;
+	free(node_saver->item);
 	free(node_saver);
 	list -> size -= 1;
 	return (1);
@@ -71,7 +72,7 @@ void	delete_all(t_linked_list *list)
 	node = list -> head -> next;
 	while (node != list -> head)
 	{
-		delete_first(list);
+		delete_first_not_free_item(list);
 		node = list -> head -> next;
 	}
 	free(list -> head);

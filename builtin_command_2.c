@@ -55,6 +55,7 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 		return (g_exit_status);
 	}
 	print_cd_error_message(node);
+	free(node -> item);
 	delete_nodes(cmd_list);
 	return (g_exit_status);
 }
