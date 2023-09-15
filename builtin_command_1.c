@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/15 19:40:18 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/15 19:48:07 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ t_linked_list *export_list, t_node *node)
 			find_environ(export_list, node -> item, 1))
 				break ;
 			tmp = make_new_node(0);
-			tmp -> key = node -> item;
+			tmp -> key = ft_strdup(node -> item);
 			add_last(export_list, tmp);
 			node = node -> next;
 		}
