@@ -55,11 +55,10 @@ int	main(int argc, char **argv, char **env)
 			exit(0);
 		add_history(cmd);
 		cmd_list = parse_input(cmd, env_list);
-		if (!cmd_list || cmd_list -> command_num == 0 || \
-		!is_valid_redirection_num(cmd_list))
+		if (!cmd_list || !is_valid_redirection_num(cmd_list) || \
+		cmd_list -> command_num == 0)
 			continue ;
-		if ((!excute_command(argv, cmd_list, env_list, export_list)))
-			continue ;
+		excute_command(argv, cmd_list, env_list, export_list);
 	}
 	exit (0);
 }

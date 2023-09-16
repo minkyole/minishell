@@ -71,6 +71,7 @@ typedef struct s_linked_list
 	int		redirection_num;
 	int		redirection_file_num;
 	int		here_doc_num;
+	int		pipe_num;
 	char	**here_doc_name;
 	int		*here_doc_fd;
 }	t_linked_list;
@@ -91,6 +92,7 @@ typedef struct s_pipex
 	int		stat_loc;
 	int		here_doc;
 	int		if_builtin;
+	int		path_vaild;
 }	t_pipex;
 
 typedef struct s_parser
@@ -186,7 +188,7 @@ void			find_redirection(t_linked_list *cmd_list, t_pipex *pipex);
 void			here_doc_input(t_linked_list *cmd_list, int cnt, \
 t_node *limiter_node);
 char			**convert_linked_list_to_array(t_linked_list *linked_list);
-void			delete_cmd_list(t_linked_list *linked_list);
+void			delete_cmd_list(t_linked_list *linked_list, int flag);
 void			add_after_curr_node(t_linked_list *linked_list, \
 t_node *curr_node, char *new_item);
 void			print_environ(t_linked_list *linked_list);
@@ -205,7 +207,7 @@ void			bulitin_find_redirection(t_linked_list *cmd_list);
 int				check_argc(int argc);
 int				is_valid_redirection_num(t_linked_list *cmd_list);
 void			hide_ctrl_char(void);
-int				here_doc_check(t_linked_list *cmd_list);
+void			here_doc_check(t_linked_list *cmd_list);
 void			unlink_here_doc(t_linked_list *cmd_list, int num);
 void			parse_envp(char **env, t_linked_list *env_list);
 t_linked_list	*parse_input(char *cmd, t_linked_list *env_list);
@@ -220,7 +222,6 @@ int *is_args, int i);
 void			dollar_expend_append(char **inp, t_linked_list *cmd_list, \
 t_parser *parser, int j);
 void			redirection_check(t_node *node, t_linked_list *cmd_list);
-int				is_redirection_file(t_linked_list *cmd_list);
 int				check_validate(int argc);
 void			set_export_and_env_list(t_linked_list *export_list, \
 t_linked_list *env_list, char **env);
@@ -229,7 +230,7 @@ t_linked_list *env_list, char **env);
 int				is_only_include_alpha(char *inp, int is_export);
 int				add_env_node_to_list(char *env, \
 t_linked_list *export_list, t_linked_list *env_list);
-int				excute_command(char **argv, t_linked_list *cmd_list, \
+void			excute_command(char **argv, t_linked_list *cmd_list, \
 t_linked_list *env_list, t_linked_list *export_list);
 t_node			*find_node_by_idx(t_linked_list *export_list, int idx);
 void			wait_pid(t_pipex *pipex, pid_t *pid_arr);
@@ -248,4 +249,6 @@ int				command_check(t_linked_list *cmd_list, int is_args, char **inp);
 int				g_exit_status;
 t_node			*make_env_node_2(char *key, char *value);
 void			check_middle(char *inp, int i, int is_export);
+int				is_redirection_file(t_linked_list *cmd_list);
+char			*check_command_is_invaild(t_pipex *pipex);
 #endif
