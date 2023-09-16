@@ -57,7 +57,7 @@ void	here_doc_input(t_linked_list *cmd_list, int cnt, t_node *limiter_node)
 	receive_heredoc_input(limiter_node, cnt, cmd_list);
 	close (cmd_list -> here_doc_fd[cnt]);
 	free (limiter_node -> item);
-	limiter_node -> item = cmd_list -> here_doc_name[cnt];
+	limiter_node -> item = ft_strdup(cmd_list -> here_doc_name[cnt]);
 }
 
 void	unlink_here_doc(t_linked_list *cmd_list, int num)
@@ -69,6 +69,7 @@ void	unlink_here_doc(t_linked_list *cmd_list, int num)
 	{
 		if (unlink(cmd_list -> here_doc_name[i]) == -1)
 			error(0, NULL);
+		free(cmd_list -> here_doc_name[i]);
 		++i;
 	}
 	free(cmd_list->here_doc_name);

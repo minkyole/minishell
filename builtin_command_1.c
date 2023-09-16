@@ -71,6 +71,7 @@ t_linked_list *export_list)
 int	ft_export(t_linked_list *linked_list, t_linked_list *env_list, \
 t_linked_list *export_list, t_node *node)
 {
+	g_exit_status = 0;
 	delete_first(linked_list);
 	if (check_if_export_args_is_one(linked_list, export_list))
 		return (g_exit_status);
