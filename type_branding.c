@@ -72,7 +72,10 @@ t_linked_list *env_list, t_linked_list *cmd_list)
 	else if (*inp[0] == '\"')
 		brand_type_with_double_quote(inp, env_list, cmd_list);
 	else if (!ft_strncmp(*inp, "|", 1))
+	{
+		cmd_list->pipe_num++;
 		return (PIPE);
+	}
 	else if (!ft_strncmp(*inp, "<<", 2))
 		return (HERE_DOC);
 	else if (!ft_strncmp(*inp, ">>", 2))

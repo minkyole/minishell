@@ -71,6 +71,7 @@ typedef struct s_linked_list
 	int		redirection_num;
 	int		redirection_file_num;
 	int		here_doc_num;
+	int		pipe_num;
 	char	**here_doc_name;
 	int		*here_doc_fd;
 }	t_linked_list;

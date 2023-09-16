@@ -30,6 +30,7 @@ t_linked_list	*make_new_list(void)
 	list -> here_doc_num = 0;
 	list -> redirection_num = 0;
 	list -> redirection_file_num = 0;
+	list -> pipe_num = 0;
 	return (list);
 }
 

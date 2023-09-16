@@ -72,7 +72,8 @@ t_linked_list	*parse_input(char *cmd, t_linked_list *env_list)
 
 int	is_valid_redirection_num(t_linked_list *cmd_list)
 {
-	if (cmd_list -> redirection_num != cmd_list -> redirection_file_num)
+	if (cmd_list -> redirection_num != cmd_list -> redirection_file_num || \
+	cmd_list->command_num != cmd_list->pipe_num + 1)
 	{
 		ft_putstr_fd("syntax error\n", 2);
 		g_exit_status = 127;
