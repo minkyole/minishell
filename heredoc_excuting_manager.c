@@ -74,18 +74,7 @@ void	unlink_here_doc(t_linked_list *cmd_list, int num)
 	free(cmd_list->here_doc_name);
 }
 
-int	is_redirecting_file(int type, t_linked_list *cmd_list, int cnt)
-{
-	if (type != REDIRECTING_FILE)
-	{
-		ft_putstr_fd("mongshell : syntax error redirection\n", 2);
-		unlink_here_doc (cmd_list, cnt);
-		return (0);
-	}
-	return (1);
-}
-
-int	here_doc_check(t_linked_list *cmd_list)
+void	here_doc_check(t_linked_list *cmd_list)
 {
 	t_node	*node;
 	int		cnt;
@@ -99,8 +88,6 @@ int	here_doc_check(t_linked_list *cmd_list)
 	{
 		if (node -> type == HERE_DOC)
 		{
-			if (!is_redirecting_file(node -> next -> type, cmd_list, cnt))
-				return (1);
 			here_doc_input(cmd_list, cnt, node -> next);
 			free(node -> item);
 			node -> item = ft_strdup("<");
@@ -110,5 +97,4 @@ int	here_doc_check(t_linked_list *cmd_list)
 		}
 		node = node -> next;
 	}
-	return (0);
 }

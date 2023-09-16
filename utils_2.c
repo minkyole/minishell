@@ -77,6 +77,7 @@ int	is_valid_redirection_num(t_linked_list *cmd_list)
 	{
 		ft_putstr_fd("syntax error\n", 2);
 		g_exit_status = 127;
+		delete_cmd_list(cmd_list, 0);
 		return (0);
 	}
 	return (1);

@@ -24,7 +24,7 @@ void	delete_curr_node(t_linked_list *linked_list, t_node *node)
 	free(tmp);
 }
 
-void	delete_cmd_list(t_linked_list *linked_list)
+void	delete_cmd_list(t_linked_list *linked_list, int flag)
 {
 	t_node	*node;
 
@@ -35,7 +35,8 @@ void	delete_cmd_list(t_linked_list *linked_list)
 		node = linked_list -> head -> next;
 	}
 	free(linked_list -> head);
-	free(linked_list -> here_doc_fd);
+	if (flag == 1)
+		free(linked_list -> here_doc_fd);
 	free(linked_list);
 }
 

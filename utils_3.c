@@ -65,14 +65,13 @@ t_linked_list *env_list, t_linked_list *export_list)
 
 	builtin = check_builtin(cmd_list);
 	arrange_export_list(export_list);
-	if (here_doc_check(cmd_list) == 1)
-		return (0);
+	here_doc_check(cmd_list);
 	if (builtin && cmd_list->command_num == 1)
 		start_builtin(cmd_list, env_list, export_list, builtin);
 	else
 		cmd_start (argv, cmd_list, env_list, export_list);
 	unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
-	delete_cmd_list(cmd_list);
+	delete_cmd_list(cmd_list, 1);
 	return (1);
 }
 
