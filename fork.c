@@ -47,7 +47,7 @@ t_linked_list *cur_list, char ***return_arr)
 	temp2 = temp;
 	i = 0;
 	j = -1;
-	while (temp2 != (*cmd_list)->head && temp2->type != 6)
+	while (temp2 != (*cmd_list)->head && temp2->type != PIPE)
 	{
 		temp3 = make_new_node(temp2 -> item);
 		temp3 -> type = temp2 -> type;
