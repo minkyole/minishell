@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 15:39:03 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 16:38:48 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,21 +71,19 @@ t_linked_list *export_list)
 int	ft_export(t_linked_list *linked_list, t_linked_list *env_list, \
 t_linked_list *export_list, t_node *node)
 {
-	char	*env;
-
 	delete_first(linked_list);
 	if (check_if_export_args_is_one(linked_list, export_list))
 		return (g_exit_status);
 	node = linked_list -> head -> next;
 	while (!(node == linked_list -> head || node -> type == PIPE))
 	{
-		env = get_first(linked_list);
-		if (!ft_strchr(env, '='))
+		if (!ft_strchr(get_first(linked_list), '='))
 		{
 			if (!is_only_include_alpha(node -> item, 1) || \
 			find_environ(export_list, node -> item, 1))
 			{
-				node = node -> next;
+				delete_first(linked_list);
+				node = linked_list -> head -> next;
 				continue ;
 			}
 			add_last(export_list, make_env_node_2(ft_strdup(node -> item), 0));

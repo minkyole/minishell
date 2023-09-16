@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 15:21:28 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 16:25:46 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,15 +97,16 @@ t_linked_list *export_list)
 	while (!(node == cmd_list -> head || node -> type == PIPE))
 	{
 		target = find_environ(export_list, node -> item, 1);
-		if (!is_only_include_alpha(node -> item, 0))
+		if (!node -> item || !is_only_include_alpha(node -> item, 0) || !target)
 		{
 			g_exit_status = 1;
-			node = node -> next;
+			delete_first(cmd_list);
+			node = cmd_list -> head -> next;
 			continue ;
 		}
 		delete_environ(env_list, target);
 		delete_environ(export_list, target);
-		node = node -> next;
+		node = cmd_list -> head -> next;
 	}
 	return (g_exit_status);
 }
