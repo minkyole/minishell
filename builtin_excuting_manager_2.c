@@ -22,7 +22,7 @@ void	bulitin_find_redirection(t_linked_list *cmd_list)
 		if (node -> type == REDIRECTING_INPUT || node -> type == \
 		REDIRECTING_APPEND_OUTPUT || node -> type == REDIRECTING_OUTPUT)
 		{
-			if (node -> type != REDIRECTING_FILE)
+			if (node -> next -> type != REDIRECTING_FILE)
 				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
 			if (node -> type == REDIRECTING_INPUT)
 				bulitin_set_redirection(1, node->next->item);
