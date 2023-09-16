@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/15 16:34:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/15 20:32:56 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 20:38:18 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,15 @@ t_node	*make_env_node_2(char *key, char *value)
 	node = make_new_node(value);
 	node -> key = key;
 	return (node);
+}
+
+void	delete_while_encounter_head(t_linked_list *linked_list, t_node *node)
+{
+	g_exit_status = 1;
+	printf("mongshell: exit: too many arguments\n");
+	while (node != linked_list -> head)
+	{
+		delete_first(linked_list);
+		node = linked_list -> head -> next;
+	}
 }
