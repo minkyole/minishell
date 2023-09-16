@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/14 15:56:58 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 15:37:50 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 16:10:37 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,36 +34,24 @@ void	delete_nodes(t_linked_list *cmd_list)
 	}
 }
 
-int	is_only_include_alpha(char *inp, int is_export)
+void	check_middle(char *inp, int i, int is_export)
 {
-	int	i;
-
-	i = -1;
-	if (!ft_isalpha(*inp))
+	if (is_export)
 	{
-		if (is_export)
-			printf("mongshell: export: '%s': not a valid identifier\n", inp);
-		else
-			printf("mongshell: unset: '%s': not a valid identifier\n", inp);
-		g_exit_status = 1;
-		return (0);
-	}
-	while (inp[++i])
-	{
-		if (!(ft_isdigit(inp[i]) || ft_isalpha(inp[i])))
+		if (inp[i] != '=')
 		{
-			if (is_export)
-				printf("mongshell: export: '%s': not a valid identifier\n", inp);
-			else
-				printf("mongshell: unset: '%s': not a valid identifier\n", inp);
+			printf("mongshell: export: '%s': not a valid identifier\n", inp);
 			g_exit_status = 1;
-			return (0);
 		}
 	}
-	return (1);
+	else
+	{
+		printf("mongshell: unset: '%s': not a valid identifier\n", inp);
+		g_exit_status = 1;
+	}
 }
 
-int	 excute_command(char **argv, t_linked_list *cmd_list, \
+int	excute_command(char **argv, t_linked_list *cmd_list, \
 t_linked_list *env_list, t_linked_list *export_list)
 {
 	int	builtin;
