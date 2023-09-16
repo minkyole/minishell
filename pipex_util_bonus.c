@@ -65,6 +65,8 @@ int	check_path(t_pipex *pipex)
 	int	j;
 
 	i = 0;
+	if (pipex->env == NULL)
+		return (-1);
 	while (pipex->env[i])
 	{
 		j = 0;
@@ -73,9 +75,13 @@ int	check_path(t_pipex *pipex)
 		if (pipex->env[i][0] == 'P' && pipex->env[i][1] == 'A' && \
 		pipex->env[i][2] == 'T' && pipex->env[i][3] == 'H' && \
 		pipex->env[i][4] == '=')
+		{
+			pipex->path_vaild = 1;
 			return (i);
+		}
 		i++;
 	}
+	pipex->path_vaild = 0;
 	return (-1);
 }
 
@@ -111,6 +117,8 @@ char	*where_command_in_path(t_pipex *pipex)
 	char	*path_temp2;
 
 	i = 0;
+	if (pipex->path_vaild == 0)
+		return (check_command_is_invaild(pipex));
 	if (check_cmd_is_path(pipex))
 		return (pipex->cmd[0]);
 	while (pipex->env[i])

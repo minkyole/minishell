@@ -21,6 +21,7 @@ t_linked_list *cmd_list, pid_t **pid_arr)
 	pipex->pipe_num = cmd_list->command_num - 1;
 	pipex->here_doc = 0;
 	pipex->if_builtin = 0;
+	pipex->path_vaild = 1;
 	init_pipe(pipex);
 	*pid_arr = malloc(sizeof(pid_t) * (pipex->pipe_num + 1));
 	if (!*pid_arr)

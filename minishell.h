@@ -92,6 +92,7 @@ typedef struct s_pipex
 	int		stat_loc;
 	int		here_doc;
 	int		if_builtin;
+	int		path_vaild;
 }	t_pipex;
 
 typedef struct s_parser
@@ -247,4 +248,6 @@ char *inp, int **token_combine);
 int				command_check(t_linked_list *cmd_list, int is_args, char **inp);
 int				g_exit_status;
 t_node			*make_env_node_2(char *key, char *value);
+int				is_redirection_file(t_linked_list *cmd_list);
+char			*check_command_is_invaild(t_pipex *pipex);
 #endif
