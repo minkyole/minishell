@@ -85,7 +85,7 @@ t_linked_list *env_list, t_linked_list *cmd_list)
 	else if (!ft_strncmp(*inp, ">", 1))
 		return (REDIRECTING_OUTPUT);
 	else if (!ft_strncmp(*inp, "$?", 3))
-		brand_type_with_exit_status(inp);
+		brand_type_with_exit_status(inp, cmd_list);
 	else if (cmd_list -> head -> prev -> type != HERE_DOC \
 	&& dollar_expend_in_double_quote(inp, env_list, 0, 0))
 		return (DOLLAR);
