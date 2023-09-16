@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/15 20:34:37 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 15:39:03 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,28 +73,28 @@ t_linked_list *export_list, t_node *node)
 {
 	char	*env;
 
-	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "export", 7))
-		delete_first(linked_list);
+	delete_first(linked_list);
 	if (check_if_export_args_is_one(linked_list, export_list))
 		return (g_exit_status);
-	env = get_first(linked_list);
-	if (!ft_strchr(env, '='))
+	node = linked_list -> head -> next;
+	while (!(node == linked_list -> head || node -> type == PIPE))
 	{
-		node = linked_list -> head -> next;
-		while (!(node == linked_list -> head || node -> type == PIPE))
+		env = get_first(linked_list);
+		if (!ft_strchr(env, '='))
 		{
-			if (!is_only_include_alpha(node -> item) || \
+			if (!is_only_include_alpha(node -> item, 1) || \
 			find_environ(export_list, node -> item, 1))
 			{
 				node = node -> next;
 				continue ;
 			}
 			add_last(export_list, make_env_node_2(ft_strdup(node -> item), 0));
-			node = node -> next;
 		}
-		return (g_exit_status);
+		else
+			add_env_node_to_list(get_first(linked_list), export_list, env_list);
+		delete_first(linked_list);
+		node = linked_list -> head -> next;
 	}
-	add_env_node_to_list(get_first(linked_list), export_list, env_list);
 	return (g_exit_status);
 }
 
@@ -104,7 +104,7 @@ t_linked_list *export_list, t_linked_list *env_list)
 	t_node	*node;
 
 	node = make_new_env_node(env, export_list);
-	if (!is_only_include_alpha(node -> key))
+	if (!is_only_include_alpha(node -> key, 1))
 	{
 		free(node -> key);
 		free(node -> item);

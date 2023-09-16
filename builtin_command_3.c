@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 21:31:41 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 17:11:21 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 16:10:55 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,4 +71,29 @@ int	ft_pwd(t_linked_list *linked_list)
 	}
 	printf("%s\n", getcwd(cwd, sizeof (cwd)));
 	return (g_exit_status);
+}
+
+int	is_only_include_alpha(char *inp, int is_export)
+{
+	int	i;
+
+	i = -1;
+	if (!ft_isalpha(*inp))
+	{
+		if (is_export)
+			printf("mongshell: export: '%s': not a valid identifier\n", inp);
+		else
+			printf("mongshell: unset: '%s': not a valid identifier\n", inp);
+		g_exit_status = 1;
+		return (0);
+	}
+	while (inp[++i])
+	{
+		if (!(ft_isdigit(inp[i]) || ft_isalpha(inp[i])))
+		{
+			check_middle(inp, i, is_export);
+			return (0);
+		}
+	}
+	return (1);
 }
