@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/15 20:32:12 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 15:22:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -226,7 +226,7 @@ void			set_export_and_env_list(t_linked_list *export_list, \
 t_linked_list *env_list, char **env);
 void			set_export_and_env_list(t_linked_list *export_list, \
 t_linked_list *env_list, char **env);
-int				is_only_include_alpha(char *inp);
+int				is_only_include_alpha(char *inp, int is_export);
 int				add_env_node_to_list(char *env, \
 t_linked_list *export_list, t_linked_list *env_list);
 int				excute_command(char **argv, t_linked_list *cmd_list, \

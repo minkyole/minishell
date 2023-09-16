@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 22:30:25 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 15:21:28 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,6 @@ int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
 int	ft_unset(t_linked_list *cmd_list, t_linked_list *env_list, \
 t_linked_list *export_list)
 {
-	int		g_exit_status;
 	char	*target;
 	t_node	*node;
 
@@ -95,19 +94,19 @@ t_linked_list *export_list)
 	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "unset", 6))
 		delete_first(cmd_list);
 	node = cmd_list -> head -> next;
-	if (node == cmd_list -> head || node -> type == PIPE)
+	while (!(node == cmd_list -> head || node -> type == PIPE))
 	{
-		g_exit_status = 1;
-		return (g_exit_status);
+		target = find_environ(export_list, node -> item, 1);
+		if (!is_only_include_alpha(node -> item, 0))
+		{
+			g_exit_status = 1;
+			node = node -> next;
+			continue ;
+		}
+		delete_environ(env_list, target);
+		delete_environ(export_list, target);
+		node = node -> next;
 	}
-	target = find_environ(export_list, node -> item, 1);
-	if (!target)
-	{
-		g_exit_status = 1;
-		return (g_exit_status);
-	}
-	delete_environ(env_list, target);
-	delete_environ(export_list, target);
 	return (g_exit_status);
 }
 
