@@ -238,7 +238,8 @@ void			check_exit_args(t_node *node);
 void			free_two_dimension_array_str(char **str);
 int				delete_first_not_free_item(t_linked_list *list);
 void			dollar_split_free(char **str);
-void			brand_type_with_exit_status(char **inp, t_linked_list *cmd_list);
+void			brand_type_with_exit_status(char **inp, \
+t_linked_list *cmd_list);
 void			first_dollar_expend_append(t_parser *parser, \
 char **dollar_split_arr, char **inp, int j);
 void			reset_arg(t_parser *parser, char **dollar_split_arr, \

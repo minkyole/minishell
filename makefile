@@ -11,7 +11,7 @@
 # **************************************************************************** #
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g3
+CFLAGS = -Wall -Wextra -Werror
 NAME = minishell
 LIBFT = ./libft/libft.a
 LIBFT_DIR = libft
