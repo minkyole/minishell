@@ -58,7 +58,7 @@ int	is_only_include_alpha(char *inp)
 	return (1);
 }
 
-int	excute_command(char **argv, t_linked_list *cmd_list, \
+void	excute_command(char **argv, t_linked_list *cmd_list, \
 t_linked_list *env_list, t_linked_list *export_list)
 {
 	int	builtin;
@@ -72,7 +72,6 @@ t_linked_list *env_list, t_linked_list *export_list)
 		cmd_start (argv, cmd_list, env_list, export_list);
 	unlink_here_doc(cmd_list, cmd_list -> here_doc_num);
 	delete_cmd_list(cmd_list, 1);
-	return (1);
 }
 
 void	free_two_dimension_array_str(char **str)

@@ -229,7 +229,7 @@ t_linked_list *env_list, char **env);
 int				is_only_include_alpha(char *inp);
 int				add_env_node_to_list(char *env, \
 t_linked_list *export_list, t_linked_list *env_list);
-int				excute_command(char **argv, t_linked_list *cmd_list, \
+void			excute_command(char **argv, t_linked_list *cmd_list, \
 t_linked_list *env_list, t_linked_list *export_list);
 t_node			*find_node_by_idx(t_linked_list *export_list, int idx);
 void			wait_pid(t_pipex *pipex, pid_t *pid_arr);
