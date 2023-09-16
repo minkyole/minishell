@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 16:25:46 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 20:40:01 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,15 +117,15 @@ int	ft_exit(t_linked_list *linked_list)
 	int		i;
 
 	i = -1;
-	node = linked_list -> head -> next;
-	if (node -> type == BUILTIN && !ft_strncmp(node -> item, "exit", 5))
-	{
-		node = node -> next;
-		delete_first(linked_list);
-	}
+	delete_first(linked_list);
 	node = linked_list -> head -> next;
 	if (node -> type == ARGS)
 	{
+		if (node -> next -> type == ARGS)
+		{
+			delete_while_encounter_head(linked_list, node);
+			return (g_exit_status);
+		}
 		while (node -> item[++i])
 		{
 			if (!ft_isdigit(node -> item[i]))
