@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 21:31:41 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 16:10:55 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 20:55:50 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int	is_only_include_alpha(char *inp, int is_export)
 {
 	int	i;
 
-	i = -1;
+	i = 0;
 	if (!ft_isalpha(*inp))
 	{
 		if (is_export)

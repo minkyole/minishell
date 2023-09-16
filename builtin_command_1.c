@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 16:38:48 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 20:54:06 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,12 @@ t_linked_list *export_list, t_linked_list *env_list)
 {
 	t_node	*node;
 
+	if (*env == '=')
+	{
+		printf("mongshell: export: '%s': not a valid identifier\n", env);
+		g_exit_status = 1;
+		return (0);
+	}
 	node = make_new_env_node(env, export_list);
 	if (!is_only_include_alpha(node -> key, 1))
 	{
