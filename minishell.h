@@ -236,7 +236,6 @@ t_node			*find_node_by_idx(t_linked_list *export_list, int idx);
 void			wait_pid(t_pipex *pipex, pid_t *pid_arr);
 void			check_exit_args(t_node *node);
 void			free_two_dimension_array_str(char **str);
-int				delete_first_not_free_item(t_linked_list *list);
 void			dollar_split_free(char **str);
 void			brand_type_with_exit_status(char **inp, \
 t_linked_list *cmd_list);
@@ -257,5 +256,7 @@ void			delete_export_env(t_linked_list *export_list, \
 t_linked_list *env_list, char *key);
 void			handle_sigint_while_cat(int signum);
 int				calc_equal_to_end(char *env);
+void			print_exit_error(t_node *node);
+int				delete_first_not_free_item(t_linked_list *list);
 extern int				g_exit_status;
 #endif

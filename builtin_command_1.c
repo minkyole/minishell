@@ -108,7 +108,9 @@ t_linked_list *export_list, t_linked_list *env_list)
 
 	if (*env == '=')
 	{
-		printf("mongshell: export: '%s': not a valid identifier\n", env);
+		ft_putstr_fd("mongshell: export: \'", STDERR);
+		ft_putstr_fd(env, STDERR);
+		ft_putstr_fd("\': not a valid identifier\n", STDERR);
 		g_exit_status = 1;
 		return (0);
 	}

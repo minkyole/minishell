@@ -42,13 +42,17 @@ void	check_middle(char *inp, int i, int is_export)
 	{
 		if (inp[i] != '=')
 		{
-			printf("mongshell: export: '%s': not a valid identifier\n", inp);
+			ft_putstr_fd("mongshell: export: \'", STDERR);
+			ft_putstr_fd(inp, STDERR);
+			ft_putstr_fd("\': not a valid identifier\n", STDERR);
 			g_exit_status = 1;
 		}
 	}
 	else
 	{
-		printf("mongshell: unset: '%s': not a valid identifier\n", inp);
+		ft_putstr_fd("mongshell: unset: \'", STDERR);
+		ft_putstr_fd(inp, STDERR);
+		ft_putstr_fd("\': not a valid identifier\n", STDERR);
 		g_exit_status = 1;
 	}
 }

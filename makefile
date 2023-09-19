@@ -20,7 +20,7 @@ READLINE_DIR = /usr/local/lib
 READLINE_INCLUDE = /usr/local/include/readline
 SRCS = utils_3.c main.c circular_doubly_linked_list_1.c circular_doubly_linked_list_2.c utils.c input_parser.c input_parser_2.c pipex.c utils_2.c builtin_excuting_manager_1.c \
 pipex_util.c pipex_util2.c pipex_util3.c fork.c builtin_command_1.c environ_manager.c builtin_command_2.c execve.c parser_expend.c builtin_command_3.c circular_doubly_linked_list_3.c \
-builtin_excuting_manager_2.c heredoc_excuting_manager.c type_branding.c environ_manager_2.c parser_cut.c parser_cut2.c parser_expend2.c type_branding2.c utils_3.c circular_doubly_linked_list_4.c \
+builtin_excuting_manager_2.c heredoc_excuting_manager.c type_branding.c environ_manager_2.c parser_cut.c parser_cut2.c parser_expend2.c type_branding2.c utils_3.c utils_5.c \
 utils_4.c parser_expend3.c
 OBJS = $(SRCS:.c=.o)
 

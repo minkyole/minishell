@@ -67,7 +67,7 @@ int	count_word(char *str, int i, int count, int flag)
 		if (str[i + 1] != '\0' && str[i + 2] != '\0' && \
 		(!(ft_memcmp(&str[i], ">>>", 3)) || !ft_memcmp(&str[i], "<<<", 3)))
 		{
-			ft_putstr_fd("redirection input error\n", 2);
+			ft_putstr_fd("redirection input error\n", STDERR);
 			return (0);
 		}
 		if (check_quote(&flag, str, &i, &count))

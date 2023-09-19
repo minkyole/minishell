@@ -83,9 +83,11 @@ int	is_only_include_alpha(char *inp, int is_export)
 	if (!ft_isalpha(*inp))
 	{
 		if (is_export)
-			printf("mongshell: export: '%s': not a valid identifier\n", inp);
+			ft_putstr_fd("mongshell: export: \'", STDERR);
 		else
-			printf("mongshell: unset: '%s': not a valid identifier\n", inp);
+			ft_putstr_fd("mongshell: unset: \'", STDERR);
+		ft_putstr_fd(inp, STDERR);
+		ft_putstr_fd("\': not a valid identifier\n", STDERR);
 		g_exit_status = 1;
 		return (0);
 	}

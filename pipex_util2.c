@@ -112,7 +112,7 @@ void	find_redirection(t_linked_list *cmd_list, t_pipex *pipex)
 		REDIRECTING_APPEND_OUTPUT || node -> type == REDIRECTING_OUTPUT)
 		{
 			if (node -> next -> type != REDIRECTING_FILE)
-				ft_putstr_fd("mongshell : redirection syntax error\n", 2);
+				ft_putstr_fd("mongshell : redirection syntax error\n", STDERR);
 			if (node -> type == REDIRECTING_INPUT)
 				set_redirection(pipex, 1, node->next->item);
 			else if (node -> type == REDIRECTING_APPEND_OUTPUT)

@@ -21,7 +21,9 @@ void	print_cd_error_message(t_node *node)
 
 	if (stat(node -> item, &file_info) == 0 && S_ISREG(file_info.st_mode))
 	{
-		printf("mongshell: cd: %s: Not a directory\n", node -> item);
+		ft_putstr_fd("mongshell: cd: ", STDERR);
+		ft_putstr_fd(node -> item, STDERR);
+		ft_putstr_fd(": Not a directory\n", STDERR);
 		g_exit_status = 1;
 	}
 	else
@@ -29,8 +31,9 @@ void	print_cd_error_message(t_node *node)
 		is_open_failed = chdir(node -> item);
 		if (is_open_failed == -1)
 		{
-			printf("mongshell: cd: %s: No such file or directory\n", \
-			node -> item);
+			ft_putstr_fd("mongshell: cd: ", STDERR);
+			ft_putstr_fd(node -> item, STDERR);
+			ft_putstr_fd(": No such file or directory\n", STDERR);
 			g_exit_status = 1;
 		}
 	}
@@ -49,7 +52,7 @@ int	ft_cd(t_linked_list *cmd_list, t_linked_list *env_list)
 	{
 		if (!find_environ(env_list, "HOME", 0))
 		{
-			printf("mongshell: cd: HOME not set\n");
+			ft_putstr_fd("mongshell: cd: HOME not set\n", STDERR);
 			g_exit_status = 1;
 			return (g_exit_status);
 		}
@@ -71,7 +74,9 @@ int	ft_env(t_linked_list *cmd_list, t_linked_list *env_list)
 	node = cmd_list -> head -> next;
 	while (!(node == cmd_list -> head || node -> type == PIPE))
 	{
-		printf("env: %s: No such file or directory\n", node -> item);
+		ft_putstr_fd("env: ", STDERR);
+		ft_putstr_fd(node -> item, STDERR);
+		ft_putstr_fd(": No such file or directory\n", STDERR);
 		g_exit_status = 127;
 		while (!(node == cmd_list -> head || node -> type == PIPE))
 		{
@@ -132,8 +137,7 @@ int	ft_exit(t_linked_list *linked_list)
 		{
 			if (!ft_isdigit(node -> item[i]))
 			{
-				printf("mongshell: exit: %s: numeric argument required\n", \
-				node -> item);
+				print_exit_error(node);
 				exit (255);
 			}
 		}

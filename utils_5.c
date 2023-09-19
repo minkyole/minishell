@@ -1,18 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   circular_doubly_linked_list_4.c                    :+:      :+:    :+:   */
+/*   utils_5.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
+/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/09/14 17:37:19 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/19 16:16:31 by minjeon2         ###   ########.fr       */
+/*   Created: 2023/09/19 21:32:58 by minkyole          #+#    #+#             */
+/*   Updated: 2023/09/19 21:32:59 by minkyole         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 int	g_exit_status;
+
+void	print_exit_error(t_node *node)
+{
+	ft_putstr_fd("mongshell: exit: ", STDERR);
+	ft_putstr_fd(node -> item, STDERR);
+	ft_putstr_fd(": numeric argument required\n", STDERR);
+}
 
 int	delete_first_not_free_item(t_linked_list *list)
 {

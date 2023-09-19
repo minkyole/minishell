@@ -41,7 +41,7 @@ t_node	*make_env_node_2(char *key, char *value)
 void	delete_while_encounter_head(t_linked_list *linked_list, t_node *node)
 {
 	g_exit_status = 1;
-	printf("mongshell: exit: too many arguments\n");
+	ft_putstr_fd("mongshell: exit: too many arguments\n", STDERR);
 	while (node != linked_list -> head)
 	{
 		delete_first(linked_list);
