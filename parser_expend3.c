@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parser_expend3.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/15 19:07:36 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/15 19:07:38 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:15 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	first_dollar_expend_append(t_parser *parser, char **dollar_split_arr, \
 char **inp, int j)

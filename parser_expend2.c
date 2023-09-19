@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parser_expend2.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 21:17:18 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 21:17:19 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:11 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	current_dollar_expend_in_double_quote(int start, int *i, \
 char **inp, t_linked_list *env_list)

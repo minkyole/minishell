@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:51:00 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 22:03:28 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:07 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	print_cd_error_message(t_node *node)
 {
@@ -137,5 +139,5 @@ int	ft_exit(t_linked_list *linked_list)
 		}
 		exit((int) ft_atoi(node -> item));
 	}
-	exit (0);
+	exit (g_exit_status);
 }

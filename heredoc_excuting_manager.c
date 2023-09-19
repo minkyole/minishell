@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 20:29:26 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 21:09:55 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:46 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	receive_heredoc_input(t_node *limiter_node, int cnt, \
 t_linked_list *cmd_list)

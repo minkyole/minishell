@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   input_parser_2.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 19:24:40 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/12 19:24:41 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:49 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 int	check_quote(int *flag, char *str, int *i, int *count)
 {

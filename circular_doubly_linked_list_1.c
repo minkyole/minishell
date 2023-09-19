@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/14 01:10:51 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 16:17:19 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:21 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 t_linked_list	*make_new_list(void)
 {

@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/22 22:46:40 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 16:03:09 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:43 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 t_node	*check_cur_command_builtin(t_linked_list **cmd_list, t_pipex *pipex)
 {

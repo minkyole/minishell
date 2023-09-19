@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 22:04:52 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 16:06:13 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:34 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 t_node	*make_new_envp_node(char *key, char *item)
 {

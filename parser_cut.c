@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parser_cut.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 21:14:00 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 21:14:01 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:00 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 char	*cut_character_single_quote(int *i, char *inp, int k, int j)
 {

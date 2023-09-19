@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parser_cut2.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 21:15:43 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 21:15:44 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:03 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	cut_space_or_stock(t_parser *parser, char *inp, int **token_combine)
 {

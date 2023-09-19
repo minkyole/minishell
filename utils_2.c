@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 20:39:06 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 21:28:11 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:44 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	mongshell_image_print(void)
 {

@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 22:48:25 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 18:09:33 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	handle_sigint(int signum)
 {
@@ -18,14 +20,13 @@ void	handle_sigint(int signum)
 	rl_on_new_line();
 	printf("\n");
 	rl_replace_line("", 0);
-	rl_redisplay();
 	return ;
 }
 
 void	handle_sigquit(int signum)
 {
 	if (signum == SIGQUIT)
-		exit(0);
+		return ;
 }
 
 void	check_signal(void)
@@ -50,7 +51,7 @@ int	main(int argc, char **argv, char **env)
 	check_validate(argc);
 	set_export_and_env_list(export_list, env_list, env);
 	while (1)
-	{
+	{	
 		cmd = readline("mongshell-1.0$ ");
 		if (!cmd)
 			exit(0);
