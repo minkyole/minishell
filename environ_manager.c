@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 15:37:17 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 18:35:22 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 22:55:19 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,9 @@ void	delete_environ(t_linked_list *linked_list, char *key)
 		{
 			node -> prev -> next = node -> next;
 			node -> next -> prev = node -> prev;
+			if (node -> item)
+				free(node -> item);
+			free(node -> key);
 			free(node);
 			linked_list -> size --;
 			return ;

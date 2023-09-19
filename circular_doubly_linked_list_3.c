@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 21:53:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 15:27:01 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 22:27:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,9 @@ t_node	*copy_node(t_node *node)
 {
 	t_node	*ret;
 
-	ret = make_new_node(node -> item);
-	ret -> key = node -> key;
+	ret = make_new_node(0);
+	ret -> item = ft_strdup(node -> item);
+	ret -> key = ft_strdup(node -> key);
 	return (ret);
 }
 

@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/15 20:15:58 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 22:48:25 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@ void	handle_sigint(int signum)
 {
 	signum = 2;
 	rl_on_new_line();
-	rl_replace_line("\n", 0);
+	printf("\n");
+	rl_replace_line("", 0);
 	rl_redisplay();
 	return ;
 }
