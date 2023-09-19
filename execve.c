@@ -30,8 +30,8 @@ void	execve_start_only_one(t_pipex *pipex, char **env, \
 t_linked_list *cmd_list)
 {
 	close_pipe(pipex, pipex->num);
-	command_search(pipex);
 	find_redirection(cmd_list, pipex);
+	command_search(pipex);
 	execve(pipex->path, pipex->cmd, env);
 	g_exit_status = 126;
 	error(0, NULL);
@@ -40,12 +40,12 @@ t_linked_list *cmd_list)
 void	execve_start_first(t_pipex *pipex, char **env, t_linked_list *list[3])
 {
 	close_pipe(pipex, pipex->num);
-	if (pipex->if_builtin == 0)
-		command_search(pipex);
 	if (dup2(pipex->fildes[pipex->num][WRITE], STDOUT) == -1)
 		error(0, NULL);
 	close(pipex->fildes[pipex->num][WRITE]);
 	find_redirection(list[CMD_LIST], pipex);
+	if (pipex->if_builtin == 0)
+		command_search(pipex);
 	if (pipex->if_builtin)
 	{
 		start_builtin(list[CMD_LIST], list[ENV_LIST], list[EXPORT_LIST], \
@@ -59,12 +59,12 @@ void	execve_start_first(t_pipex *pipex, char **env, t_linked_list *list[3])
 void	execve_start_last(t_pipex *pipex, char **env, t_linked_list *list[3])
 {
 	close_pipe(pipex, pipex->num);
-	if (pipex->if_builtin == 0)
-		command_search(pipex);
 	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
 		error(0, NULL);
 	close(pipex->fildes[pipex->num - 1][READ]);
 	find_redirection(list[CMD_LIST], pipex);
+	if (pipex->if_builtin == 0)
+		command_search(pipex);
 	if (pipex->if_builtin)
 	{
 		start_builtin(list[CMD_LIST], list[ENV_LIST], list[EXPORT_LIST], \
@@ -79,15 +79,15 @@ void	execve_start_last(t_pipex *pipex, char **env, t_linked_list *list[3])
 void	execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *list[3])
 {
 	close_pipe(pipex, pipex->num);
-	if (pipex->if_builtin == 0)
-		command_search(pipex);
 	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
 		error(0, NULL);
 	if (dup2(pipex->fildes[pipex->num][WRITE], STDOUT) == -1)
 		error(0, NULL);
+	find_redirection(list[CMD_LIST], pipex);
 	close(pipex->fildes[pipex->num][WRITE]);
 	close(pipex->fildes[pipex->num - 1][READ]);
-	find_redirection(list[CMD_LIST], pipex);
+	if (pipex->if_builtin == 0)
+		command_search(pipex);
 	if (pipex->if_builtin)
 	{
 		start_builtin(list[CMD_LIST], list[ENV_LIST], list[EXPORT_LIST], \

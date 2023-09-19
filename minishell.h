@@ -152,7 +152,7 @@ t_linked_list *list[3]);
 void			execve_start_only_one(t_pipex *pipex, char **env, \
 t_linked_list *cmd_list);
 void			set_redirection(t_pipex *pipex, int flag, char *name);
-void			error(int flag, t_pipex *pipex);
+void			error(int flag, char *name);
 int				check_path(t_pipex *pipex);
 char			*where_command_in_path(t_pipex *pipex);
 void			fork_process(t_pipex *pipex, char **env, \

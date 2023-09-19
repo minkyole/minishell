@@ -52,7 +52,9 @@ t_linked_list *env_list, int i, int dollar_flag)
 		{
 			start = i;
 			dollar_flag = 1;
-			while ((*inp)[++i] != '\0' && (*inp)[i] != '$' && (*inp)[i] != ' ')
+			while ((*inp)[++i] != '\0' && (*inp)[i] != '$' && (*inp)[i] != ' '\
+			&& (*inp)[i] != '\'' && (*inp)[i] != '\"' && (*inp)[i] != '<' && \
+			(*inp)[i] != '>' && (*inp)[i] != '|')
 				;
 			if (start + 1 == i)
 				continue ;

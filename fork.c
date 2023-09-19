@@ -20,21 +20,18 @@ t_node	*check_cur_command_builtin(t_linked_list **cmd_list, t_pipex *pipex)
 	int		i;
 
 	i = 0;
-	temp = (*cmd_list)->head;
+	temp = (*cmd_list)->head->next;
 	while (1)
 	{
-		if (temp->type == COMMAND || temp->type == BUILTIN)
-		{
+		if (temp->type == PIPE)
 			++i;
-			if (pipex->num + 1 <= i)
-				break ;
-		}
+		if (pipex->num <= i)
+			break ;
 		if (temp->next == (*cmd_list)->head)
 			return (NULL);
 		temp = temp->next;
 	}
-	if (temp->type == BUILTIN)
-		pipex->if_builtin = return_builtin_num(temp);
+	pipex->if_builtin = return_builtin_num(temp);
 	return (temp);
 }
 

@@ -15,17 +15,19 @@
 
 int	g_exit_status;
 
-void	error(int flag, t_pipex *pipex)
+void	error(int flag, char *name)
 {
 	if (flag == 0)
 	{
+		ft_putstr_fd("mongshell: ", STDERR);
 		perror (NULL);
 		g_exit_status = 1;
 		exit (g_exit_status);
 	}
 	else
 	{
-		ft_putstr_fd(pipex->argv[flag], STDERR);
+		ft_putstr_fd("mongshell: ", STDERR);
+		ft_putstr_fd(name, STDERR);
 		ft_putstr_fd(": ", STDERR);
 		perror (NULL);
 		g_exit_status = 1;
@@ -39,7 +41,7 @@ void	set_redirection(t_pipex *pipex, int flag, char *name)
 	{
 		pipex->infile = open(name, O_RDONLY);
 		if (pipex->infile == -1)
-			error(1, pipex);
+			error(1, name);
 		if (dup2(pipex->infile, STDIN) == -1)
 			error (0, NULL);
 	}
@@ -47,7 +49,7 @@ void	set_redirection(t_pipex *pipex, int flag, char *name)
 	{
 		pipex->outfile = open(name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 		if (pipex->outfile == -1)
-			error(4, pipex);
+			error(4, name);
 		if (dup2(pipex->outfile, STDOUT) == -1)
 			error (0, NULL);
 	}
@@ -55,7 +57,7 @@ void	set_redirection(t_pipex *pipex, int flag, char *name)
 	{
 		pipex->outfile = open(name, O_WRONLY | O_CREAT | O_APPEND, 0644);
 		if (pipex->outfile == -1)
-			error(4, pipex);
+			error(4, name);
 		if (dup2(pipex->outfile, STDOUT) == -1)
 			error (0, NULL);
 	}
