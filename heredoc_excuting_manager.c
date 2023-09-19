@@ -67,6 +67,8 @@ void	unlink_here_doc(t_linked_list *cmd_list, int num)
 	int	i;
 
 	i = 0;
+	if (cmd_list -> here_doc_num == 0)
+		return ;
 	while (i < num)
 	{
 		if (unlink(cmd_list -> here_doc_name[i]) == -1)
@@ -82,6 +84,8 @@ void	here_doc_check(t_linked_list *cmd_list)
 	t_node	*node;
 	int		cnt;
 
+	if (cmd_list -> here_doc_num == 0)
+		return ;
 	cmd_list -> here_doc_name = malloc (sizeof(char *) * \
 	(cmd_list -> here_doc_num));
 	cmd_list -> here_doc_fd = malloc (sizeof (int) * cmd_list -> here_doc_num);

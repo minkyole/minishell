@@ -37,7 +37,7 @@ void	delete_cmd_list(t_linked_list *linked_list, int flag)
 		node = linked_list -> head -> next;
 	}
 	free(linked_list -> head);
-	if (flag == 1)
+	if (flag == 1 && linked_list->here_doc_num != 0)
 		free(linked_list -> here_doc_fd);
 	free(linked_list);
 }
