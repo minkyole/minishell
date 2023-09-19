@@ -26,7 +26,11 @@ t_node	*check_cur_command_builtin(t_linked_list **cmd_list, t_pipex *pipex)
 		if (temp->type == PIPE)
 			++i;
 		if (pipex->num <= i)
+		{
+			if (pipex->num != 0)
+				temp = temp->next;
 			break ;
+		}
 		if (temp->next == (*cmd_list)->head)
 			return (NULL);
 		temp = temp->next;

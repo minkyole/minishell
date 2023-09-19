@@ -79,11 +79,11 @@ char	**convert_linked_list_to_array(t_linked_list *linked_list)
 	node = linked_list -> head -> next;
 	if (node == linked_list -> head)
 		return (NULL);
-	return_value = malloc (sizeof (char *) * linked_list -> size + 1);
+	return_value = malloc (sizeof (char *) * linked_list -> size + 8);
 	if (!return_value)
 		error(0, NULL);
 	i = 0;
-	while (node != linked_list -> head)
+	while (i < linked_list -> size)
 	{
 		join_res = ft_strjoin(node -> key, "=");
 		return_value[i] = ft_strjoin(join_res, node -> item);

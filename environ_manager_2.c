@@ -40,18 +40,20 @@ void	parse_envp(char **env, t_linked_list *env_list)
 	while (env[i])
 	{
 		j = 0;
-		key = malloc(sizeof(char) * count_start_to_equals(env[i]));
+		key = malloc(sizeof(char) * count_start_to_equals(env[i]) + 1);
 		value = malloc (sizeof(char) * (int) ft_strlen(env[i]) \
-		- count_start_to_equals(env[i]));
+		- count_start_to_equals(env[i]) + 1);
 		while (env[i][j] && env[i][j] != '=')
 		{
 			key[j] = env[i][j];
 			j++;
 		}
+		key[j] = 0;
 		j++;
 		k = 0;
 		while (env[i][j])
 			value[k++] = env[i][j++];
+		value[k] = 0;
 		add_last(env_list, make_new_envp_node(key, value));
 		i++;
 	}

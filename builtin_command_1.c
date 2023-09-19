@@ -38,16 +38,18 @@ t_linked_list *env_list)
 	t_node	*node;
 
 	i = 0;
-	key = malloc(sizeof(char) * count_start_to_equals(env));
+	key = malloc(sizeof(char) * count_start_to_equals(env) + 1);
 	value = malloc (sizeof(char) * \
 	(int) ft_strlen(env) - count_start_to_equals(env) + 1);
 	while (*env && *env != '=')
 		key[i++] = *env++;
 	env++;
+	key[i] = 0;
 	i = 0;
 	while (*env)
 		value[i++] = *env++;
 		env++;
+	value[i] = 0;
 	environ_res = find_environ(export_list, key, 1);
 	if (environ_res)
 		delete_export_env(export_list, env_list, key);

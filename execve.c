@@ -39,6 +39,7 @@ t_linked_list *cmd_list)
 
 void	execve_start_first(t_pipex *pipex, char **env, t_linked_list *list[3])
 {
+	printf("start cmd : %s\n", pipex->cmd[0]);
 	close_pipe(pipex, pipex->num);
 	if (dup2(pipex->fildes[pipex->num][WRITE], STDOUT) == -1)
 		error(0, NULL);
@@ -58,6 +59,7 @@ void	execve_start_first(t_pipex *pipex, char **env, t_linked_list *list[3])
 
 void	execve_start_last(t_pipex *pipex, char **env, t_linked_list *list[3])
 {
+	printf("last cmd : %s\n", pipex->cmd[0]);
 	close_pipe(pipex, pipex->num);
 	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
 		error(0, NULL);
@@ -78,6 +80,7 @@ void	execve_start_last(t_pipex *pipex, char **env, t_linked_list *list[3])
 
 void	execve_start_cmd(t_pipex *pipex, char **env, t_linked_list *list[3])
 {
+	printf("middle cmd : %s\n", pipex->cmd[0]);
 	close_pipe(pipex, pipex->num);
 	if (dup2(pipex->fildes[pipex->num - 1][READ], STDIN) == -1)
 		error(0, NULL);

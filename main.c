@@ -60,7 +60,7 @@ int	main(int argc, char **argv, char **env)
 	check_validate(argc);
 	set_export_and_env_list(export_list, env_list, env);
 	while (1)
-	{	
+	{
 		check_signal();
 		cmd = readline("mongshell-1.0$ ");
 		if (!cmd)
