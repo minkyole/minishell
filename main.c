@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:24 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/19 18:09:33 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 19:04:43 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,16 @@
 int	g_exit_status;
 
 void	handle_sigint(int signum)
+{
+	signum = 2;
+	rl_on_new_line();
+	printf("\n");
+	rl_replace_line("", 0);
+	rl_redisplay();
+	return ;
+}
+
+void	handle_sigint_while_cat(int signum)
 {
 	signum = 2;
 	rl_on_new_line();
@@ -47,11 +57,11 @@ int	main(int argc, char **argv, char **env)
 
 	env_list = make_new_list();
 	export_list = make_new_list();
-	check_signal();
 	check_validate(argc);
 	set_export_and_env_list(export_list, env_list, env);
 	while (1)
 	{	
+		check_signal();
 		cmd = readline("mongshell-1.0$ ");
 		if (!cmd)
 			exit(0);

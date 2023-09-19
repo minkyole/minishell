@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/14 15:56:58 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/19 16:17:47 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 19:03:22 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ t_linked_list *env_list, t_linked_list *export_list)
 {
 	int	builtin;
 
+	if (signal(SIGINT, handle_sigint_while_cat) == SIG_ERR)
+		exit(130);
 	builtin = check_builtin(cmd_list);
 	arrange_export_list(export_list);
 	here_doc_check(cmd_list);

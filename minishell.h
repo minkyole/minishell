@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/24 16:04:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/19 16:06:50 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 19:03:39 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -255,5 +255,6 @@ void			delete_while_encounter_head(t_linked_list *linked_list, \
 t_node *node);
 void			delete_export_env(t_linked_list *export_list, \
 t_linked_list *env_list, char *key);
+void			handle_sigint_while_cat(int signum);
 extern int				g_exit_status;
 #endif
