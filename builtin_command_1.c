@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/19 16:16:02 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 20:38:08 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,7 @@ t_linked_list *env_list)
 
 	i = 0;
 	key = malloc(sizeof(char) * count_start_to_equals(env) + 1);
-	value = malloc (sizeof(char) * \
-	(int) ft_strlen(env) - count_start_to_equals(env) + 1);
+	value = malloc (sizeof(char) * calc_equal_to_end(env));
 	while (*env && *env != '=')
 		key[i++] = *env++;
 	env++;
@@ -51,8 +50,7 @@ t_linked_list *env_list)
 		env++;
 	value[i] = 0;
 	environ_res = find_environ(export_list, key, 1);
-	if (environ_res)
-		delete_export_env(export_list, env_list, key);
+	delete_export_env(export_list, env_list, key);
 	node = make_new_node(value);
 	node -> key = key;
 	if (!environ_res)

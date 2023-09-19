@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 22:04:52 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/19 16:16:34 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 20:39:55 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,12 @@ void	parse_envp(char **env, t_linked_list *env_list)
 	char	*key;
 	char	*value;
 
-	i = 0;
-	while (env[i])
+	i = -1;
+	while (env[++i])
 	{
 		j = 0;
 		key = malloc(sizeof(char) * count_start_to_equals(env[i]) + 1);
-		value = malloc (sizeof(char) * (int) ft_strlen(env[i]) \
-		- count_start_to_equals(env[i]) + 1);
+		value = malloc (calc_equal_to_end(env[i]) + 1);
 		while (env[i][j] && env[i][j] != '=')
 		{
 			key[j] = env[i][j];
@@ -55,7 +54,6 @@ void	parse_envp(char **env, t_linked_list *env_list)
 			value[k++] = env[i][j++];
 		value[k] = 0;
 		add_last(env_list, make_new_envp_node(key, value));
-		i++;
 	}
 }
 
