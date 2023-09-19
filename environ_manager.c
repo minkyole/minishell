@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 15:37:17 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 22:55:19 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:37 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	add_environ(t_linked_list *linked_list, char *key, char *value)
 {

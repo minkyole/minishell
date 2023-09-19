@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 18:49:47 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 17:15:54 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:39 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 int	brand_type_with_double_quote(char **inp, \
 t_linked_list *env_list, t_linked_list *cmd_list)

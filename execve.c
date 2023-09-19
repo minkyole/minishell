@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/11 18:12:18 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/13 15:37:00 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:40 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	command_search(t_pipex *pipex)
 {

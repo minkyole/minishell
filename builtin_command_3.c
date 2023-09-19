@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 21:31:41 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 20:55:50 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:10 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	print_echo(int is_option_activated, t_linked_list *linked_list)
 {

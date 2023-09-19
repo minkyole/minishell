@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/14 15:56:58 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 16:10:37 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:47 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	set_export_and_env_list(t_linked_list *export_list, \
 t_linked_list *env_list, char **env)

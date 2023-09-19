@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/14 01:11:34 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/12 21:55:01 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:25 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 int	delete_last(t_linked_list *list)
 {	

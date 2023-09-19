@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 13:58:05 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/14 21:10:34 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:52 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 int	parser_init(t_parser *parser, char *inp, int **token_combine)
 {

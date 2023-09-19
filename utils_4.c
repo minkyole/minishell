@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/15 16:34:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/16 22:53:22 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:50 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	dollar_split_free(char **str)
 {

@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_excuting_manager_1.c                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minjeon2 <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 22:05:29 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 22:05:30 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:16:14 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 int	return_builtin_num(t_node *curr_cmd)
 {

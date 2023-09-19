@@ -6,12 +6,14 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:38:35 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/14 22:05:45 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:35 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 #include "libft.h"
+
+int	g_exit_status;
 
 void	pipex_init(t_pipex *pipex, char **argv, \
 t_linked_list *cmd_list, pid_t **pid_arr)

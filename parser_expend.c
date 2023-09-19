@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/12 20:21:20 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/14 17:21:55 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:06 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 void	check_type(t_parser *parser)
 {

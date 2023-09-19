@@ -6,11 +6,13 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/13 22:06:53 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/13 22:07:19 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/19 16:17:41 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	g_exit_status;
 
 int	is_redirection_file(t_linked_list *cmd_list)
 {
