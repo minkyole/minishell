@@ -6,12 +6,12 @@
 #    By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/05/31 17:14:44 by minkyole          #+#    #+#              #
-#    Updated: 2023/09/16 21:29:30 by minjeon2         ###   ########.fr        #
+#    Updated: 2023/09/19 20:48:46 by minkyole         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g3
+CFLAGS = -Wall -Wextra -Werror
 NAME = minishell
 LIBFT = ./libft/libft.a
 LIBFT_DIR = libft
