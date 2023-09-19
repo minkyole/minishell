@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/28 14:14:33 by minjeon2          #+#    #+#             */
-/*   Updated: 2023/09/16 20:54:06 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 22:53:17 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,8 @@ int	count_start_to_equals(char *env)
 	return (0);
 }
 
-t_node	*make_new_env_node(char *env, t_linked_list *export_list)
+t_node	*make_new_env_node(char *env, t_linked_list *export_list, \
+t_linked_list *env_list)
 {
 	int		i;
 	char	*key;
@@ -47,10 +48,11 @@ t_node	*make_new_env_node(char *env, t_linked_list *export_list)
 		env++;
 	environ_res = find_environ(export_list, key, 1);
 	if (environ_res)
-		delete_environ(export_list, key);
+		delete_export_env(export_list, env_list, key);
 	node = make_new_node(value);
 	node -> key = key;
-	free(environ_res);
+	if (!environ_res)
+		free(environ_res);
 	return (node);
 }
 
@@ -108,11 +110,12 @@ t_linked_list *export_list, t_linked_list *env_list)
 		g_exit_status = 1;
 		return (0);
 	}
-	node = make_new_env_node(env, export_list);
+	node = make_new_env_node(env, export_list, env_list);
 	if (!is_only_include_alpha(node -> key, 1))
 	{
 		free(node -> key);
-		free(node -> item);
+		if (node -> item)
+			free(node -> item);
 		free(node);
 		return (0);
 	}

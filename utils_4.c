@@ -6,7 +6,7 @@
 /*   By: minjeon2 <qwer10897@naver.com>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/15 16:34:49 by minkyole          #+#    #+#             */
-/*   Updated: 2023/09/16 20:38:18 by minjeon2         ###   ########.fr       */
+/*   Updated: 2023/09/16 22:53:22 by minjeon2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,4 +45,11 @@ void	delete_while_encounter_head(t_linked_list *linked_list, t_node *node)
 		delete_first(linked_list);
 		node = linked_list -> head -> next;
 	}
+}
+
+void	delete_export_env(t_linked_list *export_list, \
+t_linked_list *env_list, char *key)
+{
+	delete_environ(export_list, key);
+	delete_environ(env_list, key);
 }
