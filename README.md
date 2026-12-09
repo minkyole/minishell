@@ -59,14 +59,14 @@ echo $?
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": false}} }%%
 flowchart TD
-    A[readline 입력] --> B[토큰 분리 · 따옴표 처리]
+    A[readline 입력] --> B[토큰 분리 ·<br/>따옴표 처리]
     B --> C["변수 확장 ($VAR, $?)"]
     C --> D[토큰 종류 판별]
     D --> E[heredoc 처리]
     E --> F{빌트인 단독?}
-    F -- 예 --> G[현재 프로세스에서 실행]
+    F -- 예 --> G[현재<br/>프로세스에서<br/>실행]
     F -- 아니오 --> H[pipe + fork]
-    H --> I[dup2로 입출력 연결]
+    H --> I[dup2로 입출력<br/>연결]
     I --> J[execve]
     G --> K["종료 상태 저장 ($?)"]
     J --> K
