@@ -57,6 +57,7 @@ echo $?
 ## 🔁 실행 흐름
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}} }%%
 flowchart TD
     A[readline 입력] --> B[토큰 분리 · 따옴표 처리]
     B --> C["변수 확장 ($VAR, $?)"]
